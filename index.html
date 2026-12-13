@@ -928,10 +928,6 @@
 
     <!-- Top-Left Low-Profile Utility Bar -->
     <div class="util-bar glass" aria-label="보조 제어">
-      <button id="utilTunnelBtn" class="util-btn pressable" type="button" title="게임 터널 켜기/끄기">
-        <span class="util-dot"></span>
-        <span class="util-text">터널</span>
-      </button>
       <button id="utilRestartBtn" class="util-btn pressable" type="button" title="서버 재시작">
         <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         <span class="util-text">재시작</span>
@@ -1189,7 +1185,6 @@
         rememberPinChk: document.getElementById("rememberPinChk"),
         resetKeyBtn: document.getElementById("resetKeyBtn"),
         mainApp: document.getElementById("mainApp"),
-        utilTunnelBtn: document.getElementById("utilTunnelBtn"),
         utilRestartBtn: document.getElementById("utilRestartBtn"),
         utilThemeBtn: document.getElementById("utilThemeBtn"),
         utilSettingsBtn: document.getElementById("utilSettingsBtn"),
@@ -1276,7 +1271,6 @@
         els.copyUrlText.textContent = publicUrl;
         els.openGameLink.href = publicUrl;
         els.btnAdmin.href = adminUrl;
-        els.utilTunnelBtn.classList.toggle("active", Boolean(isTunnel));
       }
 
       function syncUiFromConfig() {
@@ -1399,7 +1393,7 @@
       /* ---- Network (Encrypted ntfy.sh) ---- */
       async function sendCommand(cmd, label) {
         if (!activeAuthToken) { lockApp(); return; }
-        const btns = [els.btnPower, els.utilTunnelBtn, els.utilRestartBtn, els.btnDiag, els.btnRunSh, els.btnTsInvite];
+        const btns = [els.btnPower, els.utilRestartBtn, els.btnDiag, els.btnRunSh, els.btnTsInvite];
         btns.forEach(function (b) { if (b) b.disabled = true; });
         if (cmd === "start" || cmd === "restart" || cmd === "stop") {
           setServerStateUi("pending");
@@ -1585,16 +1579,6 @@
       els.btnRunSh.addEventListener("click", runShell);
       els.shInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); runShell(); }
-      });
-
-      els.utilTunnelBtn.addEventListener("click", function () {
-        if (activeTunnelGameUrl) {
-          activeTunnelGameUrl = "";
-          applyEffectiveUrl(config.serverUrl, false);
-          sendCommand("game-off", "터널 닫기 요청");
-        } else {
-          sendCommand("game-on", "터널 열기 요청");
-        }
       });
 
       els.utilRestartBtn.addEventListener("click", function () {
