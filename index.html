@@ -1,111 +1,109 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=d4fa0607-aaa8-4ef6-a61b-05c0ca4934f7
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KartSim 제어" />
   <title>KartSim 제어</title>
   <style>
     :root {
-      /* Dinggao Studio Light — Crisp Monochrome + Cold-Blue Optics */
-      --bg: #ffffff;
-      --bg-subtle: #f7f9fc;
-      --surface: rgba(246, 248, 252, 0.82);
-      --surface-solid: #f6f8fc;
-      --surface-elevated: rgba(255, 255, 255, 0.92);
-      --border: rgba(15, 23, 42, 0.085);
-      --border-strong: rgba(15, 23, 42, 0.16);
+      /* Light OS Studio Wallpaper & Neutral Frosted Glass */
+      --bg-base: #eef2f7;
+      --wallpaper:
+        radial-gradient(62% 58% at 14% 12%, rgba(186, 214, 255, 0.72) 0%, rgba(186, 214, 255, 0) 70%),
+        radial-gradient(54% 52% at 86% 18%, rgba(233, 206, 255, 0.62) 0%, rgba(233, 206, 255, 0) 68%),
+        radial-gradient(58% 58% at 72% 86%, rgba(190, 238, 232, 0.62) 0%, rgba(190, 238, 232, 0) 72%),
+        radial-gradient(50% 48% at 22% 84%, rgba(255, 224, 204, 0.52) 0%, rgba(255, 224, 204, 0) 70%),
+        linear-gradient(145deg, #f3f6fb 0%, #e7edf5 52%, #eef2f8 100%);
+
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-bg-hover: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(15, 23, 42, 0.10);
+      --glass-rim: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 18px 44px -18px rgba(15, 23, 42, 0.18), 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+
+      /* Opaque / Readable Content Surfaces */
+      --panel-bg: rgba(255, 255, 255, 0.86);
+      --panel-solid: #ffffff;
+      --panel-muted: #f3f5f9;
+      --input-bg: #f4f6fa;
+      --console-bg: #f8fafc;
+      --console-ink: #0f172a;
 
       --ink: #0f172a;
       --ink-soft: #334155;
       --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-strong: rgba(15, 23, 42, 0.15);
+
+      --accent: #0f172a;
+      --accent-ink: #ffffff;
+      --ok: #16a34a;
+      --ok-soft: rgba(22, 163, 74, 0.14);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.14);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.14);
       --off: #94a3b8;
 
-      --ice: #38bdf8;
-      --ice-deep: #2563eb;
-      --cyan: #22d3ee;
-      --prism-violet: rgba(192, 132, 252, 0.55);
-
-      --dock-bg: linear-gradient(180deg, rgba(244, 247, 251, 0.88) 0%, rgba(238, 243, 249, 0.78) 100%);
-      --dock-border: rgba(15, 23, 42, 0.08);
-      --dock-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-      /* Optical Liquid Glass Droplet / Pill */
-      --lens-bg: radial-gradient(120% 100% at 28% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 247, 255, 0.72) 48%, rgba(186, 235, 255, 0.55) 100%);
-      --lens-shadow:
-        0 10px 28px -4px rgba(56, 189, 248, 0.38),
-        0 4px 12px -2px rgba(37, 99, 235, 0.16),
-        inset 0 2.5px 4px rgba(255, 255, 255, 0.98),
-        inset -2px -3px 6px rgba(34, 211, 238, 0.45),
-        inset 2.5px -2px 5px rgba(192, 132, 252, 0.32),
-        0 0 0 1px rgba(255, 255, 255, 0.92);
-
-      --pill-hover-bg: radial-gradient(120% 140% at 20% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(230, 246, 255, 0.82) 60%, rgba(212, 239, 255, 0.72) 100%);
-      --pill-hover-shadow:
-        0 8px 22px -6px rgba(56, 189, 248, 0.34),
-        0 2px 6px rgba(15, 23, 42, 0.05),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-        inset -1.5px -1.5px 4px rgba(34, 211, 238, 0.35),
-        inset 1.5px -1px 4px rgba(192, 132, 252, 0.24),
-        0 0 0 1px rgba(56, 189, 248, 0.28);
-
-      --lens-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 100%);
-      --rim-top: rgba(255, 255, 255, 0.9);
-
-      --console-bg: #f8fafc;
-      --console-ink: #0f172a;
-      --toast-bg: rgba(15, 23, 42, 0.92);
-      --toast-ink: #ffffff;
+      --pill-bg: rgba(15, 23, 42, 0.06);
+      --pill-active-bg: rgba(255, 255, 255, 0.92);
+      --dock-bg: rgba(255, 255, 255, 0.54);
+      --island-bg: rgba(20, 24, 31, 0.84);
+      --island-ink: #f8fafc;
+      --island-border: rgba(255, 255, 255, 0.16);
     }
 
     html[data-theme="dark"] {
-      /* Dinggao Studio Dark (#050608) */
-      --bg: #050608;
-      --bg-subtle: #0b0e14;
-      --surface: rgba(15, 19, 27, 0.84);
-      --surface-solid: #0d1118;
-      --surface-elevated: rgba(18, 23, 33, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      /* Dark OS Studio Wallpaper & Neutral Frosted Glass (Zero Neon Glow) */
+      --bg-base: #0b0e14;
+      --wallpaper:
+        radial-gradient(60% 54% at 15% 14%, rgba(56, 86, 138, 0.42) 0%, rgba(56, 86, 138, 0) 70%),
+        radial-gradient(52% 52% at 86% 18%, rgba(92, 68, 128, 0.36) 0%, rgba(92, 68, 128, 0) 68%),
+        radial-gradient(56% 54% at 76% 86%, rgba(40, 102, 108, 0.34) 0%, rgba(40, 102, 108, 0) 72%),
+        radial-gradient(48% 46% at 18% 82%, rgba(98, 72, 64, 0.24) 0%, rgba(98, 72, 64, 0) 70%),
+        linear-gradient(155deg, #0c1018 0%, #101521 52%, #0a0d14 100%);
+
+      --glass-bg: rgba(28, 32, 42, 0.56);
+      --glass-bg-strong: rgba(26, 30, 40, 0.74);
+      --glass-bg-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-rim: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.65), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+
+      /* Opaque / Readable Content Surfaces */
+      --panel-bg: rgba(22, 26, 34, 0.88);
+      --panel-solid: #151922;
+      --panel-muted: #1b202b;
+      --input-bg: #11151d;
+      --console-bg: #0f131b;
+      --console-ink: #e2e8f0;
 
       --ink: #f8fafc;
       --ink-soft: #cbd5e1;
-      --muted: #8b9bb4;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+
+      --accent: #f8fafc;
+      --accent-ink: #0b0e14;
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.16);
       --off: #64748b;
 
-      --dock-bg: linear-gradient(180deg, rgba(20, 25, 36, 0.86) 0%, rgba(12, 16, 24, 0.82) 100%);
-      --dock-border: rgba(255, 255, 255, 0.10);
-      --dock-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-      --lens-bg: radial-gradient(120% 100% at 28% 18%, rgba(255, 255, 255, 0.28) 0%, rgba(56, 189, 248, 0.26) 52%, rgba(37, 99, 235, 0.22) 100%);
-      --lens-shadow:
-        0 10px 30px -4px rgba(56, 189, 248, 0.42),
-        0 4px 12px -2px rgba(0, 0, 0, 0.55),
-        inset 0 2px 3px rgba(255, 255, 255, 0.55),
-        inset -2px -2px 6px rgba(34, 211, 238, 0.55),
-        inset 2px -2px 5px rgba(192, 132, 252, 0.40),
-        0 0 0 1px rgba(125, 211, 252, 0.45);
-
-      --pill-hover-bg: radial-gradient(120% 140% at 20% 10%, rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.16) 60%, rgba(37, 99, 235, 0.12) 100%);
-      --pill-hover-shadow:
-        0 8px 24px -6px rgba(56, 189, 248, 0.34),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.38),
-        inset -1.5px -1.5px 4px rgba(34, 211, 238, 0.42),
-        inset 1.5px -1px 4px rgba(192, 132, 252, 0.30),
-        0 0 0 1px rgba(56, 189, 248, 0.38);
-
-      --lens-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 100%);
-      --rim-top: rgba(255, 255, 255, 0.16);
-
-      --console-bg: #080b10;
-      --console-ink: #e2e8f0;
-      --toast-bg: rgba(248, 250, 252, 0.94);
-      --toast-ink: #0f172a;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-active-bg: rgba(255, 255, 255, 0.18);
+      --dock-bg: rgba(26, 30, 40, 0.56);
+      --island-bg: rgba(14, 17, 24, 0.82);
+      --island-ink: #f8fafc;
+      --island-border: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -117,77 +115,101 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: var(--bg);
+      background: var(--bg-base);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
 
-    /* Hidden SVG Optical Refraction Filter */
-    .svg-defs {
+    body::before {
+      content: "";
       position: fixed;
-      width: 0;
-      height: 0;
+      inset: 0;
+      background: var(--wallpaper);
+      z-index: -2;
       pointer-events: none;
     }
 
-    /* Lock Screen */
+    /* Subtle noise grain for authentic frosted depth */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.6) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Reusable Floating Glass Material (Safari & iPadOS Native Blur + Specular Rim) */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+
+    /* Elastic Press Micro-interaction */
+    .pressable {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease, opacity 0.16s ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.95);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------------- Lock Screen ---------------- */
     .lock-wrap {
       min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: var(--bg);
-    }
-
-    .lock-wrap.hidden {
-      display: none;
     }
 
     .lock-card {
-      position: relative;
       width: 100%;
-      max-width: 360px;
+      max-width: 356px;
       border-radius: 28px;
-      padding: 32px 26px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      box-shadow:
-        0 20px 50px -20px rgba(15, 23, 42, 0.14),
-        0 0 40px -16px rgba(56, 189, 248, 0.18),
-        inset 0 1px 0 var(--rim-top);
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
-    .lock-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--lens-bg);
-      box-shadow: var(--lens-shadow);
+    .lock-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--ink);
     }
 
-    .lock-badge svg {
-      width: 20px;
-      height: 20px;
+    .lock-icon svg {
+      width: 22px;
+      height: 22px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.9;
+      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .lock-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.025em;
     }
@@ -199,21 +221,20 @@
       line-height: 1.5;
     }
 
-    .pin-input {
+    .field-input {
       width: 100%;
-      padding: 12px 15px;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--line-strong);
+      background: var(--input-bg);
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.16s ease;
     }
 
-    .pin-input:focus {
-      border-color: var(--ice);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+    .field-input:focus {
+      border-color: var(--ink-soft);
     }
 
     .remember-row {
@@ -229,65 +250,330 @@
     .remember-row input {
       width: 15px;
       height: 15px;
-      accent-color: var(--ice-deep);
+      accent-color: var(--ink);
     }
 
-    /* Main App Layout */
-    .app-shell {
-      display: grid;
-      grid-template-columns: 272px minmax(0, 1fr);
-      min-height: 100dvh;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    .app-shell.locked {
-      display: none;
-    }
-
-    /* Left Sidebar */
-    .sidebar {
-      position: relative;
-      border-right: 1px solid var(--border);
-      padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      background: var(--bg);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 6px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-orb {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--lens-bg);
-      box-shadow:
-        0 4px 12px rgba(56, 189, 248, 0.32),
-        inset 0 1.5px 2px var(--rim-top),
-        inset -1px -1.5px 3px rgba(34, 211, 238, 0.45),
-        inset 1px -1px 3px rgba(192, 132, 252, 0.30);
+    /* Neutral Solid / Soft Buttons (No Neon Glow) */
+    .btn-solid {
+      appearance: none;
+      border: 0;
+      border-radius: 13px;
+      padding: 11px 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink);
+      gap: 7px;
+      text-decoration: none;
     }
 
-    .brand-orb svg {
-      width: 14px;
-      height: 14px;
+    .btn-soft {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 8px 13px;
+      background: var(--panel-muted);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-soft:hover {
+      background: var(--pill-bg);
+    }
+
+    .btn-solid:disabled,
+    .btn-soft:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ---------------- Desktop Shell ---------------- */
+    .desktop-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(14px, env(safe-area-inset-top)) 20px calc(108px + env(safe-area-inset-bottom));
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar + Dynamic Island */
+    .top-bar {
+      position: sticky;
+      top: max(12px, env(safe-area-inset-top));
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .top-brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .top-brand svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Dynamic Island */
+    .island {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 38px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--island-bg);
+      color: var(--island-ink);
+      border: 1px solid var(--island-border);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.36s cubic-bezier(0.22, 1.18, 0.36, 1);
+      user-select: none;
+    }
+
+    .island.busy {
+      padding: 9px 22px;
+      gap: 11px;
+      box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .island-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--off);
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+
+    .island-dot.on { background: #4ade80; }
+    .island-dot.warn { background: #fbbf24; }
+    .island-dot.err { background: #f87171; }
+
+    .island-spinner {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-top-color: #ffffff;
+      animation: spin 0.75s linear infinite;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .island.busy .island-spinner {
+      display: inline-block;
+    }
+
+    .island.busy .island-dot {
+      display: none;
+    }
+
+    .island-sub {
+      color: rgba(248, 250, 252, 0.62);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Top-Right Actions: Spotlight & Control Center Trigger */
+    .top-right {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-pill-btn {
+      appearance: none;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .top-pill-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .kbd-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+    }
+
+    /* ---------------- Top Notification Banner (Errors Only) ---------------- */
+    .alert-banner {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 95;
+      min-width: 280px;
+      max-width: min(460px, calc(100vw - 32px));
+      padding: 12px 16px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.34s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.24s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .alert-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .alert-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .alert-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--err);
+      flex-shrink: 0;
+    }
+
+    /* ---------------- Control Center Popover ---------------- */
+    .cc-popover {
+      position: fixed;
+      top: calc(max(14px, env(safe-area-inset-top)) + 48px);
+      right: max(20px, calc((100vw - 1120px) / 2 + 20px));
+      z-index: 70;
+      width: min(312px, calc(100vw - 32px));
+      border-radius: 26px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform-origin: top right;
+      opacity: 0;
+      transform: scale(0.92) translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .cc-popover.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cc-tile {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cc-tile.active {
+      background: var(--panel-solid);
+      border-color: var(--line-strong);
+      box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25);
+    }
+
+    .cc-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cc-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+    }
+
+    .cc-tile.active .cc-icon-badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .cc-icon-badge svg {
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -295,277 +581,46 @@
       stroke-linejoin: round;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
+    .cc-tile-title {
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: -0.025em;
     }
 
-    .status-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--off);
-      flex-shrink: 0;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .dot.on {
-      background: var(--ice-deep);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
-    }
-
-    .dot.pending {
-      background: var(--ice);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
-    }
-
-    /* Sidebar Navigation Groups with Spring Liquid-Glass Pill */
-    .nav-group {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .group-label {
+    .cc-tile-sub {
       font-size: 11px;
-      font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0 10px 4px;
+      margin-top: 1px;
     }
 
-    .sidebar-liquid-lens {
-      position: absolute;
-      left: 16px;
-      top: 0;
-      width: calc(100% - 32px);
-      height: 40px;
-      border-radius: 999px;
-      background: var(--pill-hover-bg);
-      box-shadow: var(--pill-hover-shadow);
-      backdrop-filter: blur(14px) saturate(170%);
-      -webkit-backdrop-filter: blur(14px) saturate(170%);
-      pointer-events: none;
-      opacity: 0;
-      z-index: 0;
-      transform-origin: center center;
-      will-change: transform, height, opacity;
-      transition: opacity 0.18s ease;
-    }
-
-    .sidebar-liquid-lens::before {
-      content: "";
-      position: absolute;
-      inset: 1px 14px auto 14px;
-      height: 36%;
-      border-radius: 999px;
-      background: var(--lens-sheen);
-      pointer-events: none;
-    }
-
-    .sidebar .nav-group .btn-primary:hover {
-      transform: none;
-    }
-
-    /* Buttons with Dinggao Optical Refraction */
-    .btn {
-      position: relative;
-      z-index: 1;
-      appearance: none;
-      width: 100%;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.15s ease;
-      overflow: hidden;
-    }
-
-    .btn-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .btn-icon {
-      width: 18px;
-      height: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-soft);
-      flex-shrink: 0;
-      transition: color 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-icon svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .btn:hover .btn-icon {
-      color: var(--ice-deep);
-      transform: scale(1.08);
-    }
-
-    .btn:active {
-      transform: scale(0.975);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* Standalone Liquid Glass Action Buttons (outside sidebar nav-group) */
-    .btn-glass {
-      background: var(--surface);
-      border-color: var(--border);
-      box-shadow: inset 0 1px 0 var(--rim-top);
-    }
-
-    .btn-glass:hover {
-      background: var(--pill-hover-bg);
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: var(--pill-hover-shadow);
-    }
-
-    .btn-primary {
-      background: var(--pill-hover-bg);
-      border-color: rgba(56, 189, 248, 0.38);
-      box-shadow: var(--pill-hover-shadow);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: var(--lens-bg);
-      box-shadow: var(--lens-shadow);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.975);
-    }
-
-    .btn-primary .btn-icon {
-      color: var(--ice-deep);
-    }
-
-    .btn-center {
-      justify-content: center;
-      text-align: center;
-    }
-
-    .btn-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-
-    .btn-tag.tag-on {
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.32);
-    }
-
-    /* Optical Ripple on Click */
-    .optical-ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(192, 132, 252, 0.16) 55%, transparent 72%);
-      pointer-events: none;
-      animation: opticalRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes opticalRipple {
-      to {
-        transform: scale(3.2);
-        opacity: 0;
-      }
-    }
-
-    /* Sidebar Footer */
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .theme-seg {
+    /* Segmented Glass Pill (Sliding Thumb, No Neon) */
+    .seg-control {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding: 4px;
       border-radius: 999px;
-      background: var(--dock-bg);
-      border: 1px solid var(--dock-border);
-      box-shadow: var(--dock-shadow);
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
     }
 
-    .theme-lens {
+    .seg-thumb {
       position: absolute;
       top: 4px;
       left: 4px;
       width: calc(50% - 4px);
       height: calc(100% - 8px);
       border-radius: 999px;
-      background: var(--lens-bg);
-      box-shadow: var(--lens-shadow);
-      transition: transform 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+      background: var(--pill-active-bg);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-rim);
+      transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
       pointer-events: none;
-      z-index: 0;
     }
 
-    html[data-theme="dark"] .theme-lens {
+    html[data-theme="dark"] .seg-thumb {
       transform: translateX(100%);
     }
 
-    .theme-btn {
+    .seg-btn {
       position: relative;
       z-index: 1;
       appearance: none;
@@ -580,555 +635,1095 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: color 0.2s ease;
     }
 
-    .theme-btn.active {
+    .seg-btn.active {
       color: var(--ink);
     }
 
-    .theme-btn svg {
+    .seg-btn svg {
       width: 14px;
       height: 14px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
-    .footer-pair {
+    .cc-footer-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
-    /* Right Workspace */
-    .main {
-      padding: max(20px, env(safe-area-inset-top)) 26px max(22px, env(safe-area-inset-bottom));
+    /* ---------------- Home Widgets Bento Grid ---------------- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .widget {
+      border-radius: 24px;
+      padding: 18px 20px;
+      background: var(--panel-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
-      background: var(--bg);
     }
 
-    /* Status Strip */
-    .status-strip {
+    .widget-wide {
+      grid-column: 1 / -1;
+    }
+
+    .widget-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
+    .widget-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--muted);
-      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
 
-    .pill.on {
-      border-color: rgba(56, 189, 248, 0.42);
-      background: var(--pill-hover-bg);
-      color: var(--ink);
-      box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.34), inset 0 1px 1px var(--rim-top);
-    }
-
-    .pill.on .dot {
-      background: var(--ice-deep);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.95);
-    }
-
-    .pill.off {
-      color: var(--off);
-      background: var(--surface-solid);
-    }
-
-    .meta-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .addr-line {
+    /* Server Status Widget */
+    .server-hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 15px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface-solid);
-      font-size: 13px;
-      color: var(--ink);
-      word-break: break-all;
-      transition: border-color 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .addr-line:hover {
-      border-color: rgba(56, 189, 248, 0.32);
-      box-shadow: 0 6px 20px -10px rgba(56, 189, 248, 0.28);
+    .server-state-text {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .addr-line span.label {
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      flex-shrink: 0;
+    .status-dot-lg {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--off);
     }
 
-    .panel {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      background: var(--surface-solid);
-    }
+    .status-dot-lg.on { background: var(--ok); }
+    .status-dot-lg.warn { background: var(--warn); }
 
-    .panel-hidden {
-      display: none;
-    }
-
-    .settings-grid {
+    /* Visualized Diagnostics (Green / Red Dots, No Raw 8780=true Wall) */
+    .diag-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .field input:focus {
-      border-color: var(--ice);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-    }
-
-    .cmd-row {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .cmd-input {
-      flex: 1;
-      min-height: 46px;
-      max-height: 120px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.45;
-      resize: vertical;
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .cmd-input:focus {
-      border-color: var(--ice);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
-    }
-
-    .cmd-actions {
-      display: flex;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
-      flex-shrink: 0;
     }
 
-    .cmd-actions .btn {
-      width: auto;
-      padding: 0 18px;
-      justify-content: center;
-      border-radius: 16px;
-    }
-
-    .log-section {
-      flex: 1;
+    .diag-chip {
+      border-radius: 14px;
+      padding: 9px 8px;
+      background: var(--panel-muted);
+      border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      min-height: 250px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--console-bg);
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
     }
 
-    .log-bar {
+    .diag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--off);
+    }
+
+    .diag-chip.on .diag-dot { background: var(--ok); }
+    .diag-chip.off .diag-dot { background: var(--err); }
+
+    .diag-raw {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--console-bg);
+      border: 1px solid var(--line);
+      color: var(--console-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .widget-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* Address Widget */
+    .addr-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--panel-muted);
+      border: 1px solid var(--line);
     }
 
-    .log-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .log-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11.5px;
+    .addr-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .mini-btn:hover {
-      background: var(--pill-hover-bg);
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: 0 4px 12px -4px rgba(56, 189, 248, 0.3);
-    }
-
-    .mini-btn.dark {
-      background: var(--pill-hover-bg);
-      border-color: rgba(56, 189, 248, 0.38);
       color: var(--ink);
-      box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.32), inset 0 1px 1px var(--rim-top);
+      word-break: break-all;
     }
 
-    .log-box {
-      flex: 1;
+    .addr-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .addr-badge.tunnel {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .inline-subcard {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--panel-muted);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* Recent Log Widget (Opaque Readable Console Inside) */
+    .console-surface {
+      border-radius: 16px;
+      background: var(--console-bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .log-pre {
       margin: 0;
       padding: 14px 16px;
       color: var(--console-ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       line-height: 1.55;
-      overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: calc(100dvh - 330px);
+      overflow-y: auto;
+      max-height: 220px;
     }
 
-    .toast {
+    .quick-cmd-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quick-cmd-bar .field-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 10px 13px;
+    }
+
+    /* ---------------- Floating macOS Dock (With Magnification + Active Dots) ---------------- */
+    .dock-wrap {
       position: fixed;
       left: 50%;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(14px);
-      background: var(--toast-bg);
-      color: var(--toast-ink);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(56, 189, 248, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
       z-index: 60;
-      max-width: calc(100vw - 32px);
-      text-align: center;
     }
 
-    .toast.show {
+    .dock {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 8px 12px 10px;
+      border-radius: 26px;
+      background: var(--dock-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 34px;
+      background: var(--glass-border);
+      align-self: center;
+      margin: 0 2px;
+    }
+
+    .dock-item {
+      position: relative;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink);
+      transform-origin: bottom center;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .dock-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--panel-solid);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--glass-rim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: background 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dock-item:active .dock-icon-box {
+      transform: scale(0.9);
+    }
+
+    .dock-icon-box svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dock-label {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--island-bg);
+      color: var(--island-ink);
+      border: 1px solid var(--island-border);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .dock-item:hover .dock-label {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
+    .dock-dot {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .dock-item.open .dock-dot {
+      transform: translateX(-50%) scale(1);
+      opacity: 0.9;
+    }
+
+    .dock-item.running .dock-dot {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      background: var(--ok);
+    }
+
+    /* ---------------- Long-Press / Context Menu on Server Dock Icon ---------------- */
+    .context-menu {
+      position: fixed;
+      z-index: 85;
+      min-width: 184px;
+      border-radius: 18px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: scale(0.92) translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .context-menu.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .ctx-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ctx-item:hover {
+      background: var(--pill-bg);
+    }
+
+    /* ---------------- App Window Modal (Zoom-in From Dock + Split View) ---------------- */
+    .window-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 104px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .window-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .app-window {
+      width: min(960px, 100%);
+      max-height: calc(100dvh - 132px);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9) translateY(24px);
+      transition: transform 0.32s cubic-bezier(0.22, 1.16, 0.36, 1);
+    }
+
+    .window-backdrop.open .app-window {
+      transform: scale(1) translateY(0);
+    }
+
+    .window-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      flex-shrink: 0;
+    }
+
+    .traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-close {
+      appearance: none;
+      border: 0;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ff5f57;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .tl-dim {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+    }
+
+    .window-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .window-body {
+      padding: 18px;
+      background: var(--panel-solid);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Split View (Left Terminal, Right Live Logs) */
+    .split-view {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-height: 400px;
+    }
+
+    .split-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .split-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cmd-textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 180px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--console-bg);
+      color: var(--console-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmd-chip {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-muted);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .cmd-chip:hover {
+      background: var(--pill-bg);
+      color: var(--ink);
+    }
+
+    .split-log-pre {
+      flex: 1;
+      margin: 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--console-bg);
+      border: 1px solid var(--line);
+      color: var(--console-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      max-height: 380px;
+    }
+
+    /* ---------------- Spotlight Modal (Cmd+K) ---------------- */
+    .spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(14vh, 110px) 18px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .spotlight-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spotlight-box {
+      width: min(560px, 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      transform: scale(0.95) translateY(-10px);
+      transition: transform 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .spotlight-backdrop.open .spotlight-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .spotlight-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .spotlight-input-row svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .spotlight-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .spotlight-list {
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spot-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .spot-item.selected,
+    .spot-item:hover {
+      background: var(--pill-bg);
+    }
+
+    .spot-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .settings-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Responsive */
     @media (max-width: 820px) {
-      .app-shell {
-        grid-template-columns: 1fr;
+      .desktop-shell {
+        padding: max(12px, env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
       }
-      .sidebar {
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-        gap: 12px;
+      .top-bar {
+        grid-template-columns: auto 1fr auto;
       }
-      .sidebar-liquid-lens {
+      .top-brand span {
         display: none;
       }
-      .nav-group {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+      .kbd-hint {
+        display: none;
       }
-      .group-label {
-        grid-column: 1 / -1;
-      }
-      .sidebar .btn {
-        background: var(--surface-solid);
-        border-color: var(--border);
-      }
-      .main {
-        padding: 16px;
-      }
-      .settings-grid {
+      .bento-grid {
         grid-template-columns: 1fr;
       }
-      .cmd-row {
-        flex-direction: column;
+      .split-view {
+        grid-template-columns: 1fr;
       }
-      .cmd-actions .btn {
-        flex: 1;
-        padding: 11px 14px;
+      .settings-form-grid {
+        grid-template-columns: 1fr;
       }
-      .log-box {
-        max-height: 320px;
+      .dock {
+        gap: 4px;
+        padding: 7px 10px 9px;
+      }
+      .dock-item {
+        width: 44px;
+        height: 44px;
+      }
+      .dock-icon-box {
+        width: 42px;
+        height: 42px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Error Notification Banner (Slides Down From Top Only On Error) -->
+  <div id="alertBanner" class="alert-banner glass" role="alert">
+    <div class="alert-left">
+      <span class="alert-dot"></span>
+      <span id="alertBannerText">오류가 발생했습니다.</span>
+    </div>
+    <button id="alertBannerClose" class="btn-soft pressable" style="padding:4px 10px;font-size:11.5px;" type="button">닫기</button>
+  </div>
+
   <!-- Lock Screen -->
   <div id="lockOverlay" class="lock-wrap">
-    <section class="lock-card">
-      <div class="lock-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    <section class="lock-card glass">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
-      <h2 class="lock-title">KartSim 제어</h2>
-      <p class="lock-sub">비밀번호를 입력하세요. 입력값은 SHA-256으로 변환되어 전송됩니다.</p>
+      <h1 class="lock-title">KartSim 제어</h1>
+      <p class="lock-sub">비밀번호를 입력하세요. 입력값은 SHA-256 해시로 변환되어 안전하게 검증됩니다.</p>
       <form id="unlockForm" style="display:flex;flex-direction:column;gap:11px;">
-        <input id="pinInput" class="pin-input" type="password" autocomplete="off" placeholder="비밀번호" required />
+        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀번호" required />
         <label class="remember-row">
           <input id="rememberPinChk" type="checkbox" />
           <span>이 기기에서 기억 (개인 기기 전용)</span>
         </label>
-        <button class="btn btn-primary btn-center" type="submit">잠금 해제</button>
+        <button class="btn-solid pressable" type="submit">잠금 해제</button>
       </form>
     </section>
   </div>
 
-  <!-- Main Workspace -->
-  <div id="mainApp" class="app-shell locked">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <div id="sidebarLiquidLens" class="sidebar-liquid-lens" aria-hidden="true"></div>
-      <div class="brand">
-        <div class="brand-left">
-          <div class="brand-orb" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+  <!-- Desktop OS Workspace -->
+  <div id="mainApp" class="desktop-shell hidden">
+    <!-- Top Bar + Dynamic Island + Control Center Trigger -->
+    <header class="top-bar">
+      <div class="top-brand glass">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>KartSim</span>
+      </div>
+
+      <!-- Dynamic Island -->
+      <button id="dynamicIsland" class="island pressable" type="button" title="눌러서 상태 새로고침">
+        <span class="island-spinner" aria-hidden="true"></span>
+        <span id="islandDot" class="island-dot"></span>
+        <span id="islandText">확인 중</span>
+        <span id="islandSub" class="island-sub">· 대기</span>
+      </button>
+
+      <div class="top-right">
+        <button id="spotlightTrigger" class="top-pill-btn glass pressable" type="button" title="Spotlight 검색 (Cmd+K)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button id="ccTrigger" class="top-pill-btn glass pressable" type="button" title="제어센터">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
+          <span>제어센터</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Control Center Popover -->
+    <aside id="ccPopover" class="cc-popover glass" aria-label="제어센터">
+      <div class="cc-grid">
+        <button id="ccServerTile" class="cc-tile pressable" type="button">
+          <div class="cc-tile-top">
+            <span class="cc-icon-badge"><svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></span>
           </div>
-          <h1>KartSim</h1>
-        </div>
-        <span class="status-inline">
-          <span id="statusDot" class="dot pending"></span>
-          <span id="statusText">확인 중</span>
-        </span>
-      </div>
+          <div>
+            <div class="cc-tile-title">멀티서버</div>
+            <div id="ccServerSub" class="cc-tile-sub">꺼짐</div>
+          </div>
+        </button>
 
-      <div class="nav-group" data-optical-group>
-        <div class="group-label">서버</div>
-        <button id="btnServerToggle" class="btn btn-primary" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></span>
-            <span class="btn-label">멀티서버 열기</span>
-          </span>
-          <span class="btn-tag">OFF</span>
-        </button>
-        <button id="btnRestart" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
-            <span>서버 재시작</span>
-          </span>
-        </button>
-        <button id="btnStatus" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            <span>상태 진단</span>
-          </span>
-        </button>
-        <button id="btnLogs" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>
-            <span>로그 요청</span>
-          </span>
+        <button id="ccTunnelTile" class="cc-tile pressable" type="button">
+          <div class="cc-tile-top">
+            <span class="cc-icon-badge"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+          </div>
+          <div>
+            <div class="cc-tile-title">게임 터널</div>
+            <div id="ccTunnelSub" class="cc-tile-sub">꺼짐</div>
+          </div>
         </button>
       </div>
 
-      <div class="nav-group" data-optical-group>
-        <div class="group-label">접속 · 공유</div>
-        <a id="openGameLink" class="btn" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span>
-            <span>게임 열기</span>
-          </span>
-          <span class="btn-tag">↗</span>
-        </a>
-        <a id="openAdminLink" class="btn" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <span>관리자 페이지</span>
-          </span>
-          <span class="btn-tag">↗</span>
-        </a>
-        <button id="btnGameTunnelToggle" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-            <span class="btn-label">게임 터널 열기</span>
-          </span>
-          <span class="btn-tag">OFF</span>
+      <div class="seg-control" role="group" aria-label="화면 테마">
+        <div class="seg-thumb" aria-hidden="true"></div>
+        <button id="themeLightBtn" class="seg-btn" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>라이트</span>
         </button>
-        <button id="copyServerBtn" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
-            <span>서버 주소 복사</span>
-          </span>
-        </button>
-        <button id="btnTsInvite" class="btn" type="button">
-          <span class="btn-left">
-            <span class="btn-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>
-            <span>Tailscale 1회용 초대</span>
-          </span>
+        <button id="themeDarkBtn" class="seg-btn active" type="button">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>다크</span>
         </button>
       </div>
 
-      <div class="sidebar-footer">
-        <div class="theme-seg" role="group" aria-label="테마">
-          <div class="theme-lens" aria-hidden="true"></div>
-          <button id="themeLightBtn" class="theme-btn active" type="button">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <span>Light</span>
-          </button>
-          <button id="themeDarkBtn" class="theme-btn" type="button">
-            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <span>Dark</span>
-          </button>
-        </div>
-        <div class="footer-pair">
-          <button id="toggleSettingsBtn" class="btn btn-glass btn-center" type="button">설정</button>
-          <button id="lockBtn" class="btn btn-glass btn-center" type="button">잠금</button>
-        </div>
+      <div class="cc-footer-row">
+        <button id="ccTsInviteBtn" class="btn-soft pressable" type="button">Tailscale 1회용 초대</button>
+        <button id="ccLockBtn" class="btn-soft pressable" type="button">잠금</button>
       </div>
     </aside>
 
-    <!-- Right Workspace -->
-    <main class="main">
-      <div class="status-strip">
-        <div class="pills">
-          <span id="pillDb" class="pill"><span class="dot"></span><span>DB --</span></span>
-          <span id="pillMulti" class="pill"><span class="dot"></span><span>멀티 --</span></span>
-          <span id="pillWeb" class="pill"><span class="dot"></span><span>웹 --</span></span>
-          <span id="pillTunnel" class="pill"><span class="dot"></span><span>게임터널 --</span></span>
-          <span id="pillRemote" class="pill"><span class="dot"></span><span>리모컨 --</span></span>
+    <!-- Home Widgets Bento Grid -->
+    <main class="bento-grid">
+      <!-- Widget 1: Server & Visualized Port Diagnostics -->
+      <section class="widget">
+        <div class="widget-head">
+          <span class="widget-kicker">서버 상태</span>
+          <button id="toggleRawDiagBtn" class="btn-soft pressable" style="padding:4px 10px;font-size:11px;" type="button">원문 보기</button>
         </div>
-        <div class="meta-right">
-          <span id="statusTime">응답 대기</span>
+
+        <div class="server-hero">
+          <div class="server-state-text">
+            <span id="widgetServerDot" class="status-dot-lg"></span>
+            <span id="widgetServerLabel">확인 중</span>
+          </div>
+          <button id="btnServerToggle" class="btn-solid pressable" style="padding:8px 14px;font-size:12.5px;" type="button">멀티서버 열기</button>
         </div>
-      </div>
 
-      <div class="addr-line">
-        <span id="displayServerUrl">https://dongde.xyz:8780/</span>
-        <span class="label">현재 주소</span>
-      </div>
+        <div class="diag-grid" aria-label="서비스 진단">
+          <div id="diagDb" class="diag-chip"><span class="diag-dot"></span><span>DB</span></div>
+          <div id="diagMulti" class="diag-chip"><span class="diag-dot"></span><span>멀티</span></div>
+          <div id="diagWeb" class="diag-chip"><span class="diag-dot"></span><span>웹</span></div>
+          <div id="diagTunnel" class="diag-chip"><span class="diag-dot"></span><span>터널</span></div>
+          <div id="diagRemote" class="diag-chip"><span class="diag-dot"></span><span>리모컨</span></div>
+        </div>
 
-      <!-- Collapsible Settings -->
-      <section id="settingsPanel" class="panel panel-hidden">
-        <div class="settings-grid">
-          <div class="field">
-            <label for="serverUrlInput">게임 서버 주소</label>
-            <input id="serverUrlInput" type="url" placeholder="https://dongde.xyz:8780/" />
+        <pre id="rawDiagBox" class="diag-raw hidden">진단 원문이 아직 수신되지 않았습니다.</pre>
+
+        <div class="widget-actions">
+          <button id="btnRestart" class="btn-soft pressable" type="button">재시작</button>
+          <button id="btnStatus" class="btn-soft pressable" type="button">진단</button>
+          <button id="btnGameTunnelToggle" class="btn-soft pressable" type="button">터널 열기</button>
+        </div>
+      </section>
+
+      <!-- Widget 2: Address & Share -->
+      <section class="widget">
+        <div class="widget-head">
+          <span class="widget-kicker">접속 주소</span>
+          <span id="addrModeBadge" class="addr-badge">기본 주소</span>
+        </div>
+
+        <div class="addr-box">
+          <span id="displayServerUrl" class="addr-url">https://dongde.xyz:8780/</span>
+          <button id="copyServerBtn" class="btn-solid pressable" style="padding:7px 12px;font-size:12px;flex-shrink:0;" type="button">복사</button>
+        </div>
+
+        <!-- Tailscale Invite Output -->
+        <div id="tsInviteResultBox" class="inline-subcard hidden">
+          <div style="font-weight:700;">1회용 Tailscale 초대 링크 (1명 수락 후 만료)</div>
+          <div id="tsInviteUrlText" style="color:var(--muted);word-break:break-all;"></div>
+          <div>
+            <button id="copyTsInviteBtn" class="btn-solid pressable" style="padding:6px 12px;font-size:11.5px;" type="button">초대 링크 복사</button>
           </div>
-          <div class="field">
-            <label for="ctrlTopicInput">제어 토픽</label>
-            <input id="ctrlTopicInput" type="text" placeholder="kartsim-ctrl-7q3k9w" />
-          </div>
-          <div class="field">
-            <label for="logTopicInput">로그 토픽</label>
-            <input id="logTopicInput" type="text" placeholder="kartsim-log-7q3k9w" />
+        </div>
+
+        <!-- Tailscale API Key Fallback -->
+        <div id="tsFallbackBox" class="inline-subcard hidden">
+          <div id="tsFallbackMsg" style="font-weight:600;">API 키가 없거나 만료되었습니다.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="btn-soft pressable" style="padding:5px 10px;font-size:11.5px;" href="https://login.tailscale.com/admin/settings/keys" target="_blank" rel="noopener noreferrer">API 키 발급 ↗</a>
+            <a class="btn-soft pressable" style="padding:5px 10px;font-size:11.5px;" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener noreferrer">직접 발급 ↗</a>
           </div>
           <div style="display:flex;gap:6px;">
-            <button id="saveSettingsBtn" class="btn btn-primary btn-center" style="width:auto;padding:9px 16px;" type="button">저장</button>
-            <button id="resetSettingsBtn" class="btn btn-glass btn-center" style="width:auto;padding:9px 14px;" type="button">복원</button>
+            <input id="tsApiKeyInput" class="field-input" type="password" placeholder="tskey-api-... 붙여넣기" style="padding:7px 10px;font-size:12px;" />
+            <button id="saveTsKeyBtn" class="btn-solid pressable" style="padding:7px 12px;font-size:12px;" type="button">저장</button>
           </div>
         </div>
-      </section>
 
-      <!-- Tailscale Invite Result -->
-      <section id="tsInviteResultBox" class="panel panel-hidden">
-        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">1회용 Tailscale 초대 링크 (1명 수락 후 자동 만료)</div>
-        <div id="tsInviteUrlText" style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:8px;"></div>
-        <button id="copyTsInviteBtn" class="btn btn-primary btn-center" style="width:auto;padding:8px 16px;" type="button">초대 링크 복사</button>
-      </section>
-
-      <!-- Tailscale Fallback -->
-      <section id="tsFallbackBox" class="panel panel-hidden">
-        <div id="tsFallbackMsg" style="font-size:12px;font-weight:600;margin-bottom:8px;">API 키가 없거나 만료되었습니다.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-          <a class="btn btn-glass btn-center" style="width:auto;padding:8px 14px;" href="https://login.tailscale.com/admin/settings/keys" target="_blank" rel="noopener noreferrer">API 키 발급 ↗</a>
-          <a class="btn btn-glass btn-center" style="width:auto;padding:8px 14px;" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener noreferrer">직접 링크 발급 ↗</a>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <input id="tsApiKeyInput" type="password" placeholder="tskey-api-... 붙여넣기" style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-size:12.5px;outline:none;" />
-          <button id="saveTsKeyBtn" class="btn btn-primary btn-center" style="width:auto;padding:8px 16px;" type="button">저장</button>
+        <div class="widget-actions">
+          <a id="openGameLink" class="btn-soft pressable" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer">게임 열기 ↗</a>
+          <a id="openAdminLink" class="btn-soft pressable" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer">관리자 ↗</a>
+          <button id="btnTsInvite" class="btn-soft pressable" type="button">Tailscale 초대</button>
         </div>
       </section>
 
-      <!-- Remote Command Input -->
-      <div class="cmd-row">
-        <textarea id="shInput" class="cmd-input" rows="2" placeholder="맥북에서 실행할 명령어 입력 (예: uptime · Cmd+Enter 실행)"></textarea>
-        <div class="cmd-actions">
-          <button id="btnRunSh" class="btn btn-primary" type="button">실행</button>
-          <button id="btnCopyLastLog" class="btn btn-glass" type="button">결과 복사</button>
-        </div>
-      </div>
-
-      <!-- Live Log Output -->
-      <section class="log-section">
-        <div class="log-bar">
-          <span class="log-title">실시간 맥북 응답 로그</span>
-          <div class="log-btns">
-            <button id="copyLogMiniBtn" class="mini-btn dark" type="button">결과 복사</button>
-            <button id="refreshLogBtn" class="mini-btn" type="button">새로고침</button>
+      <!-- Widget 3: Recent Logs & Quick Shell -->
+      <section class="widget widget-wide">
+        <div class="widget-head">
+          <span class="widget-kicker">최근 로그 · 빠른 명령</span>
+          <div style="display:flex;gap:6px;">
+            <button id="openSplitBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">분할 화면</button>
+            <button id="copyLogHomeBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">결과 복사</button>
+            <button id="refreshLogHomeBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">새로고침</button>
           </div>
         </div>
-        <pre id="logBox" class="log-box">아직 수신된 로그가 없습니다. 왼쪽에서 '상태 진단'을 눌러 보세요.</pre>
+
+        <div class="quick-cmd-bar">
+          <input id="quickShInput" class="field-input" type="text" placeholder="맥북 명령어 입력 후 Enter (예: uptime)" />
+          <button id="quickRunShBtn" class="btn-solid pressable" style="padding:10px 16px;flex-shrink:0;" type="button">실행</button>
+        </div>
+
+        <div class="console-surface">
+          <pre id="homeLogBox" class="log-pre">아직 수신된 로그가 없습니다. 상단 캡슐이나 '진단'을 눌러 확인해 보세요.</pre>
+        </div>
       </section>
     </main>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Server Dock Icon Long-Press / Right-Click Menu -->
+  <div id="serverCtxMenu" class="context-menu glass" role="menu">
+    <button class="ctx-item pressable" type="button" data-ctx-action="toggle-server">
+      <span id="ctxServerToggleLabel">멀티서버 열기</span>
+    </button>
+    <button class="ctx-item pressable" type="button" data-ctx-action="restart">
+      <span>서버 재시작</span>
+    </button>
+    <button class="ctx-item pressable" type="button" data-ctx-action="status">
+      <span>상태 진단</span>
+    </button>
+    <button class="ctx-item pressable" type="button" data-ctx-action="toggle-tunnel">
+      <span id="ctxTunnelToggleLabel">게임 터널 열기</span>
+    </button>
+  </div>
+
+  <!-- Bottom Floating macOS Dock -->
+  <div id="dockWrap" class="dock-wrap hidden">
+    <nav id="dock" class="dock" aria-label="앱 독">
+      <button id="dockServer" class="dock-item" type="button" data-app="server" aria-label="서버">
+        <span class="dock-label">서버 (길게 눌러 메뉴)</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7.5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button id="dockTerminal" class="dock-item" type="button" data-app="terminal" aria-label="터미널 분할 화면">
+        <span class="dock-label">터미널 · 로그 분할</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button id="dockLogs" class="dock-item" type="button" data-app="logs" aria-label="로그">
+        <span class="dock-label">로그</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <a id="dockGame" class="dock-item" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer" aria-label="게임 열기">
+        <span class="dock-label">게임 열기 ↗</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </a>
+
+      <a id="dockAdmin" class="dock-item" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer" aria-label="관리자 페이지">
+        <span class="dock-label">관리자 ↗</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </a>
+
+      <button id="dockSettings" class="dock-item" type="button" data-app="settings" aria-label="설정">
+        <span class="dock-label">설정</span>
+        <span class="dock-icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- App Window Modal -->
+  <div id="windowBackdrop" class="window-backdrop" aria-hidden="true">
+    <section class="app-window glass" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
+      <div class="window-titlebar">
+        <div class="traffic-lights">
+          <button id="windowCloseBtn" class="tl-close" type="button" aria-label="창 닫기"></button>
+          <span class="tl-dim"></span>
+          <span class="tl-dim"></span>
+        </div>
+        <div id="windowTitle" class="window-title">앱</div>
+        <button id="windowCloseTextBtn" class="btn-soft pressable" style="padding:4px 10px;font-size:11.5px;" type="button">닫기</button>
+      </div>
+
+      <div class="window-body">
+        <!-- App View: Server -->
+        <div id="viewServer" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="winServerToggleBtn" class="btn-solid pressable" type="button">멀티서버 열기</button>
+            <button id="winRestartBtn" class="btn-soft pressable" type="button">서버 재시작</button>
+            <button id="winStatusBtn" class="btn-soft pressable" type="button">상태 진단</button>
+            <button id="winLogsBtn" class="btn-soft pressable" type="button">서버 로그 요청</button>
+            <button id="winTunnelBtn" class="btn-soft pressable" type="button">게임 터널 열기</button>
+          </div>
+          <div class="console-surface">
+            <pre id="winDiagRaw" class="log-pre" style="max-height:320px;">진단 결과 대기 중...</pre>
+          </div>
+        </div>
+
+        <!-- App View: Split Terminal & Live Logs -->
+        <div id="viewTerminal" class="hidden">
+          <div class="split-view">
+            <div class="split-pane">
+              <div class="split-pane-head">
+                <span>원격 터미널 (맥북)</span>
+                <span style="font-weight:500;">⌘+Enter 실행</span>
+              </div>
+              <textarea id="splitShInput" class="cmd-textarea" placeholder="맥북에서 실행할 쉘 명령어를 입력하세요..."></textarea>
+              <div class="chip-row">
+                <button class="cmd-chip pressable" type="button" data-quick-cmd="uptime">uptime</button>
+                <button class="cmd-chip pressable" type="button" data-quick-cmd="df -h /">df -h</button>
+                <button class="cmd-chip pressable" type="button" data-quick-cmd="tailscale status">tailscale status</button>
+                <button class="cmd-chip pressable" type="button" data-quick-cmd="lsof -nP -iTCP:8780 -sTCP:LISTEN">포트 8780</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button id="splitRunBtn" class="btn-solid pressable" style="flex:1;" type="button">명령어 실행</button>
+                <button id="splitCopyBtn" class="btn-soft pressable" type="button">결과 복사</button>
+              </div>
+            </div>
+
+            <div class="split-pane">
+              <div class="split-pane-head">
+                <span>실시간 응답 로그</span>
+                <button id="splitRefreshBtn" class="btn-soft pressable" style="padding:3px 9px;font-size:11px;" type="button">새로고침</button>
+              </div>
+              <pre id="splitLogBox" class="split-log-pre">아직 수신된 로그가 없습니다.</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- App View: Full Logs -->
+        <div id="viewLogs" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--muted);">최근 30분간 수신된 맥북 응답</span>
+            <div style="display:flex;gap:8px;">
+              <button id="fullLogReqBtn" class="btn-soft pressable" type="button">서버 로그 요청</button>
+              <button id="fullLogCopyBtn" class="btn-soft pressable" type="button">최근 결과 복사</button>
+              <button id="fullLogRefreshBtn" class="btn-solid pressable" style="padding:8px 14px;font-size:12.5px;" type="button">새로고침</button>
+            </div>
+          </div>
+          <div class="console-surface">
+            <pre id="fullLogBox" class="log-pre" style="max-height:56vh;">아직 수신된 로그가 없습니다.</pre>
+          </div>
+        </div>
+
+        <!-- App View: Settings -->
+        <div id="viewSettings" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="settings-form-grid">
+            <div class="form-field full">
+              <label for="serverUrlInput">기본 게임 서버 주소</label>
+              <input id="serverUrlInput" class="field-input" type="url" placeholder="https://dongde.xyz:8780/" />
+            </div>
+            <div class="form-field">
+              <label for="ctrlTopicInput">제어 토픽 (ntfy)</label>
+              <input id="ctrlTopicInput" class="field-input" type="text" placeholder="kartsim-ctrl-7q3k9w" />
+            </div>
+            <div class="form-field">
+              <label for="logTopicInput">로그 토픽 (ntfy)</label>
+              <input id="logTopicInput" class="field-input" type="text" placeholder="kartsim-log-7q3k9w" />
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--line);">
+            <div style="display:flex;gap:8px;">
+              <button id="saveSettingsBtn" class="btn-solid pressable" type="button">설정 저장</button>
+              <button id="resetSettingsBtn" class="btn-soft pressable" type="button">기본값 복원</button>
+            </div>
+            <button id="settingsLockBtn" class="btn-soft pressable" type="button">지금 잠금</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Spotlight Search Modal (Cmd+K) -->
+  <div id="spotlightBackdrop" class="spotlight-backdrop" aria-hidden="true">
+    <div class="spotlight-box glass" role="dialog" aria-modal="true" aria-label="Spotlight 검색">
+      <div class="spotlight-input-row">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="spotlightInput" class="spotlight-input" type="text" placeholder="기능 검색 또는 '> 명령어'로 맥북 실행..." autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div id="spotlightList" class="spotlight-list"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1143,9 +1738,9 @@
       const PIN_SESSION_KEY = "kartsim_remote_hash_sess_v2";
       const PIN_LOCAL_KEY = "kartsim_remote_hash_local_v2";
 
-      /* ---- Theme Switcher ---- */
+      /* ---- Theme ---- */
       function applyTheme(mode) {
-        const next = mode === "dark" ? "dark" : "light";
+        const next = mode === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         const l = document.getElementById("themeLightBtn");
         const d = document.getElementById("themeDarkBtn");
@@ -1155,146 +1750,9 @@
         }
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       }
-      try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) { applyTheme("light"); }
+      try { applyTheme(localStorage.getItem(THEME_KEY) || "dark"); } catch (e) { applyTheme("dark"); }
 
-      /* ---- Surface-Tension Liquid-Droplet Hover Lens (Stretch '쫙' -> Snap '톡', Zero Wobble) ---- */
-      function initSidebarLiquidLens() {
-        const sidebar = document.querySelector(".sidebar");
-        const lens = document.getElementById("sidebarLiquidLens");
-        if (!sidebar || !lens) return;
-        const items = Array.from(sidebar.querySelectorAll(".nav-group .btn"));
-        if (!items.length) return;
-
-        let curTop = 0, curBot = 40;
-        let tgtTop = 0, tgtBot = 40;
-        let travelDist = 40;
-        let visible = false;
-        let hideTimer = null;
-        let lastTime = performance.now();
-        let activeEl = null;
-
-        function measure(el) {
-          const sRect = sidebar.getBoundingClientRect();
-          const r = el.getBoundingClientRect();
-          return {
-            left: r.left - sRect.left,
-            width: r.width,
-            top: r.top - sRect.top,
-            bot: r.bottom - sRect.top
-          };
-        }
-
-        function enterItem(item) {
-          if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-          activeEl = item;
-          const m = measure(item);
-          lens.style.left = m.left.toFixed(1) + "px";
-          lens.style.width = m.width.toFixed(1) + "px";
-
-          if (!visible) {
-            curTop = m.top;
-            curBot = m.bot;
-            tgtTop = m.top;
-            tgtBot = m.bot;
-            travelDist = Math.max(24, m.bot - m.top);
-            visible = true;
-            lens.style.height = (curBot - curTop).toFixed(2) + "px";
-            lens.style.transform = "translate3d(0, " + curTop.toFixed(2) + "px, 0) scaleX(1)";
-            lens.style.opacity = "1";
-          } else {
-            const prevMid = (curTop + curBot) * 0.5;
-            const nextMid = (m.top + m.bot) * 0.5;
-            travelDist = Math.max(28, Math.abs(nextMid - prevMid));
-            tgtTop = m.top;
-            tgtBot = m.bot;
-          }
-        }
-
-        items.forEach(function (item) {
-          item.addEventListener("pointerenter", function () { enterItem(item); });
-          item.addEventListener("focus", function () { enterItem(item); });
-        });
-
-        sidebar.addEventListener("pointerleave", function () {
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(function () {
-            visible = false;
-            activeEl = null;
-            lens.style.opacity = "0";
-          }, 70);
-        });
-
-        window.addEventListener("resize", function () {
-          if (visible && activeEl) {
-            const m = measure(activeEl);
-            lens.style.left = m.left.toFixed(1) + "px";
-            lens.style.width = m.width.toFixed(1) + "px";
-            curTop = tgtTop = m.top;
-            curBot = tgtBot = m.bot;
-          }
-        });
-
-        function tick(now) {
-          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-          lastTime = now;
-
-          if (visible) {
-            const tgtH = tgtBot - tgtTop;
-            const curMid = (curTop + curBot) * 0.5;
-            const tgtMid = (tgtTop + tgtBot) * 0.5;
-            const movingDown = tgtMid >= curMid;
-
-            const kLead = 26;
-            const leadRemain = movingDown ? Math.abs(tgtBot - curBot) : Math.abs(tgtTop - curTop);
-            const leadProgress = Math.max(0, Math.min(1, 1 - leadRemain / travelDist));
-            // Surface tension: tail sticks briefly (stretch '쫙') then snaps cleanly ('톡') with zero wobble
-            const kTrail = 9.2 + 25.5 * (leadProgress * leadProgress);
-
-            const aLead = 1 - Math.exp(-kLead * dt);
-            const aTrail = 1 - Math.exp(-kTrail * dt);
-
-            if (movingDown) {
-              curBot += (tgtBot - curBot) * aLead;
-              curTop += (tgtTop - curTop) * aTrail;
-            } else {
-              curTop += (tgtTop - curTop) * aLead;
-              curBot += (tgtBot - curBot) * aTrail;
-            }
-
-            if (Math.abs(tgtTop - curTop) < 0.08) curTop = tgtTop;
-            if (Math.abs(tgtBot - curBot) < 0.08) curBot = tgtBot;
-
-            const h = Math.max(tgtH, curBot - curTop);
-            const stretchPx = Math.max(0, h - tgtH);
-            // Subtle volume-preserving waist pinch during stretch, settles cleanly back to 1 on snap
-            const scaleX = 1 - Math.min(0.055, stretchPx * 0.0011);
-
-            lens.style.height = h.toFixed(2) + "px";
-            lens.style.transform =
-              "translate3d(0, " + curTop.toFixed(2) + "px, 0) scaleX(" + scaleX.toFixed(4) + ")";
-          }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      /* ---- Optical Press Ripple on All Buttons ---- */
-      document.addEventListener("pointerdown", function (e) {
-        const btn = e.target.closest(".btn");
-        if (!btn || btn.disabled) return;
-        const rect = btn.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height) * 0.65;
-        const ripple = document.createElement("span");
-        ripple.className = "optical-ripple";
-        ripple.style.width = size + "px";
-        ripple.style.height = size + "px";
-        ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
-        ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
-        btn.appendChild(ripple);
-        setTimeout(function () { ripple.remove(); }, 560);
-      });
-
-      /* ---- Core KartSim Remote Control Logic ---- */
+      /* ---- Core Helpers ---- */
       async function toSha256Hex(str) {
         const trimmed = String(str || "");
         if (/^[a-f0-9]{64}$/i.test(trimmed)) return trimmed.toLowerCase();
@@ -1335,46 +1793,76 @@
         }
       }
 
+      function normalizeBaseUrl(url) {
+        const trimmed = String(url || "").trim() || DEFAULTS.serverUrl;
+        return trimmed.endsWith("/") ? trimmed : trimmed + "/";
+      }
+
+      /* ---- State ---- */
       let config = loadConfig();
       let activeAuthToken = getSavedHash();
-      let toastTimer = null;
       let pollTimer = null;
       let latestLogText = "";
+      let latestDiagRaw = "";
       let lastAuthFailTs = 0;
       let isServerRunning = false;
       let activeTunnelGameUrl = "";
       let lastTsInviteUrl = "";
+      let currentOpenApp = null;
+      let islandBusyTimer = null;
+      let alertTimer = null;
+      let lastStatusTimeStr = "대기";
 
       const els = {
+        alertBanner: document.getElementById("alertBanner"),
+        alertBannerText: document.getElementById("alertBannerText"),
+        alertBannerClose: document.getElementById("alertBannerClose"),
         lockOverlay: document.getElementById("lockOverlay"),
         unlockForm: document.getElementById("unlockForm"),
         pinInput: document.getElementById("pinInput"),
         rememberPinChk: document.getElementById("rememberPinChk"),
         mainApp: document.getElementById("mainApp"),
-        lockBtn: document.getElementById("lockBtn"),
-        statusDot: document.getElementById("statusDot"),
-        statusText: document.getElementById("statusText"),
-        statusTime: document.getElementById("statusTime"),
-        pillDb: document.getElementById("pillDb"),
-        pillMulti: document.getElementById("pillMulti"),
-        pillWeb: document.getElementById("pillWeb"),
-        pillTunnel: document.getElementById("pillTunnel"),
-        pillRemote: document.getElementById("pillRemote"),
-        settingsPanel: document.getElementById("settingsPanel"),
-        toggleSettingsBtn: document.getElementById("toggleSettingsBtn"),
-        serverUrlInput: document.getElementById("serverUrlInput"),
-        ctrlTopicInput: document.getElementById("ctrlTopicInput"),
-        logTopicInput: document.getElementById("logTopicInput"),
-        saveSettingsBtn: document.getElementById("saveSettingsBtn"),
-        resetSettingsBtn: document.getElementById("resetSettingsBtn"),
+        dockWrap: document.getElementById("dockWrap"),
+        dock: document.getElementById("dock"),
+        dockServer: document.getElementById("dockServer"),
+        dockTerminal: document.getElementById("dockTerminal"),
+        dockLogs: document.getElementById("dockLogs"),
+        dockGame: document.getElementById("dockGame"),
+        dockAdmin: document.getElementById("dockAdmin"),
+        dockSettings: document.getElementById("dockSettings"),
+        dynamicIsland: document.getElementById("dynamicIsland"),
+        islandDot: document.getElementById("islandDot"),
+        islandText: document.getElementById("islandText"),
+        islandSub: document.getElementById("islandSub"),
+        spotlightTrigger: document.getElementById("spotlightTrigger"),
+        ccTrigger: document.getElementById("ccTrigger"),
+        ccPopover: document.getElementById("ccPopover"),
+        ccServerTile: document.getElementById("ccServerTile"),
+        ccServerSub: document.getElementById("ccServerSub"),
+        ccTunnelTile: document.getElementById("ccTunnelTile"),
+        ccTunnelSub: document.getElementById("ccTunnelSub"),
+        ccTsInviteBtn: document.getElementById("ccTsInviteBtn"),
+        ccLockBtn: document.getElementById("ccLockBtn"),
+        themeLightBtn: document.getElementById("themeLightBtn"),
+        themeDarkBtn: document.getElementById("themeDarkBtn"),
+        widgetServerDot: document.getElementById("widgetServerDot"),
+        widgetServerLabel: document.getElementById("widgetServerLabel"),
         btnServerToggle: document.getElementById("btnServerToggle"),
         btnRestart: document.getElementById("btnRestart"),
         btnStatus: document.getElementById("btnStatus"),
-        btnLogs: document.getElementById("btnLogs"),
+        btnGameTunnelToggle: document.getElementById("btnGameTunnelToggle"),
+        toggleRawDiagBtn: document.getElementById("toggleRawDiagBtn"),
+        rawDiagBox: document.getElementById("rawDiagBox"),
+        diagDb: document.getElementById("diagDb"),
+        diagMulti: document.getElementById("diagMulti"),
+        diagWeb: document.getElementById("diagWeb"),
+        diagTunnel: document.getElementById("diagTunnel"),
+        diagRemote: document.getElementById("diagRemote"),
+        addrModeBadge: document.getElementById("addrModeBadge"),
+        displayServerUrl: document.getElementById("displayServerUrl"),
+        copyServerBtn: document.getElementById("copyServerBtn"),
         openGameLink: document.getElementById("openGameLink"),
         openAdminLink: document.getElementById("openAdminLink"),
-        copyServerBtn: document.getElementById("copyServerBtn"),
-        btnGameTunnelToggle: document.getElementById("btnGameTunnelToggle"),
         btnTsInvite: document.getElementById("btnTsInvite"),
         tsInviteResultBox: document.getElementById("tsInviteResultBox"),
         tsInviteUrlText: document.getElementById("tsInviteUrlText"),
@@ -1383,81 +1871,150 @@
         tsFallbackMsg: document.getElementById("tsFallbackMsg"),
         tsApiKeyInput: document.getElementById("tsApiKeyInput"),
         saveTsKeyBtn: document.getElementById("saveTsKeyBtn"),
-        displayServerUrl: document.getElementById("displayServerUrl"),
-        shInput: document.getElementById("shInput"),
-        btnRunSh: document.getElementById("btnRunSh"),
-        btnCopyLastLog: document.getElementById("btnCopyLastLog"),
-        copyLogMiniBtn: document.getElementById("copyLogMiniBtn"),
-        refreshLogBtn: document.getElementById("refreshLogBtn"),
-        logBox: document.getElementById("logBox"),
-        toast: document.getElementById("toast"),
-        themeLightBtn: document.getElementById("themeLightBtn"),
-        themeDarkBtn: document.getElementById("themeDarkBtn")
+        quickShInput: document.getElementById("quickShInput"),
+        quickRunShBtn: document.getElementById("quickRunShBtn"),
+        openSplitBtn: document.getElementById("openSplitBtn"),
+        copyLogHomeBtn: document.getElementById("copyLogHomeBtn"),
+        refreshLogHomeBtn: document.getElementById("refreshLogHomeBtn"),
+        homeLogBox: document.getElementById("homeLogBox"),
+        serverCtxMenu: document.getElementById("serverCtxMenu"),
+        ctxServerToggleLabel: document.getElementById("ctxServerToggleLabel"),
+        ctxTunnelToggleLabel: document.getElementById("ctxTunnelToggleLabel"),
+        windowBackdrop: document.getElementById("windowBackdrop"),
+        windowTitle: document.getElementById("windowTitle"),
+        windowCloseBtn: document.getElementById("windowCloseBtn"),
+        windowCloseTextBtn: document.getElementById("windowCloseTextBtn"),
+        viewServer: document.getElementById("viewServer"),
+        viewTerminal: document.getElementById("viewTerminal"),
+        viewLogs: document.getElementById("viewLogs"),
+        viewSettings: document.getElementById("viewSettings"),
+        winServerToggleBtn: document.getElementById("winServerToggleBtn"),
+        winRestartBtn: document.getElementById("winRestartBtn"),
+        winStatusBtn: document.getElementById("winStatusBtn"),
+        winLogsBtn: document.getElementById("winLogsBtn"),
+        winTunnelBtn: document.getElementById("winTunnelBtn"),
+        winDiagRaw: document.getElementById("winDiagRaw"),
+        splitShInput: document.getElementById("splitShInput"),
+        splitRunBtn: document.getElementById("splitRunBtn"),
+        splitCopyBtn: document.getElementById("splitCopyBtn"),
+        splitRefreshBtn: document.getElementById("splitRefreshBtn"),
+        splitLogBox: document.getElementById("splitLogBox"),
+        fullLogReqBtn: document.getElementById("fullLogReqBtn"),
+        fullLogCopyBtn: document.getElementById("fullLogCopyBtn"),
+        fullLogRefreshBtn: document.getElementById("fullLogRefreshBtn"),
+        fullLogBox: document.getElementById("fullLogBox"),
+        serverUrlInput: document.getElementById("serverUrlInput"),
+        ctrlTopicInput: document.getElementById("ctrlTopicInput"),
+        logTopicInput: document.getElementById("logTopicInput"),
+        saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+        resetSettingsBtn: document.getElementById("resetSettingsBtn"),
+        settingsLockBtn: document.getElementById("settingsLockBtn"),
+        spotlightBackdrop: document.getElementById("spotlightBackdrop"),
+        spotlightInput: document.getElementById("spotlightInput"),
+        spotlightList: document.getElementById("spotlightList")
       };
 
-      els.themeLightBtn.addEventListener("click", function () { applyTheme("light"); });
-      els.themeDarkBtn.addEventListener("click", function () { applyTheme("dark"); });
-
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          els.toast.classList.remove("show");
-        }, 2500);
+      /* ---- Top Error Banner (Errors Only) ---- */
+      function showErrorBanner(msg) {
+        els.alertBannerText.textContent = msg;
+        els.alertBanner.classList.add("show");
+        if (alertTimer) clearTimeout(alertTimer);
+        alertTimer = setTimeout(function () {
+          els.alertBanner.classList.remove("show");
+        }, 4200);
       }
 
-      function normalizeBaseUrl(url) {
-        const trimmed = String(url || "").trim() || DEFAULTS.serverUrl;
-        return trimmed.endsWith("/") ? trimmed : trimmed + "/";
+      els.alertBannerClose.addEventListener("click", function () {
+        els.alertBanner.classList.remove("show");
+      });
+
+      /* ---- Dynamic Island Controller ---- */
+      function setIsland(mode, text, subText, busy) {
+        els.dynamicIsland.classList.toggle("busy", Boolean(busy));
+        els.islandDot.className = "island-dot " + (mode === "on" ? "on" : mode === "warn" ? "warn" : mode === "err" ? "err" : "");
+        els.islandText.textContent = text;
+        els.islandSub.textContent = subText ? "· " + subText : "";
+      }
+
+      function pulseIslandActivity(label, durationMs) {
+        if (islandBusyTimer) clearTimeout(islandBusyTimer);
+        setIsland("warn", label, "진행 중", true);
+        islandBusyTimer = setTimeout(function () {
+          els.dynamicIsland.classList.remove("busy");
+          syncStatusLabels();
+        }, durationMs || 2600);
+      }
+
+      function flashIslandNote(msg) {
+        if (islandBusyTimer) clearTimeout(islandBusyTimer);
+        setIsland(isServerRunning ? "on" : "", msg, "", false);
+        islandBusyTimer = setTimeout(function () {
+          syncStatusLabels();
+        }, 1800);
+      }
+
+      let lastBadgeMode = "pending";
+      let lastBadgeText = "확인 중";
+
+      function syncStatusLabels() {
+        const mode = lastBadgeMode === "running" ? "on" : lastBadgeMode === "pending" ? "warn" : "";
+        setIsland(mode, lastBadgeText, lastStatusTimeStr, false);
+        els.widgetServerDot.className = "status-dot-lg " + (lastBadgeMode === "running" ? "on" : lastBadgeMode === "pending" ? "warn" : "");
+        els.widgetServerLabel.textContent = lastBadgeMode === "running" ? "서버 ON" : lastBadgeMode === "stopped" ? "서버 OFF" : lastBadgeText;
+      }
+
+      /* ---- Effective URLs (x.gd/kartsev when tunnel ON) ---- */
+      function applyEffectiveUrl(url, isTunnel) {
+        const base = normalizeBaseUrl(url);
+        const publicUrl = isTunnel ? TUNNEL_PUBLIC_URL : base;
+        const adminUrl = base + "multiplayer/admin";
+        els.displayServerUrl.textContent = publicUrl;
+        els.openGameLink.href = publicUrl;
+        els.dockGame.href = publicUrl;
+        els.openAdminLink.href = adminUrl;
+        els.dockAdmin.href = adminUrl;
+        els.addrModeBadge.textContent = isTunnel ? "외부 터널 ON" : "기본 주소";
+        els.addrModeBadge.classList.toggle("tunnel", Boolean(isTunnel));
       }
 
       function syncUiFromConfig() {
         els.serverUrlInput.value = normalizeBaseUrl(config.serverUrl);
         els.ctrlTopicInput.value = config.ctrlTopic;
         els.logTopicInput.value = config.logTopic;
-        if (activeTunnelGameUrl) {
-          applyEffectiveUrl(activeTunnelGameUrl, true);
-        } else {
-          applyEffectiveUrl(config.serverUrl, false);
-        }
+        if (activeTunnelGameUrl) applyEffectiveUrl(activeTunnelGameUrl, true);
+        else applyEffectiveUrl(config.serverUrl, false);
+      }
+
+      function setDiagChip(el, on) {
+        el.className = "diag-chip " + (on ? "on" : "off");
       }
 
       function setServerToggleUi(running) {
         isServerRunning = Boolean(running);
-        const label = els.btnServerToggle.querySelector(".btn-label");
-        const tag = els.btnServerToggle.querySelector(".btn-tag");
-        if (isServerRunning) {
-          if (label) label.textContent = "멀티서버 닫기";
-          if (tag) { tag.textContent = "ON"; tag.className = "btn-tag tag-on"; }
-          els.btnServerToggle.classList.add("btn-primary");
-        } else {
-          if (label) label.textContent = "멀티서버 열기";
-          if (tag) { tag.textContent = "OFF"; tag.className = "btn-tag"; }
-          els.btnServerToggle.classList.remove("btn-primary");
-        }
+        const label = isServerRunning ? "멀티서버 닫기" : "멀티서버 열기";
+        els.btnServerToggle.textContent = label;
+        els.winServerToggleBtn.textContent = label;
+        els.ctxServerToggleLabel.textContent = label;
+        els.ccServerTile.classList.toggle("active", isServerRunning);
+        els.ccServerSub.textContent = isServerRunning ? "실행 중" : "꺼짐";
+        els.dockServer.classList.toggle("running", isServerRunning);
       }
 
       function setTunnelToggleUi(open) {
-        setPill(els.pillTunnel, "게임터널", Boolean(open));
-        const label = els.btnGameTunnelToggle.querySelector(".btn-label");
-        const tag = els.btnGameTunnelToggle.querySelector(".btn-tag");
-        if (open) {
-          if (label) label.textContent = "게임 터널 닫기";
-          if (tag) { tag.textContent = "ON"; tag.className = "btn-tag tag-on"; }
-          els.btnGameTunnelToggle.classList.add("btn-primary");
-        } else {
-          if (label) label.textContent = "게임 터널 열기";
-          if (tag) { tag.textContent = "OFF"; tag.className = "btn-tag"; }
-          els.btnGameTunnelToggle.classList.remove("btn-primary");
-        }
+        setDiagChip(els.diagTunnel, Boolean(open));
+        const label = open ? "터널 닫기" : "터널 열기";
+        els.btnGameTunnelToggle.textContent = label;
+        els.winTunnelBtn.textContent = open ? "게임 터널 닫기" : "게임 터널 열기";
+        els.ctxTunnelToggleLabel.textContent = open ? "게임 터널 닫기" : "게임 터널 열기";
+        els.ccTunnelTile.classList.toggle("active", Boolean(open));
+        els.ccTunnelSub.textContent = open ? "열림" : "꺼짐";
       }
 
       function copyText(text, label) {
-        if (!text) { showToast("복사할 내용이 없습니다"); return; }
+        if (!text) { showErrorBanner("복사할 내용이 없습니다."); return; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            showToast(label + " 복사됨");
+            flashIslandNote(label + " 복사됨");
           }).catch(function () { fallbackCopy(text, label); });
         } else {
           fallbackCopy(text, label);
@@ -1475,72 +2032,322 @@
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          showToast(label + " 복사됨");
+          flashIslandNote(label + " 복사됨");
         } catch (e) {
-          showToast("복사 실패");
+          showErrorBanner("클립보드 복사에 실패했습니다.");
         }
       }
 
-      function setStatusBadge(mode, text, timeStr) {
-        els.statusDot.className = "dot " + (mode === "running" ? "on" : mode === "pending" ? "pending" : "");
-        els.statusText.textContent = text;
-        if (timeStr) els.statusTime.textContent = timeStr;
-      }
+      /* ---- App Window Manager ---- */
+      const APP_META = {
+        server: { title: "서버 · 진단", view: els.viewServer, dock: els.dockServer },
+        terminal: { title: "터미널 · 실시간 로그", view: els.viewTerminal, dock: els.dockTerminal },
+        logs: { title: "실시간 로그", view: els.viewLogs, dock: els.dockLogs },
+        settings: { title: "설정", view: els.viewSettings, dock: els.dockSettings }
+      };
 
-      function applyEffectiveUrl(url, isTunnel) {
-        const base = normalizeBaseUrl(url);
-        if (isTunnel) {
-          els.openGameLink.href = TUNNEL_PUBLIC_URL;
-          els.openAdminLink.href = base + "multiplayer/admin";
-          els.displayServerUrl.textContent = TUNNEL_PUBLIC_URL;
-        } else {
-          els.openGameLink.href = base;
-          els.openAdminLink.href = base + "multiplayer/admin";
-          els.displayServerUrl.textContent = base;
+      function openApp(appKey) {
+        const meta = APP_META[appKey];
+        if (!meta) return;
+        closeControlCenter();
+        closeContextMenu();
+        Object.keys(APP_META).forEach(function (k) {
+          APP_META[k].view.classList.add("hidden");
+          APP_META[k].dock.classList.remove("open");
+        });
+        meta.view.classList.remove("hidden");
+        meta.dock.classList.add("open");
+        els.windowTitle.textContent = meta.title;
+        currentOpenApp = appKey;
+        els.windowBackdrop.classList.add("open");
+        els.windowBackdrop.setAttribute("aria-hidden", "false");
+        if (appKey === "terminal") {
+          setTimeout(function () { els.splitShInput.focus(); }, 180);
         }
       }
 
-      function setPill(el, label, on) {
-        el.className = "pill " + (on ? "on" : "off");
-        el.innerHTML = '<span class="dot"></span><span>' + label + " " + (on ? "ON" : "OFF") + "</span>";
+      function closeApp() {
+        els.windowBackdrop.classList.remove("open");
+        els.windowBackdrop.setAttribute("aria-hidden", "true");
+        Object.keys(APP_META).forEach(function (k) {
+          APP_META[k].dock.classList.remove("open");
+        });
+        currentOpenApp = null;
       }
 
+      els.windowCloseBtn.addEventListener("click", closeApp);
+      els.windowCloseTextBtn.addEventListener("click", closeApp);
+      els.windowBackdrop.addEventListener("click", function (e) {
+        if (e.target === els.windowBackdrop) closeApp();
+      });
+
+      /* ---- Control Center ---- */
+      function toggleControlCenter() {
+        closeContextMenu();
+        els.ccPopover.classList.toggle("open");
+      }
+
+      function closeControlCenter() {
+        els.ccPopover.classList.remove("open");
+      }
+
+      els.ccTrigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleControlCenter();
+      });
+
+      /* ---- Long-Press / Right-Click Context Menu on Server Dock Icon ---- */
+      function openServerContextMenu() {
+        closeControlCenter();
+        const r = els.dockServer.getBoundingClientRect();
+        const menuW = 192;
+        const left = Math.max(12, Math.min(window.innerWidth - menuW - 12, r.left + r.width / 2 - menuW / 2));
+        els.serverCtxMenu.style.left = left + "px";
+        els.serverCtxMenu.style.bottom = (window.innerHeight - r.top + 12) + "px";
+        els.serverCtxMenu.classList.add("open");
+      }
+
+      function closeContextMenu() {
+        els.serverCtxMenu.classList.remove("open");
+      }
+
+      let longPressTimer = null;
+      let longPressTriggered = false;
+
+      els.dockServer.addEventListener("pointerdown", function (e) {
+        if (e.button === 2) return;
+        longPressTriggered = false;
+        longPressTimer = setTimeout(function () {
+          longPressTriggered = true;
+          openServerContextMenu();
+        }, 420);
+      });
+
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+        els.dockServer.addEventListener(ev, function () {
+          if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+        });
+      });
+
+      els.dockServer.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        openServerContextMenu();
+      });
+
+      els.serverCtxMenu.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-ctx-action]");
+        if (!btn) return;
+        const act = btn.getAttribute("data-ctx-action");
+        closeContextMenu();
+        if (act === "toggle-server") triggerServerToggle();
+        else if (act === "restart") sendCommand("restart", "서버 재시작");
+        else if (act === "status") sendCommand("status", "상태 진단");
+        else if (act === "toggle-tunnel") triggerTunnelToggle();
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!els.ccPopover.contains(e.target) && !els.ccTrigger.contains(e.target)) closeControlCenter();
+        if (!els.serverCtxMenu.contains(e.target) && !els.dockServer.contains(e.target)) closeContextMenu();
+      });
+
+      /* ---- macOS Dock Magnification ---- */
+      (function initDockMagnification() {
+        const dockItems = Array.from(els.dock.querySelectorAll(".dock-item"));
+        const maxScale = 1.34;
+        const sigma = 74;
+
+        els.dock.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse" || window.innerWidth <= 820) return;
+          dockItems.forEach(function (item) {
+            const r = item.getBoundingClientRect();
+            const center = r.left + r.width / 2;
+            const dist = Math.abs(e.clientX - center);
+            const factor = Math.exp(-(dist * dist) / (2 * sigma * sigma));
+            const scale = 1 + (maxScale - 1) * factor;
+            const lift = -9 * factor;
+            item.style.transform = "translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+          });
+        });
+
+        els.dock.addEventListener("pointerleave", function () {
+          dockItems.forEach(function (item) {
+            item.style.transform = "translateY(0px) scale(1)";
+          });
+        });
+      })();
+
+      /* ---- Dock Click Handlers ---- */
+      els.dockServer.addEventListener("click", function () {
+        if (longPressTriggered) { longPressTriggered = false; return; }
+        openApp("server");
+      });
+      els.dockTerminal.addEventListener("click", function () { openApp("terminal"); });
+      els.dockLogs.addEventListener("click", function () { openApp("logs"); });
+      els.dockSettings.addEventListener("click", function () { openApp("settings"); });
+      els.openSplitBtn.addEventListener("click", function () { openApp("terminal"); });
+
+      /* ---- Spotlight (Cmd+K) ---- */
+      let spotIndex = 0;
+
+      function getSpotlightActions(query) {
+        const q = (query || "").trim();
+        if (q.startsWith(">")) {
+          const cmd = q.slice(1).trim();
+          return [{
+            title: cmd ? "맥북에서 실행: " + cmd : "실행할 쉘 명령어 입력...",
+            hint: "Enter",
+            run: function () {
+              if (!cmd) return;
+              sendCommand("sh:" + cmd, "명령어 실행");
+              setTimeout(fetchLogs, 2500);
+              setTimeout(fetchLogs, 5500);
+            }
+          }];
+        }
+        const all = [
+          { title: isServerRunning ? "멀티서버 닫기" : "멀티서버 열기", hint: "서버", run: triggerServerToggle },
+          { title: "서버 재시작", hint: "서버", run: function () { sendCommand("restart", "서버 재시작"); } },
+          { title: "상태 진단", hint: "진단", run: function () { sendCommand("status", "상태 진단"); } },
+          { title: activeTunnelGameUrl ? "게임 터널 닫기" : "게임 터널 열기", hint: "터널", run: triggerTunnelToggle },
+          { title: "서버 주소 복사", hint: activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : "복사", run: function () { copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소"); } },
+          { title: "터미널 · 로그 분할 화면 열기", hint: "앱", run: function () { openApp("terminal"); } },
+          { title: "Tailscale 1회용 초대 발급", hint: "공유", run: triggerTsInvite },
+          { title: "다크 / 라이트 모드 전환", hint: "테마", run: function () { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); } },
+          { title: "설정 열기", hint: "앱", run: function () { openApp("settings"); } },
+          { title: "지금 잠금", hint: "보안", run: lockApp }
+        ];
+        if (!q) return all;
+        const lower = q.toLowerCase();
+        return all.filter(function (a) {
+          return a.title.toLowerCase().includes(lower) || a.hint.toLowerCase().includes(lower);
+        });
+      }
+
+      let currentSpotActions = [];
+
+      function renderSpotlight() {
+        currentSpotActions = getSpotlightActions(els.spotlightInput.value);
+        if (spotIndex >= currentSpotActions.length) spotIndex = 0;
+        els.spotlightList.innerHTML = "";
+        currentSpotActions.forEach(function (act, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spot-item" + (idx === spotIndex ? " selected" : "");
+          btn.innerHTML = '<span>' + act.title + '</span><span class="spot-hint">' + act.hint + "</span>";
+          btn.addEventListener("click", function () {
+            closeSpotlight();
+            act.run();
+          });
+          els.spotlightList.appendChild(btn);
+        });
+      }
+
+      function openSpotlight() {
+        closeControlCenter();
+        closeContextMenu();
+        els.spotlightInput.value = "";
+        spotIndex = 0;
+        renderSpotlight();
+        els.spotlightBackdrop.classList.add("open");
+        els.spotlightBackdrop.setAttribute("aria-hidden", "false");
+        setTimeout(function () { els.spotlightInput.focus(); }, 40);
+      }
+
+      function closeSpotlight() {
+        els.spotlightBackdrop.classList.remove("open");
+        els.spotlightBackdrop.setAttribute("aria-hidden", "true");
+      }
+
+      els.spotlightTrigger.addEventListener("click", openSpotlight);
+      els.spotlightBackdrop.addEventListener("click", function (e) {
+        if (e.target === els.spotlightBackdrop) closeSpotlight();
+      });
+      els.spotlightInput.addEventListener("input", function () {
+        spotIndex = 0;
+        renderSpotlight();
+      });
+      els.spotlightInput.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          spotIndex = (spotIndex + 1) % Math.max(1, currentSpotActions.length);
+          renderSpotlight();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          spotIndex = (spotIndex - 1 + currentSpotActions.length) % Math.max(1, currentSpotActions.length);
+          renderSpotlight();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          const act = currentSpotActions[spotIndex];
+          if (act) { closeSpotlight(); act.run(); }
+        } else if (e.key === "Escape") {
+          closeSpotlight();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          if (!activeAuthToken) return;
+          e.preventDefault();
+          if (els.spotlightBackdrop.classList.contains("open")) closeSpotlight();
+          else openSpotlight();
+        } else if (e.key === "Escape") {
+          closeSpotlight();
+          closeControlCenter();
+          closeContextMenu();
+          closeApp();
+        }
+      });
+
+      /* ---- Status & Log Parsing ---- */
       function updateStatusFromMessages(messages) {
         for (let i = messages.length - 1; i >= 0; i--) {
           const text = messages[i].text;
           if (/\[진단\]/.test(text) || /8780=(?:true|false)/.test(text)) {
+            latestDiagRaw = "[" + messages[i].time + "]\n" + text;
+            els.rawDiagBox.textContent = latestDiagRaw;
+            els.winDiagRaw.textContent = latestDiagRaw;
+
             const p8780 = /8780=true/.test(text);
             const p8787 = /8787=true/.test(text);
             const p8788 = /8788=true/.test(text);
             const p8781 = /8781=true/.test(text);
             const mysql = /mysql=true/.test(text);
             const redis = /redis=true/.test(text);
-            setPill(els.pillDb, "DB", mysql && redis);
-            setPill(els.pillMulti, "멀티", p8787 && p8788);
-            setPill(els.pillWeb, "웹", p8780);
-            setPill(els.pillRemote, "리모컨", p8781);
+            setDiagChip(els.diagDb, mysql && redis);
+            setDiagChip(els.diagMulti, p8787 && p8788);
+            setDiagChip(els.diagWeb, p8780);
+            setDiagChip(els.diagRemote, p8781);
+
             if (p8780 && p8787) {
-              setStatusBadge("running", "실행 중");
+              lastBadgeMode = "running";
+              lastBadgeText = "정상";
               setServerToggleUi(true);
             } else if (!p8780 && !p8787) {
-              setStatusBadge("stopped", "꺼짐");
+              lastBadgeMode = "stopped";
+              lastBadgeText = "꺼짐";
               setServerToggleUi(false);
             } else {
-              setStatusBadge("pending", "일부 실행");
+              lastBadgeMode = "pending";
+              lastBadgeText = "일부 실행";
               setServerToggleUi(true);
             }
+            syncStatusLabels();
             return true;
           }
           if (/중지 완료/.test(text)) {
-            setStatusBadge("stopped", "꺼짐");
-            setPill(els.pillMulti, "멀티", false);
-            setPill(els.pillWeb, "웹", false);
+            lastBadgeMode = "stopped";
+            lastBadgeText = "꺼짐";
+            setDiagChip(els.diagMulti, false);
+            setDiagChip(els.diagWeb, false);
             setServerToggleUi(false);
+            syncStatusLabels();
             return true;
           }
           if (/서버 시작:/.test(text)) {
-            setStatusBadge("pending", "시작 중");
+            lastBadgeMode = "pending";
+            lastBadgeText = "시작 중";
             setServerToggleUi(true);
+            syncStatusLabels();
           }
         }
         return false;
@@ -1579,47 +2386,56 @@
             if (lastTsInviteUrl !== im[1]) {
               lastTsInviteUrl = im[1];
               els.tsInviteUrlText.textContent = lastTsInviteUrl;
-              els.tsInviteResultBox.classList.remove("panel-hidden");
-              els.tsFallbackBox.classList.add("panel-hidden");
+              els.tsInviteResultBox.classList.remove("hidden");
+              els.tsFallbackBox.classList.add("hidden");
             }
             break;
           }
           const fm = t.match(/TS_INVITE_FAIL:([^\n]+)/);
           if (fm) {
-            els.tsInviteResultBox.classList.add("panel-hidden");
+            els.tsInviteResultBox.classList.add("hidden");
             els.tsFallbackMsg.textContent = "자동 발급 실패 (" + fm[1].trim() + "). 아래에서 키를 갱신하거나 직접 발급하세요.";
-            els.tsFallbackBox.classList.remove("panel-hidden");
+            els.tsFallbackBox.classList.remove("hidden");
             break;
           }
           if (/TS_KEY_SAVED/.test(t)) {
-            els.tsFallbackBox.classList.add("panel-hidden");
+            els.tsFallbackBox.classList.add("hidden");
             break;
           }
         }
       }
 
+      /* ---- Network (ntfy.sh) ---- */
       async function sendCommand(cmd, label) {
         if (!activeAuthToken) { lockApp(); return; }
-        const buttons = [els.btnServerToggle, els.btnRestart, els.btnStatus, els.btnLogs, els.btnGameTunnelToggle, els.btnTsInvite, els.btnRunSh];
-        buttons.forEach(function (b) { b.disabled = true; });
+        const buttons = [
+          els.btnServerToggle, els.btnRestart, els.btnStatus, els.btnGameTunnelToggle,
+          els.btnTsInvite, els.quickRunShBtn, els.winServerToggleBtn, els.winRestartBtn,
+          els.winStatusBtn, els.winLogsBtn, els.winTunnelBtn, els.splitRunBtn
+        ];
+        buttons.forEach(function (b) { if (b) b.disabled = true; });
+        pulseIslandActivity(label, cmd === "restart" || cmd === "start" ? 5000 : 2600);
         try {
           const url = "https://ntfy.sh/" + encodeURIComponent(config.ctrlTopic);
           const payload = activeAuthToken + ":" + cmd;
           const res = await fetch(url, { method: "POST", body: payload });
           if (!res.ok) throw new Error("HTTP " + res.status);
-          showToast(label + " 전송됨");
           if (cmd === "start" || cmd === "restart") {
-            setStatusBadge("pending", "시작 중");
+            lastBadgeMode = "pending";
+            lastBadgeText = cmd === "restart" ? "재시작 중" : "시작 중";
           } else if (cmd === "stop") {
-            setStatusBadge("pending", "중지 중");
+            lastBadgeMode = "pending";
+            lastBadgeText = "중지 중";
           }
           setTimeout(fetchLogs, 1500);
           setTimeout(fetchLogs, 3800);
           setTimeout(fetchLogs, 7000);
         } catch (err) {
-          showToast("전송 실패: " + (err && err.message ? err.message : "네트워크 오류"));
+          showErrorBanner("전송 실패: " + (err && err.message ? err.message : "네트워크 오류"));
+          els.dynamicIsland.classList.remove("busy");
+          syncStatusLabels();
         } finally {
-          buttons.forEach(function (b) { b.disabled = false; });
+          buttons.forEach(function (b) { if (b) b.disabled = false; });
         }
       }
 
@@ -1650,23 +2466,27 @@
             latestLogText = latest.text.replace(/\n?✅ 완료 \[DONE\]\s*$/, "").trim();
             if (/인증 실패/.test(latest.text) && latest.ts > lastAuthFailTs) {
               lastAuthFailTs = latest.ts;
-              showToast("비밀번호 불일치 — 왼쪽 하단 '잠금' 눌러 다시 입력하세요");
+              showErrorBanner("비밀번호가 일치하지 않습니다. 제어센터에서 '잠금' 후 다시 입력하세요.");
             }
+            lastStatusTimeStr = latest.time.slice(0, 5);
             updateStatusFromMessages(messages);
             scanTunnelUrls(messages);
-            els.statusTime.textContent = "응답 " + latest.time;
-            els.logBox.textContent = messages.slice(-10).map(function (m) {
+            const formatted = messages.slice(-10).map(function (m) {
               return "[" + m.time + "]\n" + m.text;
             }).join("\n\n");
-            els.logBox.scrollTop = els.logBox.scrollHeight;
+            [els.homeLogBox, els.splitLogBox, els.fullLogBox].forEach(function (box) {
+              box.textContent = formatted;
+              box.scrollTop = box.scrollHeight;
+            });
           } else {
             setTunnelToggleUi(false);
           }
         } catch (err) {
-          els.statusTime.textContent = "로그 조회 실패";
+          showErrorBanner("맥북 로그 조회에 실패했습니다.");
         }
       }
 
+      /* ---- Lock / Unlock ---- */
       function unlockApp(hashToken, remember) {
         activeAuthToken = hashToken;
         try {
@@ -1675,12 +2495,13 @@
           else localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.lockOverlay.classList.add("hidden");
-        els.mainApp.classList.remove("locked");
+        els.mainApp.classList.remove("hidden");
+        els.dockWrap.classList.remove("hidden");
         syncUiFromConfig();
         setServerToggleUi(false);
         setTunnelToggleUi(false);
         fetchLogs().then(function () {
-          sendCommand("status", "초기 상태 확인");
+          sendCommand("status", "상태 확인");
         });
         if (pollTimer) clearInterval(pollTimer);
         pollTimer = setInterval(fetchLogs, 8000);
@@ -1688,17 +2509,54 @@
 
       function lockApp() {
         activeAuthToken = "";
+        closeApp();
+        closeControlCenter();
+        closeSpotlight();
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         try {
           sessionStorage.removeItem(PIN_SESSION_KEY);
           localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.pinInput.value = "";
-        els.mainApp.classList.add("locked");
+        els.mainApp.classList.add("hidden");
+        els.dockWrap.classList.add("hidden");
         els.lockOverlay.classList.remove("hidden");
         els.pinInput.focus();
       }
 
+      /* ---- Action Wrappers ---- */
+      function triggerServerToggle() {
+        if (isServerRunning) sendCommand("stop", "멀티서버 닫기");
+        else sendCommand("start", "멀티서버 열기");
+      }
+
+      function triggerTunnelToggle() {
+        if (activeTunnelGameUrl) {
+          activeTunnelGameUrl = "";
+          applyEffectiveUrl(config.serverUrl, false);
+          setTunnelToggleUi(false);
+          sendCommand("game-off", "게임 터널 닫기");
+        } else {
+          sendCommand("game-on", "게임 터널 열기");
+        }
+      }
+
+      function triggerTsInvite() {
+        lastTsInviteUrl = "";
+        sendCommand("ts-invite", "Tailscale 초대 발급");
+      }
+
+      function runShellFrom(inputEl) {
+        const cmd = (inputEl.value || "").trim();
+        if (!cmd) { showErrorBanner("실행할 명령어를 입력하세요."); return; }
+        inputEl.value = "";
+        sendCommand("sh:" + cmd, "명령어 실행");
+        setTimeout(fetchLogs, 2500);
+        setTimeout(fetchLogs, 5500);
+        setTimeout(fetchLogs, 10000);
+      }
+
+      /* ---- Wire Events ---- */
       els.unlockForm.addEventListener("submit", async function (e) {
         e.preventDefault();
         const raw = (els.pinInput.value || "").trim();
@@ -1707,13 +2565,74 @@
         unlockApp(hash, Boolean(els.rememberPinChk.checked));
       });
 
-      els.lockBtn.addEventListener("click", function () {
-        lockApp();
-        showToast("잠금 완료");
+      els.themeLightBtn.addEventListener("click", function () { applyTheme("light"); });
+      els.themeDarkBtn.addEventListener("click", function () { applyTheme("dark"); });
+
+      els.dynamicIsland.addEventListener("click", function () {
+        sendCommand("status", "상태 진단");
       });
 
-      els.toggleSettingsBtn.addEventListener("click", function () {
-        els.settingsPanel.classList.toggle("panel-hidden");
+      els.toggleRawDiagBtn.addEventListener("click", function () {
+        const isHidden = els.rawDiagBox.classList.toggle("hidden");
+        els.toggleRawDiagBtn.textContent = isHidden ? "원문 보기" : "원문 숨기기";
+      });
+
+      els.btnServerToggle.addEventListener("click", triggerServerToggle);
+      els.winServerToggleBtn.addEventListener("click", triggerServerToggle);
+      els.ccServerTile.addEventListener("click", triggerServerToggle);
+
+      els.btnRestart.addEventListener("click", function () { sendCommand("restart", "서버 재시작"); });
+      els.winRestartBtn.addEventListener("click", function () { sendCommand("restart", "서버 재시작"); });
+
+      els.btnStatus.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
+      els.winStatusBtn.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
+
+      els.winLogsBtn.addEventListener("click", function () { sendCommand("logs", "로그 요청"); });
+      els.fullLogReqBtn.addEventListener("click", function () { sendCommand("logs", "로그 요청"); });
+
+      els.btnGameTunnelToggle.addEventListener("click", triggerTunnelToggle);
+      els.winTunnelBtn.addEventListener("click", triggerTunnelToggle);
+      els.ccTunnelTile.addEventListener("click", triggerTunnelToggle);
+
+      els.copyServerBtn.addEventListener("click", function () {
+        copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소");
+      });
+
+      els.btnTsInvite.addEventListener("click", triggerTsInvite);
+      els.ccTsInviteBtn.addEventListener("click", function () { closeControlCenter(); triggerTsInvite(); });
+      els.copyTsInviteBtn.addEventListener("click", function () {
+        if (lastTsInviteUrl) copyText(lastTsInviteUrl, "Tailscale 초대 링크");
+      });
+      els.saveTsKeyBtn.addEventListener("click", function () {
+        const key = (els.tsApiKeyInput.value || "").trim();
+        if (!key) { showErrorBanner("Tailscale API 키를 입력하세요."); return; }
+        els.tsApiKeyInput.value = "";
+        sendCommand("ts-key:" + key, "Tailscale 키 저장");
+      });
+
+      els.quickRunShBtn.addEventListener("click", function () { runShellFrom(els.quickShInput); });
+      els.quickShInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); runShellFrom(els.quickShInput); }
+      });
+
+      els.splitRunBtn.addEventListener("click", function () { runShellFrom(els.splitShInput); });
+      els.splitShInput.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); runShellFrom(els.splitShInput); }
+      });
+
+      document.querySelectorAll("[data-quick-cmd]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          els.splitShInput.value = chip.getAttribute("data-quick-cmd") || "";
+          els.splitShInput.focus();
+        });
+      });
+
+      [els.copyLogHomeBtn, els.splitCopyBtn, els.fullLogCopyBtn].forEach(function (b) {
+        b.addEventListener("click", function () { copyText(latestLogText, "최근 실행 결과"); });
+      });
+
+      [els.refreshLogHomeBtn, els.splitRefreshBtn, els.fullLogRefreshBtn].forEach(function (b) {
+        b.addEventListener("click", function () { fetchLogs(); flashIslandNote("로그 새로고침됨"); });
       });
 
       els.saveSettingsBtn.addEventListener("click", function () {
@@ -1724,8 +2643,8 @@
         };
         saveConfig(config);
         syncUiFromConfig();
-        els.settingsPanel.classList.add("panel-hidden");
-        showToast("설정 저장됨");
+        closeApp();
+        flashIslandNote("설정 저장됨");
         fetchLogs();
       });
 
@@ -1733,77 +2652,12 @@
         config = { ...DEFAULTS };
         saveConfig(config);
         syncUiFromConfig();
-        showToast("기본값 복원됨");
+        flashIslandNote("기본값 복원됨");
         fetchLogs();
       });
 
-      els.btnServerToggle.addEventListener("click", function () {
-        if (isServerRunning) sendCommand("stop", "멀티서버 닫기");
-        else sendCommand("start", "멀티서버 열기");
-      });
-
-      els.btnRestart.addEventListener("click", function () { sendCommand("restart", "서버 재시작"); });
-      els.btnStatus.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
-      els.btnLogs.addEventListener("click", function () { sendCommand("logs", "로그 요청"); });
-
-      els.btnGameTunnelToggle.addEventListener("click", function () {
-        if (activeTunnelGameUrl) {
-          activeTunnelGameUrl = "";
-          applyEffectiveUrl(config.serverUrl, false);
-          setTunnelToggleUi(false);
-          sendCommand("game-off", "게임 터널 닫기");
-        } else {
-          sendCommand("game-on", "게임 터널 열기");
-        }
-      });
-
-      els.copyServerBtn.addEventListener("click", function () {
-        copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소");
-      });
-      els.btnTsInvite.addEventListener("click", function () {
-        lastTsInviteUrl = "";
-        sendCommand("ts-invite", "Tailscale 1회용 초대 발급");
-      });
-      els.copyTsInviteBtn.addEventListener("click", function () {
-        if (lastTsInviteUrl) copyText(lastTsInviteUrl, "Tailscale 1회용 초대 링크");
-      });
-      els.saveTsKeyBtn.addEventListener("click", function () {
-        const key = (els.tsApiKeyInput.value || "").trim();
-        if (!key) { showToast("API 키를 입력하세요"); return; }
-        els.tsApiKeyInput.value = "";
-        sendCommand("ts-key:" + key, "Tailscale API 키 저장");
-      });
-
-      function runShellCommand() {
-        const cmd = (els.shInput.value || "").trim();
-        if (!cmd) { showToast("실행할 명령어를 입력하세요"); return; }
-        els.shInput.value = "";
-        sendCommand("sh:" + cmd, "명령어 실행");
-        setTimeout(fetchLogs, 2500);
-        setTimeout(fetchLogs, 5500);
-        setTimeout(fetchLogs, 10000);
-      }
-
-      els.btnRunSh.addEventListener("click", runShellCommand);
-      els.shInput.addEventListener("keydown", function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-          e.preventDefault();
-          runShellCommand();
-        }
-      });
-
-      els.btnCopyLastLog.addEventListener("click", function () {
-        copyText(latestLogText, "최근 실행 결과");
-      });
-      els.copyLogMiniBtn.addEventListener("click", function () {
-        copyText(latestLogText, "최근 실행 결과");
-      });
-      els.refreshLogBtn.addEventListener("click", function () {
-        fetchLogs();
-        showToast("로그 새로고침 완료");
-      });
-
-      initSidebarLiquidLens();
+      els.ccLockBtn.addEventListener("click", lockApp);
+      els.settingsLockBtn.addEventListener("click", lockApp);
 
       if (activeAuthToken) {
         unlockApp(activeAuthToken, Boolean(localStorage.getItem(PIN_LOCAL_KEY)));
