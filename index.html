@@ -1341,8 +1341,157 @@
       }
     }
   </style>
+
+  <style id="liquid">
+    /* ===== Liquid Glass 스킨 ===== */
+    :root{
+      --bg-base:#bfe3ff; --wallpaper:linear-gradient(160deg,#7cc4ff 0%,#c9e6ff 38%,#ffe4ef 72%,#ffd9a8 100%);
+      --ink:#0a1433; --ink-soft:#1d2a52; --muted:#46557d; --line:rgba(20,35,90,.12); --line-strong:rgba(20,35,90,.2);
+      --lg-fill:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 45%,rgba(255,255,255,.44));
+      --lg-rim:linear-gradient(150deg,#fff 0%,rgba(255,255,255,.25) 32%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.95) 100%);
+      --lg-shadow:0 30px 60px -28px rgba(20,45,120,.45),0 6px 18px -8px rgba(20,45,120,.22);
+      --lg-inner:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -14px 28px -20px rgba(255,255,255,.9);
+      --well:rgba(255,255,255,.46); --console-bg:rgba(255,255,255,.62); --console-ink:#0a1433;
+      --input-bg:rgba(255,255,255,.55); --panel-muted:rgba(255,255,255,.4); --pill-bg:rgba(20,35,90,.08);
+      --accent:#0a66ff; --accent-ink:#fff; --ok:#0fae5c; --island-bg:rgba(6,9,20,.92);
+    }
+    html[data-theme="dark"]{
+      --bg-base:#0a0826; --wallpaper:linear-gradient(160deg,#171053 0%,#0a0826 46%,#1d0a3a 78%,#2b0b2e 100%);
+      --ink:#f7f8ff; --ink-soft:#dfe3ff; --muted:#aab1dc; --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.2);
+      --lg-fill:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 45%,rgba(255,255,255,.09));
+      --lg-rim:linear-gradient(150deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.12) 30%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.45) 100%);
+      --lg-shadow:0 34px 70px -28px rgba(0,0,0,.75),0 8px 22px -10px rgba(0,0,0,.5);
+      --lg-inner:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -16px 30px -22px rgba(190,200,255,.45);
+      --well:rgba(6,6,30,.34); --console-bg:rgba(5,5,24,.56); --console-ink:#e6eaff;
+      --input-bg:rgba(5,5,28,.4); --panel-muted:rgba(255,255,255,.07); --pill-bg:rgba(255,255,255,.1);
+      --accent:#3d8bff; --accent-ink:#fff; --ok:#3ee58f; --island-bg:rgba(0,0,0,.94);
+    }
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",sans-serif;background:transparent;color:var(--ink);min-height:100dvh}
+    html{background:var(--bg-base)}
+    body::before{background:var(--wallpaper)} body::after{display:none}
+
+    /* 배경: 유리 뒤로 비치는 서킷 곡선 */
+    .track-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .track-bg .r1{stroke:url(#g1)} .track-bg .r2{stroke:url(#g2)} .track-bg .r3{stroke:url(#g3)}
+    .track-bg path{fill:none;stroke-linecap:round}
+    .track-bg .curb{stroke:#fff;stroke-width:9;stroke-dasharray:28 34;opacity:.7;stroke-linecap:butt;animation:curb 14s linear infinite}
+    html[data-theme="dark"] .track-bg .curb{opacity:.4}
+    @keyframes curb{to{stroke-dashoffset:-620}}
+
+    /* 유리 재질 */
+    .glass,.widget{position:relative;background:var(--lg-fill);border:0;box-shadow:var(--lg-shadow),var(--lg-inner);
+      -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%)}
+    .glass::after,.widget::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:var(--lg-rim);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+    .widget::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+      background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 70%)}
+    .widget:hover::before{opacity:1}
+    .cc-popover.glass,.context-menu.glass,.alert-banner.glass{position:fixed}
+    .alert-banner{background:var(--lg-fill),var(--console-bg)}
+
+    /* 상단 */
+    .top-brand,.top-pill-btn{border-radius:999px;padding-top:10px;padding-bottom:10px;color:var(--ink)}
+    .island{border-radius:999px;padding:11px 22px;min-width:220px;justify-content:center;transition:min-width .5s cubic-bezier(.3,1.5,.5,1),padding .5s cubic-bezier(.3,1.5,.5,1);
+      box-shadow:0 18px 36px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12)}
+    .island.busy{min-width:330px;padding-top:15px;padding-bottom:15px}
+    .island-dot.on{box-shadow:0 0 0 4px rgba(62,229,143,.22)}
+
+    /* 위젯 */
+    .desktop-shell{max-width:1160px}
+    .bento-grid{gap:20px}
+    .widget{border-radius:36px;padding:26px;gap:18px}
+    .widget-kicker{text-transform:none;letter-spacing:-.01em;font-size:15px;font-weight:700;color:var(--ink-soft)}
+    .server-hero{flex-wrap:wrap;gap:14px}
+    .server-state-text{font-size:clamp(40px,6vw,62px);font-weight:800;letter-spacing:-.045em;line-height:1.05;gap:16px;white-space:nowrap}
+    .status-dot-lg{width:20px;height:20px}
+    .status-dot-lg.on{box-shadow:0 0 0 8px rgba(62,229,143,.2),0 0 28px 4px rgba(62,229,143,.55)}
+
+    /* 버튼 */
+    .btn-solid,.btn-soft{border-radius:999px;font-weight:700}
+    .btn-solid{border:0;color:#fff;background:linear-gradient(180deg,#4aa3ff,#0a62f5);
+      box-shadow:0 12px 24px -10px rgba(10,98,245,.75),inset 0 1px 1px rgba(255,255,255,.65),inset 0 -6px 12px -6px rgba(0,30,110,.45)}
+    .btn-soft{color:var(--ink);background:var(--lg-fill);border:0;box-shadow:var(--lg-inner),0 6px 14px -8px rgba(0,0,30,.4),0 0 0 1px var(--line)}
+    #btnServerToggle{padding:15px 26px!important;font-size:15px!important}
+    .widget-actions .btn-soft{padding:11px 18px}
+
+    .diag-grid{gap:10px}
+    .diag-chip{border-radius:22px;padding:14px 4px;background:var(--well);border:0;box-shadow:inset 0 1px 2px rgba(0,0,40,.14),inset 0 -1px 0 rgba(255,255,255,.22);font-weight:700}
+    .diag-dot{width:12px;height:12px}
+    .diag-chip.on .diag-dot{box-shadow:0 0 14px 2px var(--ok)}
+    .addr-box,.inline-subcard{border-radius:24px;background:var(--well);border:0;box-shadow:inset 0 1px 3px rgba(0,0,40,.16),inset 0 -1px 0 rgba(255,255,255,.24)}
+    .addr-box{padding:20px 20px 20px 22px}
+    .addr-url{font-size:19px;letter-spacing:-.02em}
+    .field-input,.cmd-textarea{border-radius:18px;border:1px solid var(--line);background:var(--input-bg);color:var(--ink)}
+    .field-input::placeholder,.cmd-textarea::placeholder{color:var(--muted)}
+    .field-input:focus,.cmd-textarea:focus{outline:3px solid rgba(61,139,255,.6);outline-offset:1px}
+    .console-surface,.split-log-pre{border-radius:24px;border:1px solid var(--line);background:var(--console-bg)}
+    .log-pre,.split-log-pre{color:var(--console-ink)} .log-pre{min-height:130px}
+
+    /* 독: 아이패드식 컬러 아이콘 */
+    .dock{border-radius:38px;padding:13px 16px;gap:13px}
+    .dock-item,.dock-icon-box{width:62px;height:62px}
+    .dock-icon-box{position:relative;border-radius:17px;border:0;color:#fff;overflow:hidden;
+      box-shadow:0 12px 20px -10px rgba(0,0,30,.6),inset 0 1px 1px rgba(255,255,255,.75),inset 0 -8px 14px -8px rgba(0,0,40,.45)}
+    .dock-icon-box::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.04));border-radius:0 0 50% 50%/0 0 26% 26%}
+    .dock-icon-box svg{position:relative;width:31px;height:31px;stroke-width:2;filter:drop-shadow(0 2px 2px rgba(0,0,40,.3))}
+    #dockServer .dock-icon-box{background:linear-gradient(165deg,#4df0a0,#06915a)}
+    #dockTerminal .dock-icon-box{background:linear-gradient(165deg,#4b5372,#0b0d1c)}
+    #dockLogs .dock-icon-box{background:linear-gradient(165deg,#ffd257,#ff7a1a)}
+    #dockGame .dock-icon-box{background:linear-gradient(165deg,#ff6f91,#e1145c)}
+    #dockAdmin .dock-icon-box{background:linear-gradient(165deg,#b48cff,#5b2fe0)}
+    #dockSettings .dock-icon-box{background:linear-gradient(165deg,#b9c2d8,#59627e)}
+    .dock-divider{background:var(--line-strong);height:44px}
+    .dock-dot{width:6px;height:6px;background:var(--ink);bottom:-9px}
+
+    /* 제어센터·창·검색 */
+    .cc-popover{border-radius:36px;padding:16px;gap:12px;width:min(340px,calc(100vw - 28px))}
+    .cc-popover,.context-menu,.app-window,.spotlight-box{background:var(--lg-fill),var(--console-bg);-webkit-backdrop-filter:blur(40px) saturate(200%);backdrop-filter:blur(40px) saturate(200%)}
+    .cc-tile{border-radius:28px;min-height:118px;border:0;background:var(--well);box-shadow:var(--lg-inner);color:var(--ink)}
+    .cc-icon-badge{width:44px;height:44px;border-radius:50%}
+    .cc-tile.active{background:linear-gradient(165deg,#56aaff,#0b5ee8);color:#fff}
+    .cc-tile.active .cc-tile-sub{color:rgba(255,255,255,.85)} .cc-tile.active .cc-icon-badge{background:#fff;color:#0b5ee8}
+    .seg-control{border-radius:999px} .seg-thumb,.seg-btn{border-radius:999px}
+    .context-menu{border-radius:24px;padding:8px} .ctx-item{border-radius:16px}
+    .app-window{border-radius:40px;overflow:hidden} .window-titlebar{padding-top:18px;padding-bottom:18px}
+    .spotlight-box{border-radius:34px;overflow:hidden} .spot-item{border-radius:18px}
+    .spot-item.selected{background:var(--accent);color:#fff} .spot-item.selected .spot-hint{color:#fff}
+    .window-backdrop,.spotlight-backdrop{background:rgba(8,8,32,.28)}
+
+    /* 잠금 화면 */
+    .lock-card{border-radius:44px;padding:36px 30px;max-width:380px}
+    .lock-icon{width:72px;height:72px;border-radius:22px;color:#fff;background:linear-gradient(165deg,#56aaff,#0b4fd8);border:0}
+    .lock-icon svg{width:34px;height:34px}
+    .lock-card .field-input{padding-top:14px;padding-bottom:14px}
+
+    @media (max-width:820px){
+      .desktop-shell{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+      .widget{border-radius:30px;padding:20px}
+      .island{min-width:0;padding-left:16px;padding-right:16px} .island.busy{min-width:0}
+    }
+    @media (max-width:560px){
+      .dock{gap:6px;padding:10px;border-radius:30px}
+      .dock-item,.dock-icon-box{width:46px;height:46px} .dock-icon-box{border-radius:13px}
+      .dock-icon-box svg{width:23px;height:23px} .dock-divider{display:none}
+      .island-sub{display:none} .top-pill-btn span{display:none}
+      .widget-head{flex-wrap:wrap} .btn-soft{white-space:nowrap} .addr-url{font-size:15px}
+      .diag-grid{gap:6px} .diag-chip{font-size:11px}
+    }
+    @media (prefers-reduced-motion:reduce){.track-bg .curb{animation:none}.island{transition:none}}
+    @media (prefers-reduced-transparency:reduce){.glass,.widget{background:var(--console-bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+  </style>
 </head>
 <body>
+  <svg class="track-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff2d78"/><stop offset=".55" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00e0ff"/><stop offset="1" stop-color="#3d5bff"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b3dff"/><stop offset="1" stop-color="#ff4fd0"/></linearGradient>
+    </defs>
+    <path class="r2" stroke-width="150" d="M-120 250C180 20 420 40 640 260S1080 520 1560 120"/>
+    <path class="r3" stroke-width="110" d="M1240 -90C1020 180 1520 420 1270 640S760 640 560 1010"/>
+    <path class="r1" stroke-width="190" d="M-160 760C220 520 470 900 800 720S1190 420 1620 640"/>
+    <path class="curb" d="M-160 760C220 520 470 900 800 720S1190 420 1620 640"/>
+  </svg>
   <!-- Error Notification Banner (Slides Down From Top Only On Error) -->
   <div id="alertBanner" class="alert-banner glass" role="alert">
     <div class="alert-left">
@@ -2731,6 +2880,15 @@
         els.pinInput.focus();
       }
     })();
+  </script>
+  <script>
+    document.addEventListener("pointermove", function (e) {
+      const w = e.target.closest && e.target.closest(".widget");
+      if (!w) return;
+      const r = w.getBoundingClientRect();
+      w.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      w.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
   </script>
 </body>
 </html>
