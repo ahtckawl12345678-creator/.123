@@ -1137,6 +1137,7 @@
         ctrlTopic: "kartsim-ctrl-7q3k9w",
         logTopic: "kartsim-log-7q3k9w"
       };
+      const TUNNEL_PUBLIC_URL = "https://x.gd/kartsev";
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
       const PIN_SESSION_KEY = "kartsim_remote_hash_sess_v2";
@@ -1412,13 +1413,14 @@
       }
 
       function syncUiFromConfig() {
-        const base = normalizeBaseUrl(activeTunnelGameUrl || config.serverUrl);
         els.serverUrlInput.value = normalizeBaseUrl(config.serverUrl);
         els.ctrlTopicInput.value = config.ctrlTopic;
         els.logTopicInput.value = config.logTopic;
-        els.displayServerUrl.textContent = base;
-        els.openGameLink.href = base;
-        els.openAdminLink.href = base + "multiplayer/admin";
+        if (activeTunnelGameUrl) {
+          applyEffectiveUrl(activeTunnelGameUrl, true);
+        } else {
+          applyEffectiveUrl(config.serverUrl, false);
+        }
       }
 
       function setServerToggleUi(running) {
@@ -1485,11 +1487,17 @@
         if (timeStr) els.statusTime.textContent = timeStr;
       }
 
-      function applyEffectiveUrl(url) {
+      function applyEffectiveUrl(url, isTunnel) {
         const base = normalizeBaseUrl(url);
-        els.openGameLink.href = base;
-        els.openAdminLink.href = base + "multiplayer/admin";
-        els.displayServerUrl.textContent = base;
+        if (isTunnel) {
+          els.openGameLink.href = TUNNEL_PUBLIC_URL;
+          els.openAdminLink.href = base + "multiplayer/admin";
+          els.displayServerUrl.textContent = TUNNEL_PUBLIC_URL;
+        } else {
+          els.openGameLink.href = base;
+          els.openAdminLink.href = base + "multiplayer/admin";
+          els.displayServerUrl.textContent = base;
+        }
       }
 
       function setPill(el, label, on) {
@@ -1545,14 +1553,14 @@
           const gm = t.match(/게임 외부 주소:\s*(https:\/\/[^\s]+)/);
           if (gm) {
             activeTunnelGameUrl = gm[1];
-            applyEffectiveUrl(activeTunnelGameUrl);
+            applyEffectiveUrl(activeTunnelGameUrl, true);
             setTunnelToggleUi(true);
             tunnelFound = true;
             break;
           }
           if (/게임 터널 종료됨/.test(t)) {
             activeTunnelGameUrl = "";
-            applyEffectiveUrl(config.serverUrl);
+            applyEffectiveUrl(config.serverUrl, false);
             setTunnelToggleUi(false);
             tunnelFound = true;
             break;
@@ -1560,7 +1568,7 @@
         }
         if (!tunnelFound) {
           activeTunnelGameUrl = "";
-          applyEffectiveUrl(config.serverUrl);
+          applyEffectiveUrl(config.serverUrl, false);
           setTunnelToggleUi(false);
         }
 
@@ -1741,7 +1749,7 @@
       els.btnGameTunnelToggle.addEventListener("click", function () {
         if (activeTunnelGameUrl) {
           activeTunnelGameUrl = "";
-          applyEffectiveUrl(config.serverUrl);
+          applyEffectiveUrl(config.serverUrl, false);
           setTunnelToggleUi(false);
           sendCommand("game-off", "게임 터널 닫기");
         } else {
@@ -1750,7 +1758,7 @@
       });
 
       els.copyServerBtn.addEventListener("click", function () {
-        copyText(normalizeBaseUrl(activeTunnelGameUrl || config.serverUrl), "서버 주소");
+        copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소");
       });
       els.btnTsInvite.addEventListener("click", function () {
         lastTsInviteUrl = "";
