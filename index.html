@@ -1359,9 +1359,9 @@
         <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
       <h1 class="lock-title">KartSim 제어</h1>
-      <p class="lock-sub">비밀번호를 입력하세요. 입력값은 SHA-256 해시로 변환되어 안전하게 검증됩니다.</p>
+      <p class="lock-sub">맥북의 비밀키(64자리)를 붙여넣으세요. 명령과 로그는 이 키로 암호화됩니다.</p>
       <form id="unlockForm" style="display:flex;flex-direction:column;gap:11px;">
-        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀번호" required />
+        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀키" required />
         <label class="remember-row">
           <input id="rememberPinChk" type="checkbox" />
           <span>이 기기에서 기억 (개인 기기 전용)</span>
@@ -1692,14 +1692,6 @@
               <label for="serverUrlInput">기본 게임 서버 주소</label>
               <input id="serverUrlInput" class="field-input" type="url" placeholder="https://dongde.xyz:8780/" />
             </div>
-            <div class="form-field">
-              <label for="ctrlTopicInput">제어 토픽 (ntfy)</label>
-              <input id="ctrlTopicInput" class="field-input" type="text" placeholder="kartsim-ctrl-7q3k9w" />
-            </div>
-            <div class="form-field">
-              <label for="logTopicInput">로그 토픽 (ntfy)</label>
-              <input id="logTopicInput" class="field-input" type="text" placeholder="kartsim-log-7q3k9w" />
-            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--line);">
             <div style="display:flex;gap:8px;">
@@ -1728,15 +1720,13 @@
   <script>
     (function () {
       const DEFAULTS = {
-        serverUrl: "https://dongde.xyz:8780/",
-        ctrlTopic: "kartsim-ctrl-7q3k9w",
-        logTopic: "kartsim-log-7q3k9w"
+        serverUrl: "https://dongde.xyz:8780/"
       };
       const TUNNEL_PUBLIC_URL = "https://x.gd/kartsev";
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
-      const PIN_SESSION_KEY = "kartsim_remote_hash_sess_v2";
-      const PIN_LOCAL_KEY = "kartsim_remote_hash_local_v2";
+      const PIN_SESSION_KEY = "kartsim_bridge_key_sess_v1";
+      const PIN_LOCAL_KEY = "kartsim_bridge_key_local_v1";
 
       /* ---- Theme ---- */
       function applyTheme(mode) {
@@ -1753,17 +1743,43 @@
       try { applyTheme(localStorage.getItem(THEME_KEY) || "dark"); } catch (e) { applyTheme("dark"); }
 
       /* ---- Core Helpers ---- */
-      async function toSha256Hex(str) {
-        const trimmed = String(str || "");
-        if (/^[a-f0-9]{64}$/i.test(trimmed)) return trimmed.toLowerCase();
-        const bytes = new TextEncoder().encode(trimmed);
-        if (window.crypto && window.crypto.subtle) {
-          const buf = await window.crypto.subtle.digest("SHA-256", bytes);
-          return Array.from(new Uint8Array(buf)).map(function (b) {
-            return b.toString(16).padStart(2, "0");
-          }).join("");
+      // 예전 비밀번호 해시는 이 기기에서 삭제
+      try {
+        sessionStorage.removeItem("kartsim_remote_hash_sess_v2");
+        localStorage.removeItem("kartsim_remote_hash_local_v2");
+      } catch (e) {}
+
+      /* ---- Crypto (ntfy-bridge.mjs와 같은 형식) ---- */
+      const enc = new TextEncoder();
+      const isKey = function (s) { return /^[0-9a-f]{64}$/.test(s); };
+      function keyBytes() {
+        return Uint8Array.from(activeAuthToken.match(/../g), function (h) { return parseInt(h, 16); });
+      }
+      async function topicFor(name) {
+        const k = await crypto.subtle.importKey("raw", keyBytes(), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        const sig = await crypto.subtle.sign("HMAC", k, enc.encode("topic:" + name));
+        const hex = Array.from(new Uint8Array(sig), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        return "kartsim-" + hex.slice(0, 24);
+      }
+      function aesKey() {
+        return crypto.subtle.importKey("raw", keyBytes(), "AES-GCM", false, ["encrypt", "decrypt"]);
+      }
+      async function seal(obj) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const body = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: enc.encode("cmd") }, await aesKey(), enc.encode(JSON.stringify(obj)));
+        const all = new Uint8Array(12 + body.byteLength);
+        all.set(iv);
+        all.set(new Uint8Array(body), 12);
+        return btoa(Array.from(all, function (b) { return String.fromCharCode(b); }).join(""));
+      }
+      async function openLog(text) {
+        try {
+          const all = Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); });
+          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12), additionalData: enc.encode("log") }, await aesKey(), all.slice(12));
+          return JSON.parse(new TextDecoder().decode(plain));
+        } catch (e) {
+          return null;
         }
-        return trimmed;
       }
 
       function loadConfig() {
@@ -1772,9 +1788,7 @@
           if (!raw) return { ...DEFAULTS };
           const parsed = JSON.parse(raw);
           return {
-            serverUrl: (parsed && parsed.serverUrl) || DEFAULTS.serverUrl,
-            ctrlTopic: (parsed && parsed.ctrlTopic) || DEFAULTS.ctrlTopic,
-            logTopic: (parsed && parsed.logTopic) || DEFAULTS.logTopic
+            serverUrl: (parsed && parsed.serverUrl) || DEFAULTS.serverUrl
           };
         } catch (e) {
           return { ...DEFAULTS };
@@ -1787,7 +1801,8 @@
 
       function getSavedHash() {
         try {
-          return sessionStorage.getItem(PIN_SESSION_KEY) || localStorage.getItem(PIN_LOCAL_KEY) || "";
+          const k = sessionStorage.getItem(PIN_SESSION_KEY) || localStorage.getItem(PIN_LOCAL_KEY) || "";
+          return /^[0-9a-f]{64}$/.test(k) ? k : "";
         } catch (e) {
           return "";
         }
@@ -1804,7 +1819,8 @@
       let pollTimer = null;
       let latestLogText = "";
       let latestDiagRaw = "";
-      let lastAuthFailTs = 0;
+      let lastReplyAt = 0;
+      let replyCheckTimer = null;
       let isServerRunning = false;
       let activeTunnelGameUrl = "";
       let lastTsInviteUrl = "";
@@ -1904,8 +1920,6 @@
         fullLogRefreshBtn: document.getElementById("fullLogRefreshBtn"),
         fullLogBox: document.getElementById("fullLogBox"),
         serverUrlInput: document.getElementById("serverUrlInput"),
-        ctrlTopicInput: document.getElementById("ctrlTopicInput"),
-        logTopicInput: document.getElementById("logTopicInput"),
         saveSettingsBtn: document.getElementById("saveSettingsBtn"),
         resetSettingsBtn: document.getElementById("resetSettingsBtn"),
         settingsLockBtn: document.getElementById("settingsLockBtn"),
@@ -1979,8 +1993,6 @@
 
       function syncUiFromConfig() {
         els.serverUrlInput.value = normalizeBaseUrl(config.serverUrl);
-        els.ctrlTopicInput.value = config.ctrlTopic;
-        els.logTopicInput.value = config.logTopic;
         if (activeTunnelGameUrl) applyEffectiveUrl(activeTunnelGameUrl, true);
         else applyEffectiveUrl(config.serverUrl, false);
       }
@@ -2233,7 +2245,9 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "spot-item" + (idx === spotIndex ? " selected" : "");
-          btn.innerHTML = '<span>' + act.title + '</span><span class="spot-hint">' + act.hint + "</span>";
+          btn.innerHTML = '<span></span><span class="spot-hint"></span>';
+          btn.children[0].textContent = act.title;
+          btn.children[1].textContent = act.hint;
           btn.addEventListener("click", function () {
             closeSpotlight();
             act.run();
@@ -2416,8 +2430,9 @@
         buttons.forEach(function (b) { if (b) b.disabled = true; });
         pulseIslandActivity(label, cmd === "restart" || cmd === "start" ? 5000 : 2600);
         try {
-          const url = "https://ntfy.sh/" + encodeURIComponent(config.ctrlTopic);
-          const payload = activeAuthToken + ":" + cmd;
+          const url = "https://ntfy.sh/" + (await topicFor("ctrl"));
+          const payload = await seal({ id: crypto.randomUUID(), ts: Date.now(), cmd: cmd });
+          if (payload.length > 4000) throw new Error("명령어가 너무 깁니다");
           const res = await fetch(url, { method: "POST", body: payload });
           if (!res.ok) throw new Error("HTTP " + res.status);
           if (cmd === "start" || cmd === "restart") {
@@ -2442,7 +2457,7 @@
       async function fetchLogs() {
         if (!activeAuthToken) return;
         try {
-          const url = "https://ntfy.sh/" + encodeURIComponent(config.logTopic) + "/json?poll=1&since=30m";
+          const url = "https://ntfy.sh/" + (await topicFor("log")) + "/json?poll=1&since=30m";
           const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const raw = await res.text();
@@ -2452,22 +2467,21 @@
             try {
               const obj = JSON.parse(line);
               if (obj && obj.event === "message" && obj.message) {
+                const log = await openLog(obj.message);
+                if (!log) continue;
                 const ts = obj.time || 0;
                 const d = new Date(ts * 1000);
                 const hh = String(d.getHours()).padStart(2, "0");
                 const mm = String(d.getMinutes()).padStart(2, "0");
                 const ss = String(d.getSeconds()).padStart(2, "0");
-                messages.push({ ts: ts, time: hh + ":" + mm + ":" + ss, text: obj.message });
+                messages.push({ ts: ts, time: hh + ":" + mm + ":" + ss, text: String(log.text) });
+                lastReplyAt = Math.max(lastReplyAt, log.ts);
               }
             } catch (e) {}
           }
           if (messages.length > 0) {
             const latest = messages[messages.length - 1];
             latestLogText = latest.text.replace(/\n?✅ 완료 \[DONE\]\s*$/, "").trim();
-            if (/인증 실패/.test(latest.text) && latest.ts > lastAuthFailTs) {
-              lastAuthFailTs = latest.ts;
-              showErrorBanner("비밀번호가 일치하지 않습니다. 제어센터에서 '잠금' 후 다시 입력하세요.");
-            }
             lastStatusTimeStr = latest.time.slice(0, 5);
             updateStatusFromMessages(messages);
             scanTunnelUrls(messages);
@@ -2501,7 +2515,12 @@
         setServerToggleUi(false);
         setTunnelToggleUi(false);
         fetchLogs().then(function () {
+          const askedAt = Date.now();
           sendCommand("status", "상태 확인");
+          clearTimeout(replyCheckTimer);
+          replyCheckTimer = setTimeout(function () {
+            if (activeAuthToken && lastReplyAt < askedAt - 60000) showErrorBanner("맥북 응답이 없습니다. 비밀키와 브리지 실행 상태를 확인하세요.");
+          }, 20000);
         });
         if (pollTimer) clearInterval(pollTimer);
         pollTimer = setInterval(fetchLogs, 8000);
@@ -2561,8 +2580,9 @@
         e.preventDefault();
         const raw = (els.pinInput.value || "").trim();
         if (!raw) return;
-        const hash = await toSha256Hex(raw);
-        unlockApp(hash, Boolean(els.rememberPinChk.checked));
+        const key = raw.toLowerCase();
+        if (!isKey(key)) { showErrorBanner("비밀키는 64자리(0-9, a-f)입니다."); return; }
+        unlockApp(key, Boolean(els.rememberPinChk.checked));
       });
 
       els.themeLightBtn.addEventListener("click", function () { applyTheme("light"); });
@@ -2637,9 +2657,7 @@
 
       els.saveSettingsBtn.addEventListener("click", function () {
         config = {
-          serverUrl: normalizeBaseUrl(els.serverUrlInput.value),
-          ctrlTopic: els.ctrlTopicInput.value.trim() || DEFAULTS.ctrlTopic,
-          logTopic: els.logTopicInput.value.trim() || DEFAULTS.logTopic
+          serverUrl: normalizeBaseUrl(els.serverUrlInput.value)
         };
         saveConfig(config);
         syncUiFromConfig();
