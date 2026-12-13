@@ -9,101 +9,77 @@
   <title>KartSim 제어</title>
   <style>
     :root {
-      /* Light OS Studio Wallpaper & Neutral Frosted Glass */
-      --bg-base: #eef2f7;
+      /* Light Studio Pearl Wallpaper */
+      --bg-base: #eceff4;
       --wallpaper:
-        radial-gradient(62% 58% at 14% 12%, rgba(186, 214, 255, 0.72) 0%, rgba(186, 214, 255, 0) 70%),
-        radial-gradient(54% 52% at 86% 18%, rgba(233, 206, 255, 0.62) 0%, rgba(233, 206, 255, 0) 68%),
-        radial-gradient(58% 58% at 72% 86%, rgba(190, 238, 232, 0.62) 0%, rgba(190, 238, 232, 0) 72%),
-        radial-gradient(50% 48% at 22% 84%, rgba(255, 224, 204, 0.52) 0%, rgba(255, 224, 204, 0) 70%),
-        linear-gradient(145deg, #f3f6fb 0%, #e7edf5 52%, #eef2f8 100%);
+        radial-gradient(58% 54% at 18% 22%, rgba(196, 214, 245, 0.72) 0%, rgba(196, 214, 245, 0) 70%),
+        radial-gradient(52% 50% at 84% 16%, rgba(232, 212, 245, 0.56) 0%, rgba(232, 212, 245, 0) 68%),
+        radial-gradient(54% 52% at 72% 84%, rgba(196, 234, 228, 0.56) 0%, rgba(196, 234, 228, 0) 72%),
+        linear-gradient(150deg, #f4f6fa 0%, #e7ecf3 52%, #eef1f6 100%);
 
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.72);
-      --glass-bg-hover: rgba(255, 255, 255, 0.76);
-      --glass-border: rgba(15, 23, 42, 0.10);
-      --glass-rim: rgba(255, 255, 255, 0.88);
-      --glass-shadow: 0 18px 44px -18px rgba(15, 23, 42, 0.18), 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-hover: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-rim: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 22px 48px -20px rgba(15, 23, 42, 0.18), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
 
-      /* Opaque / Readable Content Surfaces */
       --panel-bg: rgba(255, 255, 255, 0.86);
       --panel-solid: #ffffff;
-      --panel-muted: #f3f5f9;
-      --input-bg: #f4f6fa;
-      --console-bg: #f8fafc;
+      --console-bg: #f6f8fb;
       --console-ink: #0f172a;
+      --input-bg: #eef1f6;
 
       --ink: #0f172a;
       --ink-soft: #334155;
       --muted: #64748b;
       --line: rgba(15, 23, 42, 0.08);
-      --line-strong: rgba(15, 23, 42, 0.15);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --pill-bg: rgba(15, 23, 42, 0.06);
+
+      --led-off: #cbd5e1;
+      --led-on: #22c55e;
+      --led-warn: #f59e0b;
+      --led-err: #ef4444;
 
       --accent: #0f172a;
       --accent-ink: #ffffff;
-      --ok: #16a34a;
-      --ok-soft: rgba(22, 163, 74, 0.14);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.14);
-      --err: #dc2626;
-      --err-soft: rgba(220, 38, 38, 0.14);
-      --off: #94a3b8;
-
-      --pill-bg: rgba(15, 23, 42, 0.06);
-      --pill-active-bg: rgba(255, 255, 255, 0.92);
-      --dock-bg: rgba(255, 255, 255, 0.54);
-      --island-bg: rgba(20, 24, 31, 0.84);
-      --island-ink: #f8fafc;
-      --island-border: rgba(255, 255, 255, 0.16);
     }
 
     html[data-theme="dark"] {
-      /* Dark OS Studio Wallpaper & Neutral Frosted Glass (Zero Neon Glow) */
-      --bg-base: #0b0e14;
+      /* Dark Studio Obsidian Mesh Wallpaper */
+      --bg-base: #090c11;
       --wallpaper:
-        radial-gradient(60% 54% at 15% 14%, rgba(56, 86, 138, 0.42) 0%, rgba(56, 86, 138, 0) 70%),
-        radial-gradient(52% 52% at 86% 18%, rgba(92, 68, 128, 0.36) 0%, rgba(92, 68, 128, 0) 68%),
-        radial-gradient(56% 54% at 76% 86%, rgba(40, 102, 108, 0.34) 0%, rgba(40, 102, 108, 0) 72%),
-        radial-gradient(48% 46% at 18% 82%, rgba(98, 72, 64, 0.24) 0%, rgba(98, 72, 64, 0) 70%),
-        linear-gradient(155deg, #0c1018 0%, #101521 52%, #0a0d14 100%);
+        radial-gradient(56% 52% at 20% 24%, rgba(58, 78, 118, 0.36) 0%, rgba(58, 78, 118, 0) 70%),
+        radial-gradient(48% 48% at 84% 18%, rgba(84, 64, 112, 0.30) 0%, rgba(84, 64, 112, 0) 68%),
+        radial-gradient(54% 50% at 72% 84%, rgba(36, 84, 92, 0.28) 0%, rgba(36, 84, 92, 0) 72%),
+        linear-gradient(155deg, #0b0e15 0%, #101520 50%, #090b10 100%);
 
-      --glass-bg: rgba(28, 32, 42, 0.56);
-      --glass-bg-strong: rgba(26, 30, 40, 0.74);
+      --glass-bg: rgba(255, 255, 255, 0.065);
       --glass-bg-hover: rgba(255, 255, 255, 0.11);
       --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-rim: rgba(255, 255, 255, 0.24);
-      --glass-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.65), 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --glass-rim: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 26px 60px -20px rgba(0, 0, 0, 0.72), 0 4px 14px -4px rgba(0, 0, 0, 0.4);
 
-      /* Opaque / Readable Content Surfaces */
-      --panel-bg: rgba(22, 26, 34, 0.88);
-      --panel-solid: #151922;
-      --panel-muted: #1b202b;
-      --input-bg: #11151d;
-      --console-bg: #0f131b;
+      --panel-bg: rgba(18, 22, 30, 0.88);
+      --panel-solid: #141821;
+      --console-bg: #0d1017;
       --console-ink: #e2e8f0;
+      --input-bg: #11151d;
 
       --ink: #f8fafc;
       --ink-soft: #cbd5e1;
-      --muted: #94a3b8;
+      --muted: #8b9bb4;
       --line: rgba(255, 255, 255, 0.08);
       --line-strong: rgba(255, 255, 255, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+
+      --led-off: #334155;
+      --led-on: #4ade80;
+      --led-warn: #fbbf24;
+      --led-err: #f87171;
 
       --accent: #f8fafc;
-      --accent-ink: #0b0e14;
-      --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.16);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.16);
-      --err: #f87171;
-      --err-soft: rgba(248, 113, 113, 0.16);
-      --off: #64748b;
-
-      --pill-bg: rgba(255, 255, 255, 0.08);
-      --pill-active-bg: rgba(255, 255, 255, 0.18);
-      --dock-bg: rgba(26, 30, 40, 0.56);
-      --island-bg: rgba(14, 17, 24, 0.82);
-      --island-ink: #f8fafc;
-      --island-border: rgba(255, 255, 255, 0.14);
+      --accent-ink: #090c11;
     }
 
     * {
@@ -114,12 +90,12 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      height: 100%;
       background: var(--bg-base);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     body::before {
@@ -131,19 +107,17 @@
       pointer-events: none;
     }
 
-    /* Subtle noise grain for authentic frosted depth */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      opacity: 0.028;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.6) 0.5px, transparent 0.5px);
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.5px, transparent 0.5px);
       background-size: 4px 4px;
       z-index: -1;
       pointer-events: none;
     }
 
-    /* Reusable Floating Glass Material (Safari & iPadOS Native Blur + Specular Rim) */
     .glass {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -152,22 +126,13 @@
       -webkit-backdrop-filter: blur(24px) saturate(180%);
     }
 
-    /* Elastic Press Micro-interaction */
-    .pressable {
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease, opacity 0.16s ease;
-    }
-
-    .pressable:active {
-      transform: scale(0.95);
-    }
-
     .hidden {
       display: none !important;
     }
 
     /* ---------------- Lock Screen ---------------- */
     .lock-wrap {
-      min-height: 100dvh;
+      height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -176,35 +141,12 @@
 
     .lock-card {
       width: 100%;
-      max-width: 356px;
+      max-width: 344px;
       border-radius: 28px;
       padding: 30px 26px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-    }
-
-    .lock-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--pill-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-rim);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-    }
-
-    .lock-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     .lock-title {
@@ -253,7 +195,6 @@
       accent-color: var(--ink);
     }
 
-    /* Neutral Solid / Soft Buttons (No Neon Glow) */
     .btn-solid {
       appearance: none;
       border: 0;
@@ -264,1027 +205,511 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+    }
+
+    .btn-solid:active {
+      transform: scale(0.96);
     }
 
     .btn-soft {
       appearance: none;
       border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 8px 13px;
-      background: var(--panel-muted);
+      border-radius: 11px;
+      padding: 7px 12px;
+      background: var(--pill-bg);
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      text-decoration: none;
+      gap: 5px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
     }
 
     .btn-soft:hover {
-      background: var(--pill-bg);
+      background: var(--glass-bg-hover);
     }
 
-    .btn-solid:disabled,
-    .btn-soft:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
+    .btn-soft:active {
+      transform: scale(0.95);
     }
 
-    /* ---------------- Desktop Shell ---------------- */
-    .desktop-shell {
-      min-height: 100dvh;
+    /* ---------------- Main Minimal Stage ---------------- */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
       display: flex;
-      flex-direction: column;
-      padding: max(14px, env(safe-area-inset-top)) 20px calc(108px + env(safe-area-inset-bottom));
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    /* Top Bar + Dynamic Island */
-    .top-bar {
-      position: sticky;
-      top: max(12px, env(safe-area-inset-top));
-      z-index: 40;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-      pointer-events: none;
-    }
-
-    .top-bar > * {
-      pointer-events: auto;
-    }
-
-    .top-brand {
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .top-brand svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    /* Dynamic Island */
-    .island {
-      justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 38px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: var(--island-bg);
-      color: var(--island-ink);
-      border: 1px solid var(--island-border);
-      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.36s cubic-bezier(0.22, 1.18, 0.36, 1);
-      user-select: none;
-    }
-
-    .island.busy {
-      padding: 9px 22px;
-      gap: 11px;
-      box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .island-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--off);
-      flex-shrink: 0;
-      transition: background 0.25s ease;
-    }
-
-    .island-dot.on { background: #4ade80; }
-    .island-dot.warn { background: #fbbf24; }
-    .island-dot.err { background: #f87171; }
-
-    .island-spinner {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.24);
-      border-top-color: #ffffff;
-      animation: spin 0.75s linear infinite;
-      display: none;
-      flex-shrink: 0;
-    }
-
-    .island.busy .island-spinner {
-      display: inline-block;
-    }
-
-    .island.busy .island-dot {
-      display: none;
-    }
-
-    .island-sub {
-      color: rgba(248, 250, 252, 0.62);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Top-Right Actions: Spotlight & Control Center Trigger */
-    .top-right {
-      justify-self: end;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .top-pill-btn {
-      appearance: none;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .top-pill-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .kbd-hint {
-      font-size: 10.5px;
-      color: var(--muted);
-      padding: 1px 5px;
-      border-radius: 6px;
-      background: var(--pill-bg);
-    }
-
-    /* ---------------- Top Notification Banner (Errors Only) ---------------- */
-    .alert-banner {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-130%);
-      z-index: 95;
-      min-width: 280px;
-      max-width: min(460px, calc(100vw - 32px));
-      padding: 12px 16px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.34s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.24s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .alert-banner.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .alert-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .alert-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--err);
-      flex-shrink: 0;
-    }
-
-    /* ---------------- Control Center Popover ---------------- */
-    .cc-popover {
-      position: fixed;
-      top: calc(max(14px, env(safe-area-inset-top)) + 48px);
-      right: max(20px, calc((100vw - 1120px) / 2 + 20px));
-      z-index: 70;
-      width: min(312px, calc(100vw - 32px));
-      border-radius: 26px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transform-origin: top right;
-      opacity: 0;
-      transform: scale(0.92) translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1.2, 0.36, 1);
-    }
-
-    .cc-popover.open {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-    }
-
-    .cc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .cc-tile {
-      appearance: none;
-      border: 1px solid var(--glass-border);
-      background: var(--pill-bg);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 13px 12px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .cc-tile.active {
-      background: var(--panel-solid);
-      border-color: var(--line-strong);
-      box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25);
-    }
-
-    .cc-tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .cc-icon-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--pill-bg);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink-soft);
+      padding: max(20px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
+      transition: padding-right 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cc-tile.active .cc-icon-badge {
-      background: var(--ok-soft);
-      color: var(--ok);
+    .stage.log-open {
+      padding-right: min(392px, 42vw);
     }
 
-    .cc-icon-badge svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .cc-tile-title {
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .cc-tile-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    /* Segmented Glass Pill (Sliding Thumb, No Neon) */
-    .seg-control {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 4px;
+    /* Top-Left Subtle Utility Bar (Low-profile so hero icons own the canvas) */
+    .util-bar {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: max(20px, env(safe-area-inset-left));
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
       border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--glass-border);
+      opacity: 0.78;
+      transition: opacity 0.2s ease;
     }
 
-    .seg-thumb {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      width: calc(50% - 4px);
-      height: calc(100% - 8px);
-      border-radius: 999px;
-      background: var(--pill-active-bg);
-      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-rim);
-      transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
-      pointer-events: none;
+    .util-bar:hover {
+      opacity: 1;
     }
 
-    html[data-theme="dark"] .seg-thumb {
-      transform: translateX(100%);
-    }
-
-    .seg-btn {
-      position: relative;
-      z-index: 1;
+    .util-btn {
       appearance: none;
       border: 0;
       background: transparent;
-      color: var(--muted);
-      padding: 7px 10px;
-      font-size: 12px;
+      color: var(--ink-soft);
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .seg-btn.active {
+    .util-btn:hover {
+      background: var(--pill-bg);
       color: var(--ink);
     }
 
-    .seg-btn svg {
+    .util-btn:active {
+      transform: scale(0.93);
+    }
+
+    .util-btn svg {
       width: 14px;
       height: 14px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
-    }
-
-    .cc-footer-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    /* ---------------- Home Widgets Bento Grid ---------------- */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .widget {
-      border-radius: 24px;
-      padding: 18px 20px;
-      background: var(--panel-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .widget-wide {
-      grid-column: 1 / -1;
-    }
-
-    .widget-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .widget-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    /* Server Status Widget */
-    .server-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .server-state-text {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-dot-lg {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--off);
-    }
-
-    .status-dot-lg.on { background: var(--ok); }
-    .status-dot-lg.warn { background: var(--warn); }
-
-    /* Visualized Diagnostics (Green / Red Dots, No Raw 8780=true Wall) */
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .diag-chip {
-      border-radius: 14px;
-      padding: 9px 8px;
-      background: var(--panel-muted);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-
-    .diag-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--off);
-    }
-
-    .diag-chip.on .diag-dot { background: var(--ok); }
-    .diag-chip.off .diag-dot { background: var(--err); }
-
-    .diag-raw {
-      margin: 0;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--console-bg);
-      border: 1px solid var(--line);
-      color: var(--console-ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .widget-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    /* Address Widget */
-    .addr-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 15px;
-      background: var(--panel-muted);
-      border: 1px solid var(--line);
-    }
-
-    .addr-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      word-break: break-all;
-    }
-
-    .addr-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .addr-badge.tunnel {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .inline-subcard {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--panel-muted);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    /* Recent Log Widget (Opaque Readable Console Inside) */
-    .console-surface {
-      border-radius: 16px;
-      background: var(--console-bg);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .log-pre {
-      margin: 0;
-      padding: 14px 16px;
-      color: var(--console-ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-y: auto;
-      max-height: 220px;
-    }
-
-    .quick-cmd-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .quick-cmd-bar .field-input {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      padding: 10px 13px;
-    }
-
-    /* ---------------- Floating macOS Dock (With Magnification + Active Dots) ---------------- */
-    .dock-wrap {
-      position: fixed;
-      left: 50%;
-      bottom: max(16px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 60;
-    }
-
-    .dock {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 8px 12px 10px;
-      border-radius: 26px;
-      background: var(--dock-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-    }
-
-    .dock-divider {
-      width: 1px;
-      height: 34px;
-      background: var(--glass-border);
-      align-self: center;
-      margin: 0 2px;
-    }
-
-    .dock-item {
-      position: relative;
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      width: 48px;
-      height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-      color: var(--ink);
-      transform-origin: bottom center;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .dock-icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--panel-solid);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--glass-rim);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      transition: background 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .dock-item:active .dock-icon-box {
-      transform: scale(0.9);
-    }
-
-    .dock-icon-box svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .dock-label {
-      position: absolute;
-      bottom: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: var(--island-bg);
-      color: var(--island-ink);
-      border: 1px solid var(--island-border);
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.14s ease, transform 0.14s ease;
-    }
-
-    .dock-item:hover .dock-label {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .dock-dot {
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%) scale(0);
-      width: 4.5px;
-      height: 4.5px;
+    .mini-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--ink);
-      opacity: 0;
-      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s ease;
+      background: var(--led-off);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .dock-item.open .dock-dot {
-      transform: translateX(-50%) scale(1);
-      opacity: 0.9;
+    .mini-dot.on {
+      background: var(--led-on);
+      box-shadow: 0 0 8px var(--led-on);
     }
 
-    .dock-item.running .dock-dot {
-      transform: translateX(-50%) scale(1);
-      opacity: 1;
-      background: var(--ok);
-    }
-
-    /* ---------------- Long-Press / Context Menu on Server Dock Icon ---------------- */
-    .context-menu {
-      position: fixed;
-      z-index: 85;
-      min-width: 184px;
-      border-radius: 18px;
-      padding: 6px;
+    /* ---------------- Hero Cluster (Exact Wireframe Geometry) ---------------- */
+    .hero-cluster {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      opacity: 0;
-      transform: scale(0.92) translateY(6px);
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
-    }
-
-    .context-menu.open {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-    }
-
-    .ctx-item {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 28px;
+      user-select: none;
     }
 
-    .ctx-item:hover {
-      background: var(--pill-bg);
-    }
-
-    /* ---------------- App Window Modal (Zoom-in From Dock + Split View) ---------------- */
-    .window-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      background: rgba(0, 0, 0, 0.28);
+    .hero-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 20px 104px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
+      gap: 44px;
     }
 
-    .window-backdrop.open {
+    /* Hardware-Inspired Frosted Glass Hero Icon Button */
+    .hero-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-orb {
+      position: relative;
+      appearance: none;
+      width: 108px;
+      height: 108px;
+      border-radius: 34px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition:
+        transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .icon-orb:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-3px) scale(1.025);
+    }
+
+    .icon-orb:active {
+      transform: scale(0.93);
+    }
+
+    .icon-orb:disabled {
+      opacity: 0.48;
+      cursor: wait;
+      transform: none;
+    }
+
+    .icon-orb svg {
+      width: 38px;
+      height: 38px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    /* Physical Recessed Status LED on Power Button */
+    .power-led {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--led-off);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .power-led.on {
+      background: var(--led-on);
+      box-shadow: 0 0 10px var(--led-on), 0 0 3px var(--led-on);
+    }
+
+    .power-led.pending {
+      background: var(--led-warn);
+      box-shadow: 0 0 10px var(--led-warn);
+      animation: ledPulse 1.1s ease-in-out infinite;
+    }
+
+    .power-led.err {
+      background: var(--led-err);
+      box-shadow: 0 0 10px var(--led-err);
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.86); }
+    }
+
+    .hero-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 18px;
+    }
+
+    /* Copy Icon (Directly Below, Visible ONLY When Server is ON) */
+    .copy-slot {
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.86);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1.24, 0.36, 1);
+    }
+
+    .copy-slot.visible {
       opacity: 1;
+      transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    .app-window {
-      width: min(960px, 100%);
-      max-height: calc(100dvh - 132px);
-      border-radius: 26px;
+    .copy-orb {
+      appearance: none;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .copy-orb:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .copy-orb:active {
+      transform: scale(0.92);
+    }
+
+    .copy-orb svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .copy-url-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ---------------- Right-Side Terminal Log Drawer + Top Triangle Toggle ---------------- */
+    .log-dock-right {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: min(356px, calc(100vw - 32px));
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    /* Top Inverted Triangle Toggle (Matches Wireframe Blue Downward Triangle) */
+    .log-triangle-btn {
+      pointer-events: auto;
+      appearance: none;
+      width: 48px;
+      height: 30px;
+      border-radius: 999px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+    }
+
+    .log-triangle-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(1px);
+    }
+
+    .log-triangle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .log-triangle-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    .log-dock-right.open .log-triangle-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* Tall Right-Side Terminal Log Panel */
+    .log-drawer {
+      width: 100%;
+      flex: 1;
+      border-radius: 24px;
+      background: var(--panel-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transform: scale(0.9) translateY(24px);
-      transition: transform 0.32s cubic-bezier(0.22, 1.16, 0.36, 1);
+      transform-origin: top center;
+      opacity: 0;
+      transform: translateY(-16px) scaleY(0.92);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1.12, 0.36, 1);
     }
 
-    .window-backdrop.open .app-window {
-      transform: scale(1) translateY(0);
+    .log-dock-right.open .log-drawer {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+      pointer-events: auto;
     }
 
-    .window-titlebar {
+    .log-drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--glass-border);
-      background: var(--glass-bg-strong);
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
       flex-shrink: 0;
     }
 
-    .traffic-lights {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tl-close {
-      appearance: none;
-      border: 0;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #ff5f57;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .tl-dim {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--pill-bg);
-    }
-
-    .window-title {
+    .log-drawer-title {
       font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
 
-    .window-body {
-      padding: 18px;
-      background: var(--panel-solid);
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    /* Split View (Left Terminal, Right Live Logs) */
-    .split-view {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      min-height: 400px;
-    }
-
-    .split-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .split-pane-head {
+    .log-drawer-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+      gap: 5px;
     }
 
-    .cmd-textarea {
-      width: 100%;
-      flex: 1;
-      min-height: 180px;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background: var(--console-bg);
-      color: var(--console-ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
-      resize: none;
-      outline: none;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .cmd-chip {
+    .log-mini-btn {
       appearance: none;
-      border: 1px solid var(--line-strong);
-      background: var(--panel-muted);
+      border: 1px solid var(--line);
+      background: var(--pill-bg);
       color: var(--ink-soft);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 4px 9px;
       font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .cmd-chip:hover {
-      background: var(--pill-bg);
+    .log-mini-btn:hover {
       color: var(--ink);
+      background: var(--glass-bg-hover);
     }
 
-    .split-log-pre {
+    .log-stream {
       flex: 1;
       margin: 0;
-      padding: 14px;
-      border-radius: 14px;
+      padding: 14px 15px;
       background: var(--console-bg);
-      border: 1px solid var(--line);
       color: var(--console-ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
+      font-size: 11.8px;
       line-height: 1.55;
+      overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-word;
-      overflow-y: auto;
-      max-height: 380px;
     }
 
-    /* ---------------- Spotlight Modal (Cmd+K) ---------------- */
-    .spotlight-backdrop {
+    .log-cmd-foot {
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--panel-solid);
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .log-cmd-input {
+      flex: 1;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 8px 11px;
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .log-cmd-input:focus {
+      border-color: var(--ink-soft);
+    }
+
+    .log-cmd-send {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------------- Settings / Extra Modal ---------------- */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.28);
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.34);
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      padding: min(14vh, 110px) 18px 20px;
+      padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.16s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .spotlight-backdrop.open {
+    .modal-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .spotlight-box {
-      width: min(560px, 100%);
-      border-radius: 22px;
+    .modal-card {
+      width: min(440px, 100%);
+      border-radius: 26px;
       overflow: hidden;
-      transform: scale(0.95) translateY(-10px);
-      transition: transform 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+      transform: scale(0.94) translateY(10px);
+      transition: transform 0.26s cubic-bezier(0.22, 1.18, 0.36, 1);
     }
 
-    .spotlight-backdrop.open .spotlight-box {
+    .modal-backdrop.open .modal-card {
       transform: scale(1) translateY(0);
     }
 
-    .spotlight-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .spotlight-input-row svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--muted);
-      fill: none;
-      stroke-width: 2;
-      flex-shrink: 0;
-    }
-
-    .spotlight-input {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font-size: 15px;
-      outline: none;
-    }
-
-    .spotlight-list {
-      max-height: 310px;
-      overflow-y: auto;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .spot-item {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--glass-border);
     }
 
-    .spot-item.selected,
-    .spot-item:hover {
-      background: var(--pill-bg);
-    }
-
-    .spot-hint {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .settings-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .modal-body {
+      padding: 18px;
+      background: var(--panel-solid);
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
@@ -1294,697 +719,248 @@
       gap: 5px;
     }
 
-    .form-field.full {
-      grid-column: 1 / -1;
-    }
-
     .form-field label {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
     }
 
-    /* Responsive */
+    /* Subtle Floating Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(14px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1.2, 0.36, 1);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 820px) {
-      .desktop-shell {
-        padding: max(12px, env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+      .stage.log-open {
+        padding-right: 24px;
       }
-      .top-bar {
-        grid-template-columns: auto 1fr auto;
+      .hero-row {
+        gap: 28px;
       }
-      .top-brand span {
+      .icon-orb {
+        width: 96px;
+        height: 96px;
+        border-radius: 30px;
+      }
+      .icon-orb svg {
+        width: 34px;
+        height: 34px;
+      }
+      .util-btn span.hide-sm {
         display: none;
       }
-      .kbd-hint {
-        display: none;
-      }
-      .bento-grid {
-        grid-template-columns: 1fr;
-      }
-      .split-view {
-        grid-template-columns: 1fr;
-      }
-      .settings-form-grid {
-        grid-template-columns: 1fr;
-      }
-      .dock {
-        gap: 4px;
-        padding: 7px 10px 9px;
-      }
-      .dock-item {
-        width: 44px;
-        height: 44px;
-      }
-      .dock-icon-box {
-        width: 42px;
-        height: 42px;
-      }
     }
   </style>
-
-  <style id="liquid">
-    /* ===== 모노 스킨 ===== */
-    :root{
-      --bg-base:#f2f2f4; --wallpaper:#f2f2f4;
-      --ink:#111113; --ink-soft:#2c2c30; --muted:#73737a; --line:rgba(0,0,0,.07); --line-strong:rgba(0,0,0,.14);
-      --card:#fff; --panel-solid:#fff; --panel-bg:#fff; --fill:#f0f0f2; --fill-hover:#e8e8eb; --solid:#111113; --solid-ink:#fff;
-      --glass:rgba(255,255,255,.68); --rim:rgba(255,255,255,.95); --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.18);
-      --float:0 24px 60px -24px rgba(0,0,0,.3),0 4px 14px -8px rgba(0,0,0,.16);
-      --console-bg:#f7f7f8; --console-ink:#1d1d20; --input-bg:#f0f0f2; --panel-muted:#f0f0f2; --pill-bg:#ececef;
-      --accent:#111113; --accent-ink:#fff; --ok:#22b95f; --err:#e5484d; --island-bg:#000;
-    }
-    html[data-theme="dark"]{
-      --bg-base:#000; --wallpaper:#000;
-      --ink:#f5f5f7; --ink-soft:#d6d6da; --muted:#8a8a91; --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
-      --card:#111113; --panel-solid:#111113; --panel-bg:#111113; --fill:#1c1c1f; --fill-hover:#27272b; --solid:#f5f5f7; --solid-ink:#000;
-      --glass:rgba(34,34,37,.68); --rim:rgba(255,255,255,.14); --shadow:none;
-      --float:0 30px 70px -24px rgba(0,0,0,.9),0 6px 18px -10px rgba(0,0,0,.8);
-      --console-bg:#0a0a0b; --console-ink:#d6d6da; --input-bg:#1c1c1f; --panel-muted:#1c1c1f; --pill-bg:#1c1c1f;
-      --accent:#f5f5f7; --accent-ink:#000; --ok:#32d573; --err:#ff6369; --island-bg:#161618;
-    }
-    html{background:var(--bg-base)}
-    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",sans-serif;background:transparent;color:var(--ink);min-height:100dvh}
-    body::before{background:var(--wallpaper)} body::after{display:none}
-
-    /* 카드는 단색, 유리는 떠 있는 것(상단·독·팝업)에만 */
-    .widget,.lock-card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:none;backdrop-filter:none}
-    .top-brand,.top-pill-btn,.dock,.cc-popover,.context-menu,.app-window,.spotlight-box,.alert-banner{
-      background:var(--glass);border:1px solid var(--line);box-shadow:var(--float),inset 0 1px 0 var(--rim);
-      -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
-    .window-backdrop,.spotlight-backdrop{background:rgba(0,0,0,.4)}
-
-    .top-brand,.top-pill-btn{border-radius:999px;padding-top:10px;padding-bottom:10px;color:var(--ink);box-shadow:inset 0 1px 0 var(--rim)}
-    .island{border-radius:999px;padding:11px 22px;min-width:200px;justify-content:center;box-shadow:0 10px 30px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1);
-      transition:min-width .5s cubic-bezier(.3,1.4,.5,1),padding .5s cubic-bezier(.3,1.4,.5,1)}
-    .island.busy{min-width:310px;padding-top:14px;padding-bottom:14px}
-
-    .desktop-shell{max-width:1120px} .bento-grid{gap:14px}
-    .widget{border-radius:28px;padding:26px;gap:20px}
-    .widget-kicker{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--muted)}
-    .server-hero{flex-wrap:wrap;gap:14px}
-    .server-state-text{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1.05;gap:16px;white-space:nowrap}
-    .status-dot-lg{width:14px;height:14px;box-shadow:none}
-    .status-dot-lg.on{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 18%,transparent)}
-
-    /* 버튼: 진한 것 하나, 나머지는 옅은 면 */
-    .btn-solid,.btn-soft{border-radius:999px;border:0;font-weight:600;box-shadow:none;white-space:nowrap}
-    .btn-solid{background:var(--solid);color:var(--solid-ink)} .btn-solid:hover{background:var(--solid);opacity:.86}
-    .btn-soft{background:var(--fill);color:var(--ink)} .btn-soft:hover{background:var(--fill-hover)}
-    #btnServerToggle{padding:14px 24px!important;font-size:14.5px!important}
-    .widget-actions .btn-soft{padding:11px 18px}
-
-    .diag-grid{gap:0;background:var(--fill);border-radius:18px;padding:4px 0}
-    .diag-chip{background:none;border:0;border-radius:0;box-shadow:none;padding:13px 2px;flex-direction:row;justify-content:center;gap:7px;font-weight:600}
-    .diag-chip+.diag-chip{border-left:1px solid var(--line)}
-    .diag-dot{width:7px;height:7px;box-shadow:none!important}
-    .addr-box,.inline-subcard{background:var(--fill);border:0;border-radius:18px;box-shadow:none}
-    .addr-box{padding:16px 14px 16px 20px} .addr-url{font-size:17px;letter-spacing:-.02em}
-    .field-input,.cmd-textarea{border-radius:14px;border:1px solid transparent;background:var(--input-bg);color:var(--ink)}
-    .field-input::placeholder,.cmd-textarea::placeholder{color:var(--muted)}
-    .field-input:focus,.cmd-textarea:focus{outline:none;border-color:var(--ink)}
-    :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-    .console-surface,.split-log-pre{border-radius:18px;border:1px solid var(--line);background:var(--console-bg)}
-    .log-pre,.split-log-pre{color:var(--console-ink)} .log-pre{min-height:150px}
-
-    /* 독: 단색 아이콘 */
-    .dock{border-radius:32px;padding:10px 12px;gap:8px}
-    .dock-item,.dock-icon-box{width:56px;height:56px}
-    .dock-icon-box{border-radius:18px;border:0;background:var(--fill);color:var(--ink);box-shadow:inset 0 1px 0 var(--line)}
-    .dock-item:hover .dock-icon-box{background:var(--fill-hover)}
-    .dock-item.open .dock-icon-box{background:var(--solid);color:var(--solid-ink)}
-    .dock-icon-box svg{width:25px;height:25px;stroke-width:1.7}
-    .dock-divider{background:var(--line-strong);height:36px}
-    .dock-dot{width:5px;height:5px;background:var(--ink);bottom:-7px}
-
-    .cc-popover{border-radius:30px;padding:14px;gap:10px;width:min(330px,calc(100vw - 28px))}
-    .cc-tile{border-radius:22px;min-height:112px;border:0;background:var(--fill);box-shadow:none;color:var(--ink)}
-    .cc-icon-badge{width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--ink)}
-    .cc-tile.active{background:var(--solid);color:var(--solid-ink)}
-    .cc-tile.active .cc-tile-sub{color:var(--solid-ink);opacity:.65} .cc-tile.active .cc-icon-badge{background:var(--solid-ink);color:var(--solid)}
-    .seg-control,.seg-thumb,.seg-btn{border-radius:999px}
-    .context-menu{border-radius:20px;padding:6px} .ctx-item{border-radius:14px}
-    .app-window{border-radius:30px;overflow:hidden;background:var(--card)}
-    .spotlight-box{border-radius:26px;overflow:hidden} .spot-item{border-radius:14px}
-    .spot-item.selected{background:var(--solid);color:var(--solid-ink)} .spot-item.selected .spot-hint{color:var(--solid-ink)}
-    .tl-close{background:var(--muted)}
-    .spotlight-input:focus,.spotlight-input:focus-visible{outline:none}
-    html[data-theme] .app-window,html[data-theme] .window-titlebar,html[data-theme] .split-pane{background:var(--card)}
-
-    .lock-card{border-radius:32px;padding:34px 28px;max-width:372px}
-    .lock-icon{width:60px;height:60px;border-radius:18px;border:0;background:var(--solid);color:var(--solid-ink);box-shadow:none}
-    .lock-icon svg{width:28px;height:28px}
-    .lock-card .field-input{padding-top:14px;padding-bottom:14px}
-    .lock-card input[type=checkbox]{accent-color:var(--solid)}
-
-    @media (max-width:820px){
-      .desktop-shell{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
-      .widget{border-radius:24px;padding:20px}
-      .island{min-width:0;padding-left:16px;padding-right:16px} .island.busy{min-width:0}
-    }
-    @media (max-width:560px){
-      .dock{gap:5px;padding:8px;border-radius:26px}
-      .dock-item,.dock-icon-box{width:46px;height:46px} .dock-icon-box{border-radius:15px}
-      .dock-icon-box svg{width:22px;height:22px} .dock-divider{display:none}
-      .island-sub{display:none} .top-pill-btn span{display:none}
-      .widget-head{flex-wrap:wrap} .addr-url{font-size:14px} .diag-chip{font-size:11px;gap:5px}
-    }
-    @media (prefers-reduced-motion:reduce){.island{transition:none}}
-    @media (prefers-reduced-transparency:reduce){.dock,.cc-popover,.app-window,.spotlight-box{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
-  </style>
-
-  <style id="liquid-glass-evolution">
-    /* KartSim — Quiet Glass / Monochrome Motion */
-    :root {
-      --bg-base:#f2f3f5; --wallpaper:linear-gradient(145deg,#f5f6f7 0%,#eceef0 100%);
-      --glass:rgba(255,255,255,.68); --glass-heavy:rgba(255,255,255,.84); --glass-line:rgba(255,255,255,.82);
-      --glass-shadow:0 18px 48px -30px rgba(20,25,32,.24),0 3px 12px -8px rgba(20,25,32,.12),inset 0 1px 0 rgba(255,255,255,.95);
-      --card:rgba(255,255,255,.72); --panel-bg:rgba(255,255,255,.76); --panel-solid:#f7f8f9;
-      --fill:rgba(20,24,30,.045); --fill-hover:rgba(20,24,30,.075); --input-bg:rgba(255,255,255,.78);
-      --console-bg:rgba(245,246,247,.9); --console-ink:#202329; --ink:#17191d; --ink-soft:#41454c; --muted:#858a92;
-      --line:rgba(25,29,35,.075); --line-strong:rgba(25,29,35,.13); --solid:#202226; --solid-ink:#fff;
-      --accent:#202226; --accent-ink:#fff; --island-bg:rgba(24,26,30,.94);
-      --motion:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.2,1.35,.35,1);
-    }
-    html[data-theme="dark"] {
-      --bg-base:#101113; --wallpaper:linear-gradient(145deg,#111214 0%,#181a1d 100%);
-      --glass:rgba(35,37,41,.72); --glass-heavy:rgba(43,45,49,.88); --glass-line:rgba(255,255,255,.105);
-      --glass-shadow:0 22px 58px -30px rgba(0,0,0,.72),0 3px 14px -8px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10);
-      --card:rgba(35,37,41,.78); --panel-bg:rgba(31,33,37,.84); --panel-solid:#222428;
-      --fill:rgba(255,255,255,.055); --fill-hover:rgba(255,255,255,.095); --input-bg:rgba(15,16,18,.55);
-      --console-bg:rgba(12,13,15,.78); --console-ink:#e7e8ea; --ink:#f1f2f3; --ink-soft:#c5c7cb; --muted:#92969d;
-      --line:rgba(255,255,255,.075); --line-strong:rgba(255,255,255,.13); --solid:#f0f1f2; --solid-ink:#17181a;
-      --accent:#f0f1f2; --accent-ink:#17181a; --island-bg:rgba(5,6,7,.96);
-    }
-    html,body{min-height:100%} body{background:transparent;isolation:isolate}
-    body::before{position:fixed;inset:0;background:var(--wallpaper);transform:translateZ(0);animation:surface-breathe 24s ease-in-out infinite alternate}
-    body::after{display:block;opacity:.018}
-    @keyframes surface-breathe{from{transform:scale(1)}to{transform:scale(1.018)}}
-
-    .glass,.widget,.lock-card,.dock,.cc-popover,.context-menu,.app-window,.spotlight-box,.alert-banner,.top-brand,.top-pill-btn{
-      background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);
-      -webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%);
-    }
-    .widget,.lock-card{position:relative;overflow:hidden;border-radius:26px;background:var(--card);
-      box-shadow:0 14px 38px -28px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.72);
-      transition:transform .65s var(--motion),box-shadow .65s var(--motion),border-color .45s var(--motion),background .45s var(--motion)}
-    html[data-theme="dark"] .widget,html[data-theme="dark"] .lock-card{box-shadow:0 18px 46px -30px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.075)}
-    .widget::before,.lock-card::before,.dock::before,.cc-popover::before,.app-window::before,.spotlight-box::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.15),transparent 32%,transparent 72%,rgba(255,255,255,.035));opacity:.7}
-    .widget::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.11) 48%,transparent 72%);transform:translateX(-125%);transition:transform 1.05s var(--motion)}
-    .widget:hover{transform:translateY(-4px) scale(1.003);border-color:var(--glass-line);box-shadow:0 25px 54px -32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.85)}
-    .widget:hover::after{transform:translateX(125%)} .widget>*{position:relative;z-index:1}
-    .widget-kicker{letter-spacing:.075em} .server-state-text{text-shadow:none}
-    .status-dot-lg.on{box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 12%,transparent),0 0 14px color-mix(in srgb,var(--ok) 32%,transparent)}
-
-    .top-bar{margin-bottom:26px}.top-brand,.top-pill-btn{border-radius:999px;color:var(--ink);transition:transform .4s var(--spring),background .3s,border-color .3s,box-shadow .4s var(--motion)}
-    .top-brand{padding:10px 16px}.top-pill-btn{height:42px;padding:0 15px}
-    .top-brand:hover,.top-pill-btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px -15px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.9)}
-    .island{position:relative;min-height:44px;min-width:214px;padding:10px 22px;border:1px solid rgba(255,255,255,.13);background:var(--island-bg);box-shadow:0 12px 34px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
-    .island.busy{min-width:300px}
-
-    .dock-wrap{bottom:max(22px,env(safe-area-inset-bottom))}
-    .dock{position:relative;border-radius:25px;padding:9px 12px 11px;gap:9px;background:color-mix(in srgb,var(--glass-heavy) 88%,transparent);box-shadow:0 18px 48px -28px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .5s var(--spring),box-shadow .5s var(--motion)}
-    .dock-icon-box{width:52px;height:52px;border-radius:16px;background:var(--fill);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);transition:transform .48s var(--spring),background .3s,border-color .3s,box-shadow .4s var(--motion)}
-    .dock-item:hover .dock-icon-box{transform:translateY(-7px) scale(1.09);background:var(--fill-hover);box-shadow:0 12px 24px -16px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.8)}
-    .dock-item.open .dock-icon-box{background:var(--solid);color:var(--solid-ink);border-color:transparent}
-    .dock-item:active .dock-icon-box,.pressable:active{transform:scale(.92);transition-duration:.12s}
-
-    .cc-popover,.context-menu,.spotlight-box,.app-window{background:var(--glass-heavy)} .cc-popover{border-radius:26px}
-    .cc-tile{position:relative;overflow:hidden;background:var(--fill);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .45s var(--spring),background .3s,border-color .3s}
-    .cc-tile:hover{transform:translateY(-2px);background:var(--fill-hover)} .cc-tile.active{background:var(--solid);border-color:transparent;color:var(--solid-ink)}
-    .cc-icon-badge{background:var(--fill-hover)} .cc-tile.active .cc-icon-badge{background:rgba(128,128,128,.16);color:var(--solid-ink)}
-    .seg-control{background:var(--fill);border:1px solid var(--line)} .seg-thumb{background:var(--solid);box-shadow:0 3px 10px rgba(0,0,0,.14)}
-
-    /* Flat monochrome controls; motion and light do the work */
-    .btn-solid,.btn-soft{position:relative;overflow:hidden;transition:transform .42s var(--spring),box-shadow .42s var(--motion),background .3s,color .3s}
-    .btn-solid{background:var(--solid);color:var(--solid-ink);border:1px solid transparent;box-shadow:0 4px 12px -9px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)}
-    .btn-soft{background:var(--fill);color:var(--ink);border:1px solid var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
-    .btn-solid::after,.btn-soft::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.19) 48%,transparent 66%);transform:translateX(-130%);transition:transform .8s var(--motion)}
-    .btn-solid:hover,.btn-soft:hover{transform:translateY(-2px);box-shadow:0 10px 22px -15px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2);opacity:1}
-    .btn-solid:hover::after,.btn-soft:hover::after{transform:translateX(130%)} .btn-solid:active,.btn-soft:active{transform:scale(.965);transition-duration:.12s}
-    button:focus-visible,.pressable:focus-visible,.field-input:focus-visible,.cmd-textarea:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
-
-    .diag-grid{background:var(--fill);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-    .addr-box,.inline-subcard,.console-surface,.split-log-pre,.diag-raw{background:var(--fill);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-    .field-input,.cmd-textarea{background:var(--input-bg);border:1px solid var(--line-strong);box-shadow:inset 0 1px 2px rgba(0,0,0,.035);transition:border-color .3s,box-shadow .35s,background .3s}
-    .field-input:focus,.cmd-textarea:focus{border-color:var(--muted);box-shadow:0 0 0 4px rgba(128,132,140,.12),inset 0 1px 2px rgba(0,0,0,.03)}
-    .app-window{border-radius:26px;box-shadow:0 35px 90px -40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16)}
-    .window-titlebar{background:var(--fill)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)} .window-body{background:transparent!important}
-    .window-backdrop,.spotlight-backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-    .spotlight-box{border:1px solid var(--glass-line);box-shadow:0 34px 90px -36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)}
-    .lock-card{box-shadow:0 35px 90px -40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.25)}
-    .lock-icon{background:var(--solid);color:var(--solid-ink);box-shadow:0 8px 22px -14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)} .alert-banner{border-radius:20px}
-
-    .app-window,.spotlight-box,.cc-popover,.context-menu,.alert-banner{transform-origin:center;transition:transform .48s var(--spring),opacity .3s var(--motion),box-shadow .4s var(--motion)}
-    .dock-wrap{animation:dock-arrive .8s var(--spring) both}
-    @keyframes dock-arrive{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @media(max-width:820px){.widget{padding:22px}.top-bar{gap:8px}}
-    @media(max-width:560px){.widget{border-radius:23px}.dock{gap:5px;padding:8px}.dock-item,.dock-icon-box{width:46px;height:46px}.top-pill-btn{height:38px;padding:0 11px}}
-    @media(prefers-reduced-motion:reduce){body::before,.dock-wrap{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-    @media(prefers-reduced-transparency:reduce){.glass,.widget,.lock-card,.dock,.cc-popover,.context-menu,.app-window,.spotlight-box,.alert-banner,.top-brand,.top-pill-btn{background:var(--panel-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-  </style>
-
 </head>
 <body>
-
-  <!-- Error Notification Banner (Slides Down From Top Only On Error) -->
-  <div id="alertBanner" class="alert-banner glass" role="alert">
-    <div class="alert-left">
-      <span class="alert-dot"></span>
-      <span id="alertBannerText">오류가 발생했습니다.</span>
-    </div>
-    <button id="alertBannerClose" class="btn-soft pressable" style="padding:4px 10px;font-size:11.5px;" type="button">닫기</button>
-  </div>
-
   <!-- Lock Screen -->
   <div id="lockOverlay" class="lock-wrap">
     <section class="lock-card glass">
-      <div class="lock-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      </div>
       <h1 class="lock-title">KartSim 제어</h1>
-      <p class="lock-sub">비밀번호를 입력하세요.</p>
+      <p class="lock-sub">비밀번호를 입력하세요. 입력값은 SHA-256으로 변환되어 전송됩니다.</p>
       <form id="unlockForm" style="display:flex;flex-direction:column;gap:11px;">
         <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀번호" required />
-        <input id="keyInput" class="field-input" type="password" autocomplete="off" placeholder="비밀키 64자리 (이 기기 최초 1회)" />
         <label class="remember-row">
           <input id="rememberPinChk" type="checkbox" />
           <span>이 기기에서 기억 (개인 기기 전용)</span>
         </label>
-        <button class="btn-solid pressable" type="submit">잠금 해제</button>
-        <button id="resetKeyBtn" class="btn-soft pressable" type="button">비밀키 다시 등록</button>
+        <button class="btn-solid" type="submit">잠금 해제</button>
       </form>
     </section>
   </div>
 
-  <!-- Desktop OS Workspace -->
-  <div id="mainApp" class="desktop-shell hidden">
-    <!-- Top Bar + Dynamic Island + Control Center Trigger -->
-    <header class="top-bar">
-      <div class="top-brand glass">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        <span>KartSim</span>
-      </div>
-
-      <!-- Dynamic Island -->
-      <button id="dynamicIsland" class="island pressable" type="button" title="눌러서 상태 새로고침">
-        <span class="island-spinner" aria-hidden="true"></span>
-        <span id="islandDot" class="island-dot"></span>
-        <span id="islandText">확인 중</span>
-        <span id="islandSub" class="island-sub">· 대기</span>
+  <!-- Minimal Main Stage -->
+  <div id="mainApp" class="stage hidden">
+    <!-- Top-Left Unobtrusive Utility Pill -->
+    <nav class="util-bar glass" aria-label="보조 제어">
+      <button id="btnTunnelUtil" class="util-btn" type="button" title="게임 터널 열기/닫기">
+        <span id="tunnelMiniDot" class="mini-dot"></span>
+        <span>터널</span>
       </button>
-
-      <div class="top-right">
-        <button id="spotlightTrigger" class="top-pill-btn glass pressable" type="button" title="Spotlight 검색 (Cmd+K)">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <span class="kbd-hint">⌘K</span>
-        </button>
-        <button id="ccTrigger" class="top-pill-btn glass pressable" type="button" title="제어센터">
-          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
-          <span>제어센터</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Control Center Popover -->
-    <aside id="ccPopover" class="cc-popover glass" aria-label="제어센터">
-      <div class="cc-grid">
-        <button id="ccServerTile" class="cc-tile pressable" type="button">
-          <div class="cc-tile-top">
-            <span class="cc-icon-badge"><svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></span>
-          </div>
-          <div>
-            <div class="cc-tile-title">멀티서버</div>
-            <div id="ccServerSub" class="cc-tile-sub">꺼짐</div>
-          </div>
-        </button>
-
-        <button id="ccTunnelTile" class="cc-tile pressable" type="button">
-          <div class="cc-tile-top">
-            <span class="cc-icon-badge"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-          </div>
-          <div>
-            <div class="cc-tile-title">게임 터널</div>
-            <div id="ccTunnelSub" class="cc-tile-sub">꺼짐</div>
-          </div>
-        </button>
-      </div>
-
-      <div class="seg-control" role="group" aria-label="화면 테마">
-        <div class="seg-thumb" aria-hidden="true"></div>
-        <button id="themeLightBtn" class="seg-btn" type="button">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <span>라이트</span>
-        </button>
-        <button id="themeDarkBtn" class="seg-btn active" type="button">
-          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span>다크</span>
-        </button>
-      </div>
-
-      <div class="cc-footer-row">
-        <button id="ccTsInviteBtn" class="btn-soft pressable" type="button">Tailscale 1회용 초대</button>
-        <button id="ccLockBtn" class="btn-soft pressable" type="button">잠금</button>
-      </div>
-    </aside>
-
-    <!-- Home Widgets Bento Grid -->
-    <main class="bento-grid">
-      <!-- Widget 1: Server & Visualized Port Diagnostics -->
-      <section class="widget">
-        <div class="widget-head">
-          <span class="widget-kicker">서버 상태</span>
-          <button id="toggleRawDiagBtn" class="btn-soft pressable" style="padding:4px 10px;font-size:11px;" type="button">원문 보기</button>
-        </div>
-
-        <div class="server-hero">
-          <div class="server-state-text">
-            <span id="widgetServerDot" class="status-dot-lg"></span>
-            <span id="widgetServerLabel">확인 중</span>
-          </div>
-          <button id="btnServerToggle" class="btn-solid pressable" style="padding:8px 14px;font-size:12.5px;" type="button">멀티서버 열기</button>
-        </div>
-
-        <div class="diag-grid" aria-label="서비스 진단">
-          <div id="diagDb" class="diag-chip"><span class="diag-dot"></span><span>DB</span></div>
-          <div id="diagMulti" class="diag-chip"><span class="diag-dot"></span><span>멀티</span></div>
-          <div id="diagWeb" class="diag-chip"><span class="diag-dot"></span><span>웹</span></div>
-          <div id="diagTunnel" class="diag-chip"><span class="diag-dot"></span><span>터널</span></div>
-          <div id="diagRemote" class="diag-chip"><span class="diag-dot"></span><span>리모컨</span></div>
-        </div>
-
-        <pre id="rawDiagBox" class="diag-raw hidden">진단 원문이 아직 수신되지 않았습니다.</pre>
-
-        <div class="widget-actions">
-          <button id="btnRestart" class="btn-soft pressable" type="button">재시작</button>
-          <button id="btnStatus" class="btn-soft pressable" type="button">진단</button>
-          <button id="btnGameTunnelToggle" class="btn-soft pressable" type="button">터널 열기</button>
-        </div>
-      </section>
-
-      <!-- Widget 2: Address & Share -->
-      <section class="widget">
-        <div class="widget-head">
-          <span class="widget-kicker">접속 주소</span>
-          <span id="addrModeBadge" class="addr-badge">기본 주소</span>
-        </div>
-
-        <div class="addr-box">
-          <span id="displayServerUrl" class="addr-url">https://dongde.xyz:8780/</span>
-          <button id="copyServerBtn" class="btn-solid pressable" style="padding:7px 12px;font-size:12px;flex-shrink:0;" type="button">복사</button>
-        </div>
-
-        <!-- Tailscale Invite Output -->
-        <div id="tsInviteResultBox" class="inline-subcard hidden">
-          <div style="font-weight:700;">1회용 Tailscale 초대 링크 (1명 수락 후 만료)</div>
-          <div id="tsInviteUrlText" style="color:var(--muted);word-break:break-all;"></div>
-          <div>
-            <button id="copyTsInviteBtn" class="btn-solid pressable" style="padding:6px 12px;font-size:11.5px;" type="button">초대 링크 복사</button>
-          </div>
-        </div>
-
-        <!-- Tailscale API Key Fallback -->
-        <div id="tsFallbackBox" class="inline-subcard hidden">
-          <div id="tsFallbackMsg" style="font-weight:600;">API 키가 없거나 만료되었습니다.</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a class="btn-soft pressable" style="padding:5px 10px;font-size:11.5px;" href="https://login.tailscale.com/admin/settings/keys" target="_blank" rel="noopener noreferrer">API 키 발급 ↗</a>
-            <a class="btn-soft pressable" style="padding:5px 10px;font-size:11.5px;" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener noreferrer">직접 발급 ↗</a>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <input id="tsApiKeyInput" class="field-input" type="password" placeholder="tskey-api-... 붙여넣기" style="padding:7px 10px;font-size:12px;" />
-            <button id="saveTsKeyBtn" class="btn-solid pressable" style="padding:7px 12px;font-size:12px;" type="button">저장</button>
-          </div>
-        </div>
-
-        <div class="widget-actions">
-          <a id="openGameLink" class="btn-soft pressable" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer">게임 열기 ↗</a>
-          <a id="openAdminLink" class="btn-soft pressable" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer">관리자 ↗</a>
-          <button id="btnTsInvite" class="btn-soft pressable" type="button">Tailscale 초대</button>
-        </div>
-      </section>
-
-      <!-- Widget 3: Recent Logs & Quick Shell -->
-      <section class="widget widget-wide">
-        <div class="widget-head">
-          <span class="widget-kicker">최근 로그 · 빠른 명령</span>
-          <div style="display:flex;gap:6px;">
-            <button id="openSplitBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">분할 화면</button>
-            <button id="copyLogHomeBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">결과 복사</button>
-            <button id="refreshLogHomeBtn" class="btn-soft pressable" style="padding:5px 11px;font-size:11.5px;" type="button">새로고침</button>
-          </div>
-        </div>
-
-        <div class="quick-cmd-bar">
-          <input id="quickShInput" class="field-input" type="text" placeholder="맥북 명령어 입력 후 Enter (예: uptime)" />
-          <button id="quickRunShBtn" class="btn-solid pressable" style="padding:10px 16px;flex-shrink:0;" type="button">실행</button>
-        </div>
-
-        <div class="console-surface">
-          <pre id="homeLogBox" class="log-pre">아직 수신된 로그가 없습니다. 상단 캡슐이나 '진단'을 눌러 확인해 보세요.</pre>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Server Dock Icon Long-Press / Right-Click Menu -->
-  <div id="serverCtxMenu" class="context-menu glass" role="menu">
-    <button class="ctx-item pressable" type="button" data-ctx-action="toggle-server">
-      <span id="ctxServerToggleLabel">멀티서버 열기</span>
-    </button>
-    <button class="ctx-item pressable" type="button" data-ctx-action="restart">
-      <span>서버 재시작</span>
-    </button>
-    <button class="ctx-item pressable" type="button" data-ctx-action="status">
-      <span>상태 진단</span>
-    </button>
-    <button class="ctx-item pressable" type="button" data-ctx-action="toggle-tunnel">
-      <span id="ctxTunnelToggleLabel">게임 터널 열기</span>
-    </button>
-  </div>
-
-  <!-- Bottom Floating macOS Dock -->
-  <div id="dockWrap" class="dock-wrap hidden">
-    <nav id="dock" class="dock" aria-label="앱 독">
-      <button id="dockServer" class="dock-item" type="button" data-app="server" aria-label="서버">
-        <span class="dock-label">서버 (길게 눌러 메뉴)</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7.5" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="7.5" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <span class="dock-dot"></span>
+      <button id="btnRestartUtil" class="util-btn" type="button" title="서버 재시작">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span class="hide-sm">재시작</span>
       </button>
-
-      <button id="dockTerminal" class="dock-item" type="button" data-app="terminal" aria-label="터미널 분할 화면">
-        <span class="dock-label">터미널 · 로그 분할</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        </span>
-        <span class="dock-dot"></span>
+      <button id="btnThemeUtil" class="util-btn" type="button" title="라이트/다크 전환">
+        <svg id="themeIconSvg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-
-      <button id="dockLogs" class="dock-item" type="button" data-app="logs" aria-label="로그">
-        <span class="dock-label">로그</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        </span>
-        <span class="dock-dot"></span>
-      </button>
-
-      <div class="dock-divider" aria-hidden="true"></div>
-
-      <a id="dockGame" class="dock-item" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer" aria-label="게임 열기">
-        <span class="dock-label">게임 열기 ↗</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <span class="dock-dot"></span>
-      </a>
-
-      <a id="dockAdmin" class="dock-item" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer" aria-label="관리자 페이지">
-        <span class="dock-label">관리자 ↗</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </span>
-        <span class="dock-dot"></span>
-      </a>
-
-      <button id="dockSettings" class="dock-item" type="button" data-app="settings" aria-label="설정">
-        <span class="dock-label">설정</span>
-        <span class="dock-icon-box">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-        </span>
-        <span class="dock-dot"></span>
+      <button id="btnSettingsUtil" class="util-btn" type="button" title="설정 · Tailscale 초대 · 잠금">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
       </button>
     </nav>
-  </div>
 
-  <!-- App Window Modal -->
-  <div id="windowBackdrop" class="window-backdrop" aria-hidden="true">
-    <section class="app-window glass" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
-      <div class="window-titlebar">
-        <div class="traffic-lights">
-          <button id="windowCloseBtn" class="tl-close" type="button" aria-label="창 닫기"></button>
-          <span class="tl-dim"></span>
-          <span class="tl-dim"></span>
+    <!-- Center Hero: Power + LED | Person (Admin), Copy Below (Only When Server ON) -->
+    <main class="hero-cluster">
+      <div class="hero-row">
+        <!-- Power Button + Status LED -->
+        <div class="hero-item">
+          <button id="btnPower" class="icon-orb glass" type="button" aria-label="서버 전원 토글" title="멀티서버 열기/닫기">
+            <span id="powerLed" class="power-led pending" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.5v9.5"/>
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+            </svg>
+          </button>
+          <span id="powerStatusLabel" class="hero-caption">확인 중</span>
         </div>
-        <div id="windowTitle" class="window-title">앱</div>
-        <button id="windowCloseTextBtn" class="btn-soft pressable" style="padding:4px 10px;font-size:11.5px;" type="button">닫기</button>
+
+        <!-- Person Icon -> Admin Page -->
+        <div class="hero-item">
+          <a id="btnAdmin" class="icon-orb glass" href="https://dongde.xyz:8780/multiplayer/admin" target="_blank" rel="noopener noreferrer" aria-label="관리자 페이지" title="관리자 페이지 열기">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4.5 20.5c0-3.6 3.4-6.5 7.5-6.5s7.5 2.9 7.5 6.5"/>
+            </svg>
+          </a>
+          <span class="hero-caption">관리자</span>
+        </div>
       </div>
 
-      <div class="window-body">
-        <!-- App View: Server -->
-        <div id="viewServer" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button id="winServerToggleBtn" class="btn-solid pressable" type="button">멀티서버 열기</button>
-            <button id="winRestartBtn" class="btn-soft pressable" type="button">서버 재시작</button>
-            <button id="winStatusBtn" class="btn-soft pressable" type="button">상태 진단</button>
-            <button id="winLogsBtn" class="btn-soft pressable" type="button">서버 로그 요청</button>
-            <button id="winTunnelBtn" class="btn-soft pressable" type="button">게임 터널 열기</button>
-          </div>
-          <div class="console-surface">
-            <pre id="winDiagRaw" class="log-pre" style="max-height:320px;">진단 결과 대기 중...</pre>
+      <!-- Copy Icon: Appears ONLY When Server Is ON -->
+      <div id="copySlot" class="copy-slot" aria-hidden="true">
+        <button id="btnCopyUrl" class="copy-orb glass" type="button" aria-label="서버 주소 복사" title="서버 주소 복사">
+          <svg id="copyIconSvg" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+        <span id="copyUrlHint" class="copy-url-hint">https://dongde.xyz:8780/</span>
+      </div>
+    </main>
+
+    <!-- Right-Side Collapsible Terminal Log Drawer (Top Triangle Button) -->
+    <aside id="logDockRight" class="log-dock-right open" aria-label="터미널 로그">
+      <button id="logTriangleBtn" class="log-triangle-btn glass" type="button" aria-label="터미널 로그 열기/접기" title="터미널 로그 열기/접기">
+        <svg viewBox="0 0 16 12"><path d="M8 11.5L1 1.5h14L8 11.5z"/></svg>
+      </button>
+
+      <section class="log-drawer">
+        <div class="log-drawer-head">
+          <span class="log-drawer-title">터미널로그</span>
+          <div class="log-drawer-actions">
+            <button id="btnDiagLog" class="log-mini-btn" type="button">진단</button>
+            <button id="btnCopyLog" class="log-mini-btn" type="button">복사</button>
+            <button id="btnRefreshLog" class="log-mini-btn" type="button">새로고침</button>
           </div>
         </div>
+        <pre id="logBox" class="log-stream">아직 수신된 로그가 없습니다.</pre>
+        <div class="log-cmd-foot">
+          <input id="shInput" class="log-cmd-input" type="text" placeholder="맥북 명령어 입력 (Enter)" />
+          <button id="btnRunSh" class="log-cmd-send" type="button">실행</button>
+        </div>
+      </section>
+    </aside>
+  </div>
 
-        <!-- App View: Split Terminal & Live Logs -->
-        <div id="viewTerminal" class="hidden">
-          <div class="split-view">
-            <div class="split-pane">
-              <div class="split-pane-head">
-                <span>원격 터미널 (맥북)</span>
-                <span style="font-weight:500;">⌘+Enter 실행</span>
-              </div>
-              <textarea id="splitShInput" class="cmd-textarea" placeholder="맥북에서 실행할 쉘 명령어를 입력하세요..."></textarea>
-              <div class="chip-row">
-                <button class="cmd-chip pressable" type="button" data-quick-cmd="uptime">uptime</button>
-                <button class="cmd-chip pressable" type="button" data-quick-cmd="df -h /">df -h</button>
-                <button class="cmd-chip pressable" type="button" data-quick-cmd="tailscale status">tailscale status</button>
-                <button class="cmd-chip pressable" type="button" data-quick-cmd="lsof -nP -iTCP:8780 -sTCP:LISTEN">포트 8780</button>
-              </div>
-              <div style="display:flex;gap:8px;">
-                <button id="splitRunBtn" class="btn-solid pressable" style="flex:1;" type="button">명령어 실행</button>
-                <button id="splitCopyBtn" class="btn-soft pressable" type="button">결과 복사</button>
-              </div>
-            </div>
-
-            <div class="split-pane">
-              <div class="split-pane-head">
-                <span>실시간 응답 로그</span>
-                <button id="splitRefreshBtn" class="btn-soft pressable" style="padding:3px 9px;font-size:11px;" type="button">새로고침</button>
-              </div>
-              <pre id="splitLogBox" class="split-log-pre">아직 수신된 로그가 없습니다.</pre>
-            </div>
-          </div>
+  <!-- Settings & Tailscale Modal -->
+  <div id="settingsBackdrop" class="modal-backdrop" aria-hidden="true">
+    <section class="modal-card glass" role="dialog" aria-modal="true" aria-label="설정">
+      <div class="modal-head">
+        <strong style="font-size:13.5px;">설정 · 공유</strong>
+        <button id="closeSettingsBtn" class="btn-soft" style="padding:4px 10px;" type="button">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="serverUrlInput">기본 게임 서버 주소</label>
+          <input id="serverUrlInput" class="field-input" type="url" placeholder="https://dongde.xyz:8780/" />
+        </div>
+        <div class="form-field">
+          <label for="ctrlTopicInput">제어 토픽</label>
+          <input id="ctrlTopicInput" class="field-input" type="text" placeholder="kartsim-ctrl-7q3k9w" />
+        </div>
+        <div class="form-field">
+          <label for="logTopicInput">로그 토픽</label>
+          <input id="logTopicInput" class="field-input" type="text" placeholder="kartsim-log-7q3k9w" />
         </div>
 
-        <!-- App View: Full Logs -->
-        <div id="viewLogs" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span style="font-size:12.5px;color:var(--muted);">최근 30분간 수신된 맥북 응답</span>
-            <div style="display:flex;gap:8px;">
-              <button id="fullLogReqBtn" class="btn-soft pressable" type="button">서버 로그 요청</button>
-              <button id="fullLogCopyBtn" class="btn-soft pressable" type="button">최근 결과 복사</button>
-              <button id="fullLogRefreshBtn" class="btn-solid pressable" style="padding:8px 14px;font-size:12.5px;" type="button">새로고침</button>
-            </div>
-          </div>
-          <div class="console-surface">
-            <pre id="fullLogBox" class="log-pre" style="max-height:56vh;">아직 수신된 로그가 없습니다.</pre>
-          </div>
+        <div style="display:flex;gap:8px;">
+          <button id="saveSettingsBtn" class="btn-solid" style="flex:1;padding:9px 14px;" type="button">저장</button>
+          <button id="resetSettingsBtn" class="btn-soft" type="button">복원</button>
         </div>
 
-        <!-- App View: Settings -->
-        <div id="viewSettings" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-          <div class="settings-form-grid">
-            <div class="form-field full">
-              <label for="serverUrlInput">기본 게임 서버 주소</label>
-              <input id="serverUrlInput" class="field-input" type="url" placeholder="https://dongde.xyz:8780/" />
-            </div>
+        <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a id="openGameModalLink" class="btn-soft" href="https://dongde.xyz:8780/" target="_blank" rel="noopener noreferrer">게임 열기 ↗</a>
+            <button id="btnTsInvite" class="btn-soft" type="button">Tailscale 1회용 초대</button>
+            <button id="lockBtn" class="btn-soft" style="margin-left:auto;" type="button">잠금</button>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--line);">
-            <div style="display:flex;gap:8px;">
-              <button id="saveSettingsBtn" class="btn-solid pressable" type="button">설정 저장</button>
-              <button id="resetSettingsBtn" class="btn-soft pressable" type="button">기본값 복원</button>
+
+          <div id="tsInviteResultBox" class="hidden" style="padding:10px;border-radius:12px;background:var(--console-bg);border:1px solid var(--line);font-size:11.5px;display:flex;flex-direction:column;gap:6px;">
+            <strong>1회용 Tailscale 초대 링크</strong>
+            <div id="tsInviteUrlText" style="color:var(--muted);word-break:break-all;"></div>
+            <div><button id="copyTsInviteBtn" class="btn-solid" style="padding:6px 12px;font-size:11.5px;" type="button">링크 복사</button></div>
+          </div>
+
+          <div id="tsFallbackBox" class="hidden" style="padding:10px;border-radius:12px;background:var(--console-bg);border:1px solid var(--line);font-size:11.5px;display:flex;flex-direction:column;gap:7px;">
+            <div id="tsFallbackMsg">API 키가 없거나 만료되었습니다.</div>
+            <div style="display:flex;gap:6px;">
+              <input id="tsApiKeyInput" class="field-input" type="password" placeholder="tskey-api-... 붙여넣기" style="padding:7px 10px;font-size:12px;" />
+              <button id="saveTsKeyBtn" class="btn-solid" style="padding:7px 12px;font-size:12px;" type="button">저장</button>
             </div>
-            <button id="settingsLockBtn" class="btn-soft pressable" type="button">지금 잠금</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Spotlight Search Modal (Cmd+K) -->
-  <div id="spotlightBackdrop" class="spotlight-backdrop" aria-hidden="true">
-    <div class="spotlight-box glass" role="dialog" aria-modal="true" aria-label="Spotlight 검색">
-      <div class="spotlight-input-row">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="spotlightInput" class="spotlight-input" type="text" placeholder="기능 검색 또는 '> 명령어'로 맥북 실행..." autocomplete="off" />
-        <span class="kbd-hint">ESC</span>
-      </div>
-      <div id="spotlightList" class="spotlight-list"></div>
-    </div>
-  </div>
+  <div id="toast" class="toast glass" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const DEFAULTS = {
-        serverUrl: "https://dongde.xyz:8780/"
+        serverUrl: "https://dongde.xyz:8780/",
+        ctrlTopic: "kartsim-ctrl-7q3k9w",
+        logTopic: "kartsim-log-7q3k9w"
       };
       const TUNNEL_PUBLIC_URL = "https://x.gd/kartsev";
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
-      const PIN_SESSION_KEY = "kartsim_bridge_key_sess_v1";
-      const PIN_LOCAL_KEY = "kartsim_bridge_key_local_v1";
+      const PIN_SESSION_KEY = "kartsim_remote_hash_sess_v2";
+      const PIN_LOCAL_KEY = "kartsim_remote_hash_local_v2";
 
-      /* ---- Theme ---- */
+      const ICON_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      const ICON_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      const ICON_COPY = '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+      const ICON_CHECK = '<polyline points="20 6 9 17 4 12"/>';
+
       function applyTheme(mode) {
         const next = mode === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        const l = document.getElementById("themeLightBtn");
-        const d = document.getElementById("themeDarkBtn");
-        if (l && d) {
-          l.classList.toggle("active", next === "light");
-          d.classList.toggle("active", next === "dark");
-        }
+        const icon = document.getElementById("themeIconSvg");
+        if (icon) icon.innerHTML = next === "dark" ? ICON_SUN : ICON_MOON;
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       }
       try { applyTheme(localStorage.getItem(THEME_KEY) || "dark"); } catch (e) { applyTheme("dark"); }
 
-      /* ---- Core Helpers ---- */
-      // 예전 비밀번호 해시는 이 기기에서 삭제
-      try {
-        sessionStorage.removeItem("kartsim_remote_hash_sess_v2");
-        localStorage.removeItem("kartsim_remote_hash_local_v2");
-      } catch (e) {}
-
-      /* ---- Crypto (ntfy-bridge.mjs와 같은 형식) ---- */
-      const enc = new TextEncoder();
-      const isKey = function (s) { return /^[0-9a-f]{64}$/.test(s); };
-      function keyBytes() {
-        return Uint8Array.from(activeAuthToken.match(/../g), function (h) { return parseInt(h, 16); });
-      }
-      async function topicFor(name) {
-        const k = await crypto.subtle.importKey("raw", keyBytes(), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-        const sig = await crypto.subtle.sign("HMAC", k, enc.encode("topic:" + name));
-        const hex = Array.from(new Uint8Array(sig), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-        return "kartsim-" + hex.slice(0, 24);
-      }
-      function aesKey() {
-        return crypto.subtle.importKey("raw", keyBytes(), "AES-GCM", false, ["encrypt", "decrypt"]);
-      }
-      async function seal(obj) {
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const body = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: enc.encode("cmd") }, await aesKey(), enc.encode(JSON.stringify(obj)));
-        const all = new Uint8Array(12 + body.byteLength);
-        all.set(iv);
-        all.set(new Uint8Array(body), 12);
-        return btoa(Array.from(all, function (b) { return String.fromCharCode(b); }).join(""));
-      }
-      async function openLog(text) {
-        try {
-          const all = Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); });
-          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.slice(0, 12), additionalData: enc.encode("log") }, await aesKey(), all.slice(12));
-          return JSON.parse(new TextDecoder().decode(plain));
-        } catch (e) {
-          return null;
+      async function toSha256Hex(str) {
+        const trimmed = String(str || "");
+        if (/^[a-f0-9]{64}$/i.test(trimmed)) return trimmed.toLowerCase();
+        const bytes = new TextEncoder().encode(trimmed);
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+          return Array.from(new Uint8Array(buf)).map(function (b) {
+            return b.toString(16).padStart(2, "0");
+          }).join("");
         }
+        return trimmed;
       }
 
       function loadConfig() {
@@ -1993,7 +969,9 @@
           if (!raw) return { ...DEFAULTS };
           const parsed = JSON.parse(raw);
           return {
-            serverUrl: (parsed && parsed.serverUrl) || DEFAULTS.serverUrl
+            serverUrl: (parsed && parsed.serverUrl) || DEFAULTS.serverUrl,
+            ctrlTopic: (parsed && parsed.ctrlTopic) || DEFAULTS.ctrlTopic,
+            logTopic: (parsed && parsed.logTopic) || DEFAULTS.logTopic
           };
         } catch (e) {
           return { ...DEFAULTS };
@@ -2006,8 +984,7 @@
 
       function getSavedHash() {
         try {
-          const k = sessionStorage.getItem(PIN_SESSION_KEY) || localStorage.getItem(PIN_LOCAL_KEY) || "";
-          return /^[0-9a-f]{64}$/.test(k) ? k : "";
+          return sessionStorage.getItem(PIN_SESSION_KEY) || localStorage.getItem(PIN_LOCAL_KEY) || "";
         } catch (e) {
           return "";
         }
@@ -2018,73 +995,53 @@
         return trimmed.endsWith("/") ? trimmed : trimmed + "/";
       }
 
-      /* ---- State ---- */
       let config = loadConfig();
       let activeAuthToken = getSavedHash();
+      let toastTimer = null;
       let pollTimer = null;
       let latestLogText = "";
-      let latestDiagRaw = "";
-      let lastReplyAt = 0;
-      let replyCheckTimer = null;
+      let lastAuthFailTs = 0;
       let isServerRunning = false;
       let activeTunnelGameUrl = "";
       let lastTsInviteUrl = "";
-      let currentOpenApp = null;
-      let islandBusyTimer = null;
-      let alertTimer = null;
-      let lastStatusTimeStr = "대기";
 
       const els = {
-        alertBanner: document.getElementById("alertBanner"),
-        alertBannerText: document.getElementById("alertBannerText"),
-        alertBannerClose: document.getElementById("alertBannerClose"),
         lockOverlay: document.getElementById("lockOverlay"),
         unlockForm: document.getElementById("unlockForm"),
         pinInput: document.getElementById("pinInput"),
         rememberPinChk: document.getElementById("rememberPinChk"),
         mainApp: document.getElementById("mainApp"),
-        dockWrap: document.getElementById("dockWrap"),
-        dock: document.getElementById("dock"),
-        dockServer: document.getElementById("dockServer"),
-        dockTerminal: document.getElementById("dockTerminal"),
-        dockLogs: document.getElementById("dockLogs"),
-        dockGame: document.getElementById("dockGame"),
-        dockAdmin: document.getElementById("dockAdmin"),
-        dockSettings: document.getElementById("dockSettings"),
-        dynamicIsland: document.getElementById("dynamicIsland"),
-        islandDot: document.getElementById("islandDot"),
-        islandText: document.getElementById("islandText"),
-        islandSub: document.getElementById("islandSub"),
-        spotlightTrigger: document.getElementById("spotlightTrigger"),
-        ccTrigger: document.getElementById("ccTrigger"),
-        ccPopover: document.getElementById("ccPopover"),
-        ccServerTile: document.getElementById("ccServerTile"),
-        ccServerSub: document.getElementById("ccServerSub"),
-        ccTunnelTile: document.getElementById("ccTunnelTile"),
-        ccTunnelSub: document.getElementById("ccTunnelSub"),
-        ccTsInviteBtn: document.getElementById("ccTsInviteBtn"),
-        ccLockBtn: document.getElementById("ccLockBtn"),
-        themeLightBtn: document.getElementById("themeLightBtn"),
-        themeDarkBtn: document.getElementById("themeDarkBtn"),
-        widgetServerDot: document.getElementById("widgetServerDot"),
-        widgetServerLabel: document.getElementById("widgetServerLabel"),
-        btnServerToggle: document.getElementById("btnServerToggle"),
-        btnRestart: document.getElementById("btnRestart"),
-        btnStatus: document.getElementById("btnStatus"),
-        btnGameTunnelToggle: document.getElementById("btnGameTunnelToggle"),
-        toggleRawDiagBtn: document.getElementById("toggleRawDiagBtn"),
-        rawDiagBox: document.getElementById("rawDiagBox"),
-        diagDb: document.getElementById("diagDb"),
-        diagMulti: document.getElementById("diagMulti"),
-        diagWeb: document.getElementById("diagWeb"),
-        diagTunnel: document.getElementById("diagTunnel"),
-        diagRemote: document.getElementById("diagRemote"),
-        addrModeBadge: document.getElementById("addrModeBadge"),
-        displayServerUrl: document.getElementById("displayServerUrl"),
-        copyServerBtn: document.getElementById("copyServerBtn"),
-        openGameLink: document.getElementById("openGameLink"),
-        openAdminLink: document.getElementById("openAdminLink"),
+        btnTunnelUtil: document.getElementById("btnTunnelUtil"),
+        tunnelMiniDot: document.getElementById("tunnelMiniDot"),
+        btnRestartUtil: document.getElementById("btnRestartUtil"),
+        btnThemeUtil: document.getElementById("btnThemeUtil"),
+        btnSettingsUtil: document.getElementById("btnSettingsUtil"),
+        btnPower: document.getElementById("btnPower"),
+        powerLed: document.getElementById("powerLed"),
+        powerStatusLabel: document.getElementById("powerStatusLabel"),
+        btnAdmin: document.getElementById("btnAdmin"),
+        copySlot: document.getElementById("copySlot"),
+        btnCopyUrl: document.getElementById("btnCopyUrl"),
+        copyIconSvg: document.getElementById("copyIconSvg"),
+        copyUrlHint: document.getElementById("copyUrlHint"),
+        logDockRight: document.getElementById("logDockRight"),
+        logTriangleBtn: document.getElementById("logTriangleBtn"),
+        btnDiagLog: document.getElementById("btnDiagLog"),
+        btnCopyLog: document.getElementById("btnCopyLog"),
+        btnRefreshLog: document.getElementById("btnRefreshLog"),
+        logBox: document.getElementById("logBox"),
+        shInput: document.getElementById("shInput"),
+        btnRunSh: document.getElementById("btnRunSh"),
+        settingsBackdrop: document.getElementById("settingsBackdrop"),
+        closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+        serverUrlInput: document.getElementById("serverUrlInput"),
+        ctrlTopicInput: document.getElementById("ctrlTopicInput"),
+        logTopicInput: document.getElementById("logTopicInput"),
+        saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+        resetSettingsBtn: document.getElementById("resetSettingsBtn"),
+        openGameModalLink: document.getElementById("openGameModalLink"),
         btnTsInvite: document.getElementById("btnTsInvite"),
+        lockBtn: document.getElementById("lockBtn"),
         tsInviteResultBox: document.getElementById("tsInviteResultBox"),
         tsInviteUrlText: document.getElementById("tsInviteUrlText"),
         copyTsInviteBtn: document.getElementById("copyTsInviteBtn"),
@@ -2092,153 +1049,75 @@
         tsFallbackMsg: document.getElementById("tsFallbackMsg"),
         tsApiKeyInput: document.getElementById("tsApiKeyInput"),
         saveTsKeyBtn: document.getElementById("saveTsKeyBtn"),
-        quickShInput: document.getElementById("quickShInput"),
-        quickRunShBtn: document.getElementById("quickRunShBtn"),
-        openSplitBtn: document.getElementById("openSplitBtn"),
-        copyLogHomeBtn: document.getElementById("copyLogHomeBtn"),
-        refreshLogHomeBtn: document.getElementById("refreshLogHomeBtn"),
-        homeLogBox: document.getElementById("homeLogBox"),
-        serverCtxMenu: document.getElementById("serverCtxMenu"),
-        ctxServerToggleLabel: document.getElementById("ctxServerToggleLabel"),
-        ctxTunnelToggleLabel: document.getElementById("ctxTunnelToggleLabel"),
-        windowBackdrop: document.getElementById("windowBackdrop"),
-        windowTitle: document.getElementById("windowTitle"),
-        windowCloseBtn: document.getElementById("windowCloseBtn"),
-        windowCloseTextBtn: document.getElementById("windowCloseTextBtn"),
-        viewServer: document.getElementById("viewServer"),
-        viewTerminal: document.getElementById("viewTerminal"),
-        viewLogs: document.getElementById("viewLogs"),
-        viewSettings: document.getElementById("viewSettings"),
-        winServerToggleBtn: document.getElementById("winServerToggleBtn"),
-        winRestartBtn: document.getElementById("winRestartBtn"),
-        winStatusBtn: document.getElementById("winStatusBtn"),
-        winLogsBtn: document.getElementById("winLogsBtn"),
-        winTunnelBtn: document.getElementById("winTunnelBtn"),
-        winDiagRaw: document.getElementById("winDiagRaw"),
-        splitShInput: document.getElementById("splitShInput"),
-        splitRunBtn: document.getElementById("splitRunBtn"),
-        splitCopyBtn: document.getElementById("splitCopyBtn"),
-        splitRefreshBtn: document.getElementById("splitRefreshBtn"),
-        splitLogBox: document.getElementById("splitLogBox"),
-        fullLogReqBtn: document.getElementById("fullLogReqBtn"),
-        fullLogCopyBtn: document.getElementById("fullLogCopyBtn"),
-        fullLogRefreshBtn: document.getElementById("fullLogRefreshBtn"),
-        fullLogBox: document.getElementById("fullLogBox"),
-        serverUrlInput: document.getElementById("serverUrlInput"),
-        saveSettingsBtn: document.getElementById("saveSettingsBtn"),
-        resetSettingsBtn: document.getElementById("resetSettingsBtn"),
-        settingsLockBtn: document.getElementById("settingsLockBtn"),
-        spotlightBackdrop: document.getElementById("spotlightBackdrop"),
-        spotlightInput: document.getElementById("spotlightInput"),
-        spotlightList: document.getElementById("spotlightList")
+        toast: document.getElementById("toast")
       };
 
-      /* ---- Top Error Banner (Errors Only) ---- */
-      function showErrorBanner(msg) {
-        els.alertBannerText.textContent = msg;
-        els.alertBanner.classList.add("show");
-        if (alertTimer) clearTimeout(alertTimer);
-        alertTimer = setTimeout(function () {
-          els.alertBanner.classList.remove("show");
-        }, 4200);
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove("show");
+        }, 2300);
       }
 
-      els.alertBannerClose.addEventListener("click", function () {
-        els.alertBanner.classList.remove("show");
+      /* Right-side Terminal Log Drawer Toggle */
+      function setLogDrawerOpen(open) {
+        els.logDockRight.classList.toggle("open", open);
+        els.mainApp.classList.toggle("log-open", open);
+      }
+
+      els.logTriangleBtn.addEventListener("click", function () {
+        setLogDrawerOpen(!els.logDockRight.classList.contains("open"));
       });
 
-      /* ---- Dynamic Island Controller ---- */
-      function setIsland(mode, text, subText, busy) {
-        els.dynamicIsland.classList.toggle("busy", Boolean(busy));
-        els.islandDot.className = "island-dot " + (mode === "on" ? "on" : mode === "warn" ? "warn" : mode === "err" ? "err" : "");
-        els.islandText.textContent = text;
-        els.islandSub.textContent = subText ? "· " + subText : "";
-      }
+      // Open by default on desktop, collapsed on narrow mobile
+      setLogDrawerOpen(window.innerWidth > 820);
 
-      function pulseIslandActivity(label, durationMs) {
-        if (islandBusyTimer) clearTimeout(islandBusyTimer);
-        setIsland("warn", label, "진행 중", true);
-        islandBusyTimer = setTimeout(function () {
-          els.dynamicIsland.classList.remove("busy");
-          syncStatusLabels();
-        }, durationMs || 2600);
-      }
-
-      function flashIslandNote(msg) {
-        if (islandBusyTimer) clearTimeout(islandBusyTimer);
-        setIsland(isServerRunning ? "on" : "", msg, "", false);
-        islandBusyTimer = setTimeout(function () {
-          syncStatusLabels();
-        }, 1800);
-      }
-
-      let lastBadgeMode = "pending";
-      let lastBadgeText = "확인 중";
-
-      function syncStatusLabels() {
-        const mode = lastBadgeMode === "running" ? "on" : lastBadgeMode === "pending" ? "warn" : "";
-        setIsland(mode, lastBadgeText, lastStatusTimeStr, false);
-        els.widgetServerDot.className = "status-dot-lg " + (lastBadgeMode === "running" ? "on" : lastBadgeMode === "pending" ? "warn" : "");
-        els.widgetServerLabel.textContent = lastBadgeMode === "running" ? "서버 ON" : lastBadgeMode === "stopped" ? "서버 OFF" : lastBadgeText;
-      }
-
-      /* ---- Effective URLs (x.gd/kartsev when tunnel ON) ---- */
       function applyEffectiveUrl(url, isTunnel) {
         const base = normalizeBaseUrl(url);
         const publicUrl = isTunnel ? TUNNEL_PUBLIC_URL : base;
-        const adminUrl = base + "multiplayer/admin";
-        els.displayServerUrl.textContent = publicUrl;
-        els.openGameLink.href = publicUrl;
-        els.dockGame.href = publicUrl;
-        els.openAdminLink.href = adminUrl;
-        els.dockAdmin.href = adminUrl;
-        els.addrModeBadge.textContent = isTunnel ? "외부 터널 ON" : "기본 주소";
-        els.addrModeBadge.classList.toggle("tunnel", Boolean(isTunnel));
+        els.btnAdmin.href = base + "multiplayer/admin";
+        els.openGameModalLink.href = publicUrl;
+        els.copyUrlHint.textContent = publicUrl;
       }
 
       function syncUiFromConfig() {
         els.serverUrlInput.value = normalizeBaseUrl(config.serverUrl);
+        els.ctrlTopicInput.value = config.ctrlTopic;
+        els.logTopicInput.value = config.logTopic;
         if (activeTunnelGameUrl) applyEffectiveUrl(activeTunnelGameUrl, true);
         else applyEffectiveUrl(config.serverUrl, false);
       }
 
-      function setDiagChip(el, on) {
-        el.className = "diag-chip " + (on ? "on" : "off");
+      function setPowerState(mode, labelText) {
+        // mode: "running" | "stopped" | "pending"
+        isServerRunning = mode === "running";
+        els.powerLed.className = "power-led " + (mode === "running" ? "on" : mode === "pending" ? "pending" : "");
+        els.powerStatusLabel.textContent = labelText;
+        // Copy icon appears ONLY when server is ON
+        els.copySlot.classList.toggle("visible", isServerRunning);
+        els.copySlot.setAttribute("aria-hidden", isServerRunning ? "false" : "true");
       }
 
-      function setServerToggleUi(running) {
-        isServerRunning = Boolean(running);
-        const label = isServerRunning ? "멀티서버 닫기" : "멀티서버 열기";
-        els.btnServerToggle.textContent = label;
-        els.winServerToggleBtn.textContent = label;
-        els.ctxServerToggleLabel.textContent = label;
-        els.ccServerTile.classList.toggle("active", isServerRunning);
-        els.ccServerSub.textContent = isServerRunning ? "실행 중" : "꺼짐";
-        els.dockServer.classList.toggle("running", isServerRunning);
+      function setTunnelUi(open) {
+        els.tunnelMiniDot.classList.toggle("on", Boolean(open));
       }
 
-      function setTunnelToggleUi(open) {
-        setDiagChip(els.diagTunnel, Boolean(open));
-        const label = open ? "터널 닫기" : "터널 열기";
-        els.btnGameTunnelToggle.textContent = label;
-        els.winTunnelBtn.textContent = open ? "게임 터널 닫기" : "게임 터널 열기";
-        els.ctxTunnelToggleLabel.textContent = open ? "게임 터널 닫기" : "게임 터널 열기";
-        els.ccTunnelTile.classList.toggle("active", Boolean(open));
-        els.ccTunnelSub.textContent = open ? "열림" : "꺼짐";
-      }
-
-      function copyText(text, label) {
-        if (!text) { showErrorBanner("복사할 내용이 없습니다."); return; }
+      function copyText(text, label, onSuccess) {
+        if (!text) { showToast("복사할 내용이 없습니다"); return; }
+        const done = function () {
+          showToast(label + " 복사됨");
+          if (onSuccess) onSuccess();
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            flashIslandNote(label + " 복사됨");
-          }).catch(function () { fallbackCopy(text, label); });
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, label, done); });
         } else {
-          fallbackCopy(text, label);
+          fallbackCopy(text, label, done);
         }
       }
 
-      function fallbackCopy(text, label) {
+      function fallbackCopy(text, label, onSuccess) {
         try {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -2249,324 +1128,34 @@
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          flashIslandNote(label + " 복사됨");
+          if (onSuccess) onSuccess();
+          else showToast(label + " 복사됨");
         } catch (e) {
-          showErrorBanner("클립보드 복사에 실패했습니다.");
+          showToast("복사 실패");
         }
       }
 
-      /* ---- App Window Manager ---- */
-      const APP_META = {
-        server: { title: "서버 · 진단", view: els.viewServer, dock: els.dockServer },
-        terminal: { title: "터미널 · 실시간 로그", view: els.viewTerminal, dock: els.dockTerminal },
-        logs: { title: "실시간 로그", view: els.viewLogs, dock: els.dockLogs },
-        settings: { title: "설정", view: els.viewSettings, dock: els.dockSettings }
-      };
-
-      function openApp(appKey) {
-        const meta = APP_META[appKey];
-        if (!meta) return;
-        closeControlCenter();
-        closeContextMenu();
-        Object.keys(APP_META).forEach(function (k) {
-          APP_META[k].view.classList.add("hidden");
-          APP_META[k].dock.classList.remove("open");
-        });
-        meta.view.classList.remove("hidden");
-        meta.dock.classList.add("open");
-        els.windowTitle.textContent = meta.title;
-        currentOpenApp = appKey;
-        els.windowBackdrop.classList.add("open");
-        els.windowBackdrop.setAttribute("aria-hidden", "false");
-        if (appKey === "terminal") {
-          setTimeout(function () { els.splitShInput.focus(); }, 180);
-        }
-      }
-
-      function closeApp() {
-        els.windowBackdrop.classList.remove("open");
-        els.windowBackdrop.setAttribute("aria-hidden", "true");
-        Object.keys(APP_META).forEach(function (k) {
-          APP_META[k].dock.classList.remove("open");
-        });
-        currentOpenApp = null;
-      }
-
-      els.windowCloseBtn.addEventListener("click", closeApp);
-      els.windowCloseTextBtn.addEventListener("click", closeApp);
-      els.windowBackdrop.addEventListener("click", function (e) {
-        if (e.target === els.windowBackdrop) closeApp();
-      });
-
-      /* ---- Control Center ---- */
-      function toggleControlCenter() {
-        closeContextMenu();
-        els.ccPopover.classList.toggle("open");
-      }
-
-      function closeControlCenter() {
-        els.ccPopover.classList.remove("open");
-      }
-
-      els.ccTrigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        toggleControlCenter();
-      });
-
-      /* ---- Long-Press / Right-Click Context Menu on Server Dock Icon ---- */
-      function openServerContextMenu() {
-        closeControlCenter();
-        const r = els.dockServer.getBoundingClientRect();
-        const menuW = 192;
-        const left = Math.max(12, Math.min(window.innerWidth - menuW - 12, r.left + r.width / 2 - menuW / 2));
-        els.serverCtxMenu.style.left = left + "px";
-        els.serverCtxMenu.style.bottom = (window.innerHeight - r.top + 12) + "px";
-        els.serverCtxMenu.classList.add("open");
-      }
-
-      function closeContextMenu() {
-        els.serverCtxMenu.classList.remove("open");
-      }
-
-      let longPressTimer = null;
-      let longPressTriggered = false;
-
-      els.dockServer.addEventListener("pointerdown", function (e) {
-        if (e.button === 2) return;
-        longPressTriggered = false;
-        longPressTimer = setTimeout(function () {
-          longPressTriggered = true;
-          openServerContextMenu();
-        }, 420);
-      });
-
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
-        els.dockServer.addEventListener(ev, function () {
-          if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
-        });
-      });
-
-      els.dockServer.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
-        openServerContextMenu();
-      });
-
-      els.serverCtxMenu.addEventListener("click", function (e) {
-        const btn = e.target.closest("[data-ctx-action]");
-        if (!btn) return;
-        const act = btn.getAttribute("data-ctx-action");
-        closeContextMenu();
-        if (act === "toggle-server") triggerServerToggle();
-        else if (act === "restart") sendCommand("restart", "서버 재시작");
-        else if (act === "status") sendCommand("status", "상태 진단");
-        else if (act === "toggle-tunnel") triggerTunnelToggle();
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!els.ccPopover.contains(e.target) && !els.ccTrigger.contains(e.target)) closeControlCenter();
-        if (!els.serverCtxMenu.contains(e.target) && !els.dockServer.contains(e.target)) closeContextMenu();
-      });
-
-      /* ---- macOS Dock Magnification ---- */
-      (function initDockMagnification() {
-        const dockItems = Array.from(els.dock.querySelectorAll(".dock-item"));
-        const maxScale = 1.34;
-        const sigma = 74;
-
-        els.dock.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse" || window.innerWidth <= 820) return;
-          dockItems.forEach(function (item) {
-            const r = item.getBoundingClientRect();
-            const center = r.left + r.width / 2;
-            const dist = Math.abs(e.clientX - center);
-            const factor = Math.exp(-(dist * dist) / (2 * sigma * sigma));
-            const scale = 1 + (maxScale - 1) * factor;
-            const lift = -9 * factor;
-            item.style.transform = "translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
-          });
-        });
-
-        els.dock.addEventListener("pointerleave", function () {
-          dockItems.forEach(function (item) {
-            item.style.transform = "translateY(0px) scale(1)";
-          });
-        });
-      })();
-
-      /* ---- Dock Click Handlers ---- */
-      els.dockServer.addEventListener("click", function () {
-        if (longPressTriggered) { longPressTriggered = false; return; }
-        openApp("server");
-      });
-      els.dockTerminal.addEventListener("click", function () { openApp("terminal"); });
-      els.dockLogs.addEventListener("click", function () { openApp("logs"); });
-      els.dockSettings.addEventListener("click", function () { openApp("settings"); });
-      els.openSplitBtn.addEventListener("click", function () { openApp("terminal"); });
-
-      /* ---- Spotlight (Cmd+K) ---- */
-      let spotIndex = 0;
-
-      function getSpotlightActions(query) {
-        const q = (query || "").trim();
-        if (q.startsWith(">")) {
-          const cmd = q.slice(1).trim();
-          return [{
-            title: cmd ? "맥북에서 실행: " + cmd : "실행할 쉘 명령어 입력...",
-            hint: "Enter",
-            run: function () {
-              if (!cmd) return;
-              sendCommand("sh:" + cmd, "명령어 실행");
-              setTimeout(fetchLogs, 2500);
-              setTimeout(fetchLogs, 5500);
-            }
-          }];
-        }
-        const all = [
-          { title: isServerRunning ? "멀티서버 닫기" : "멀티서버 열기", hint: "서버", run: triggerServerToggle },
-          { title: "서버 재시작", hint: "서버", run: function () { sendCommand("restart", "서버 재시작"); } },
-          { title: "상태 진단", hint: "진단", run: function () { sendCommand("status", "상태 진단"); } },
-          { title: activeTunnelGameUrl ? "게임 터널 닫기" : "게임 터널 열기", hint: "터널", run: triggerTunnelToggle },
-          { title: "서버 주소 복사", hint: activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : "복사", run: function () { copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소"); } },
-          { title: "터미널 · 로그 분할 화면 열기", hint: "앱", run: function () { openApp("terminal"); } },
-          { title: "Tailscale 1회용 초대 발급", hint: "공유", run: triggerTsInvite },
-          { title: "다크 / 라이트 모드 전환", hint: "테마", run: function () { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); } },
-          { title: "설정 열기", hint: "앱", run: function () { openApp("settings"); } },
-          { title: "지금 잠금", hint: "보안", run: lockApp }
-        ];
-        if (!q) return all;
-        const lower = q.toLowerCase();
-        return all.filter(function (a) {
-          return a.title.toLowerCase().includes(lower) || a.hint.toLowerCase().includes(lower);
-        });
-      }
-
-      let currentSpotActions = [];
-
-      function renderSpotlight() {
-        currentSpotActions = getSpotlightActions(els.spotlightInput.value);
-        if (spotIndex >= currentSpotActions.length) spotIndex = 0;
-        els.spotlightList.innerHTML = "";
-        currentSpotActions.forEach(function (act, idx) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "spot-item" + (idx === spotIndex ? " selected" : "");
-          btn.innerHTML = '<span></span><span class="spot-hint"></span>';
-          btn.children[0].textContent = act.title;
-          btn.children[1].textContent = act.hint;
-          btn.addEventListener("click", function () {
-            closeSpotlight();
-            act.run();
-          });
-          els.spotlightList.appendChild(btn);
-        });
-      }
-
-      function openSpotlight() {
-        closeControlCenter();
-        closeContextMenu();
-        els.spotlightInput.value = "";
-        spotIndex = 0;
-        renderSpotlight();
-        els.spotlightBackdrop.classList.add("open");
-        els.spotlightBackdrop.setAttribute("aria-hidden", "false");
-        setTimeout(function () { els.spotlightInput.focus(); }, 40);
-      }
-
-      function closeSpotlight() {
-        els.spotlightBackdrop.classList.remove("open");
-        els.spotlightBackdrop.setAttribute("aria-hidden", "true");
-      }
-
-      els.spotlightTrigger.addEventListener("click", openSpotlight);
-      els.spotlightBackdrop.addEventListener("click", function (e) {
-        if (e.target === els.spotlightBackdrop) closeSpotlight();
-      });
-      els.spotlightInput.addEventListener("input", function () {
-        spotIndex = 0;
-        renderSpotlight();
-      });
-      els.spotlightInput.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          spotIndex = (spotIndex + 1) % Math.max(1, currentSpotActions.length);
-          renderSpotlight();
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          spotIndex = (spotIndex - 1 + currentSpotActions.length) % Math.max(1, currentSpotActions.length);
-          renderSpotlight();
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          const act = currentSpotActions[spotIndex];
-          if (act) { closeSpotlight(); act.run(); }
-        } else if (e.key === "Escape") {
-          closeSpotlight();
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-          if (!activeAuthToken) return;
-          e.preventDefault();
-          if (els.spotlightBackdrop.classList.contains("open")) closeSpotlight();
-          else openSpotlight();
-        } else if (e.key === "Escape") {
-          closeSpotlight();
-          closeControlCenter();
-          closeContextMenu();
-          closeApp();
-        }
-      });
-
-      /* ---- Status & Log Parsing ---- */
       function updateStatusFromMessages(messages) {
         for (let i = messages.length - 1; i >= 0; i--) {
           const text = messages[i].text;
           if (/\[진단\]/.test(text) || /8780=(?:true|false)/.test(text)) {
-            latestDiagRaw = "[" + messages[i].time + "]\n" + text;
-            els.rawDiagBox.textContent = latestDiagRaw;
-            els.winDiagRaw.textContent = latestDiagRaw;
-
             const p8780 = /8780=true/.test(text);
             const p8787 = /8787=true/.test(text);
-            const p8788 = /8788=true/.test(text);
-            const p8781 = /8781=true/.test(text);
-            const mysql = /mysql=true/.test(text);
-            const redis = /redis=true/.test(text);
-            setDiagChip(els.diagDb, mysql && redis);
-            setDiagChip(els.diagMulti, p8787 && p8788);
-            setDiagChip(els.diagWeb, p8780);
-            setDiagChip(els.diagRemote, p8781);
-
             if (p8780 && p8787) {
-              lastBadgeMode = "running";
-              lastBadgeText = "정상";
-              setServerToggleUi(true);
+              setPowerState("running", "실행 중");
             } else if (!p8780 && !p8787) {
-              lastBadgeMode = "stopped";
-              lastBadgeText = "꺼짐";
-              setServerToggleUi(false);
+              setPowerState("stopped", "꺼짐");
             } else {
-              lastBadgeMode = "pending";
-              lastBadgeText = "일부 실행";
-              setServerToggleUi(true);
+              setPowerState("pending", "일부 실행");
             }
-            syncStatusLabels();
             return true;
           }
           if (/중지 완료/.test(text)) {
-            lastBadgeMode = "stopped";
-            lastBadgeText = "꺼짐";
-            setDiagChip(els.diagMulti, false);
-            setDiagChip(els.diagWeb, false);
-            setServerToggleUi(false);
-            syncStatusLabels();
+            setPowerState("stopped", "꺼짐");
             return true;
           }
           if (/서버 시작:/.test(text)) {
-            lastBadgeMode = "pending";
-            lastBadgeText = "시작 중";
-            setServerToggleUi(true);
-            syncStatusLabels();
+            setPowerState("pending", "시작 중");
           }
         }
         return false;
@@ -2580,14 +1169,14 @@
           if (gm) {
             activeTunnelGameUrl = gm[1];
             applyEffectiveUrl(activeTunnelGameUrl, true);
-            setTunnelToggleUi(true);
+            setTunnelUi(true);
             tunnelFound = true;
             break;
           }
           if (/게임 터널 종료됨/.test(t)) {
             activeTunnelGameUrl = "";
             applyEffectiveUrl(config.serverUrl, false);
-            setTunnelToggleUi(false);
+            setTunnelUi(false);
             tunnelFound = true;
             break;
           }
@@ -2595,7 +1184,7 @@
         if (!tunnelFound) {
           activeTunnelGameUrl = "";
           applyEffectiveUrl(config.serverUrl, false);
-          setTunnelToggleUi(false);
+          setTunnelUi(false);
         }
 
         for (let i = messages.length - 1; i >= 0; i--) {
@@ -2613,7 +1202,7 @@
           const fm = t.match(/TS_INVITE_FAIL:([^\n]+)/);
           if (fm) {
             els.tsInviteResultBox.classList.add("hidden");
-            els.tsFallbackMsg.textContent = "자동 발급 실패 (" + fm[1].trim() + "). 아래에서 키를 갱신하거나 직접 발급하세요.";
+            els.tsFallbackMsg.textContent = "자동 발급 실패 (" + fm[1].trim() + ")";
             els.tsFallbackBox.classList.remove("hidden");
             break;
           }
@@ -2624,45 +1213,36 @@
         }
       }
 
-      /* ---- Network (ntfy.sh) ---- */
       async function sendCommand(cmd, label) {
         if (!activeAuthToken) { lockApp(); return; }
-        const buttons = [
-          els.btnServerToggle, els.btnRestart, els.btnStatus, els.btnGameTunnelToggle,
-          els.btnTsInvite, els.quickRunShBtn, els.winServerToggleBtn, els.winRestartBtn,
-          els.winStatusBtn, els.winLogsBtn, els.winTunnelBtn, els.splitRunBtn
-        ];
-        buttons.forEach(function (b) { if (b) b.disabled = true; });
-        pulseIslandActivity(label, cmd === "restart" || cmd === "start" ? 5000 : 2600);
+        els.btnPower.disabled = true;
+        els.btnRunSh.disabled = true;
         try {
-          const url = "https://ntfy.sh/" + (await topicFor("ctrl"));
-          const payload = await seal({ id: crypto.randomUUID(), ts: Date.now(), cmd: cmd });
-          if (payload.length > 4000) throw new Error("명령어가 너무 깁니다");
+          const url = "https://ntfy.sh/" + encodeURIComponent(config.ctrlTopic);
+          const payload = activeAuthToken + ":" + cmd;
           const res = await fetch(url, { method: "POST", body: payload });
           if (!res.ok) throw new Error("HTTP " + res.status);
+          showToast(label + " 전송됨");
           if (cmd === "start" || cmd === "restart") {
-            lastBadgeMode = "pending";
-            lastBadgeText = cmd === "restart" ? "재시작 중" : "시작 중";
+            setPowerState("pending", cmd === "restart" ? "재시작 중" : "시작 중");
           } else if (cmd === "stop") {
-            lastBadgeMode = "pending";
-            lastBadgeText = "중지 중";
+            setPowerState("pending", "중지 중");
           }
           setTimeout(fetchLogs, 1500);
           setTimeout(fetchLogs, 3800);
           setTimeout(fetchLogs, 7000);
         } catch (err) {
-          showErrorBanner("전송 실패: " + (err && err.message ? err.message : "네트워크 오류"));
-          els.dynamicIsland.classList.remove("busy");
-          syncStatusLabels();
+          showToast("전송 실패: " + (err && err.message ? err.message : "네트워크 오류"));
         } finally {
-          buttons.forEach(function (b) { if (b) b.disabled = false; });
+          els.btnPower.disabled = false;
+          els.btnRunSh.disabled = false;
         }
       }
 
       async function fetchLogs() {
         if (!activeAuthToken) return;
         try {
-          const url = "https://ntfy.sh/" + (await topicFor("log")) + "/json?poll=1&since=30m";
+          const url = "https://ntfy.sh/" + encodeURIComponent(config.logTopic) + "/json?poll=1&since=30m";
           const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const raw = await res.text();
@@ -2672,71 +1252,36 @@
             try {
               const obj = JSON.parse(line);
               if (obj && obj.event === "message" && obj.message) {
-                const log = await openLog(obj.message);
-                if (!log) continue;
                 const ts = obj.time || 0;
                 const d = new Date(ts * 1000);
                 const hh = String(d.getHours()).padStart(2, "0");
                 const mm = String(d.getMinutes()).padStart(2, "0");
                 const ss = String(d.getSeconds()).padStart(2, "0");
-                messages.push({ ts: ts, time: hh + ":" + mm + ":" + ss, text: String(log.text) });
-                lastReplyAt = Math.max(lastReplyAt, log.ts);
+                messages.push({ ts: ts, time: hh + ":" + mm + ":" + ss, text: obj.message });
               }
             } catch (e) {}
           }
           if (messages.length > 0) {
             const latest = messages[messages.length - 1];
             latestLogText = latest.text.replace(/\n?✅ 완료 \[DONE\]\s*$/, "").trim();
-            lastStatusTimeStr = latest.time.slice(0, 5);
+            if (/인증 실패/.test(latest.text) && latest.ts > lastAuthFailTs) {
+              lastAuthFailTs = latest.ts;
+              showToast("비밀번호 불일치 — 설정에서 잠금 후 다시 입력하세요");
+            }
             updateStatusFromMessages(messages);
             scanTunnelUrls(messages);
-            const formatted = messages.slice(-10).map(function (m) {
+            els.logBox.textContent = messages.slice(-12).map(function (m) {
               return "[" + m.time + "]\n" + m.text;
             }).join("\n\n");
-            [els.homeLogBox, els.splitLogBox, els.fullLogBox].forEach(function (box) {
-              box.textContent = formatted;
-              box.scrollTop = box.scrollHeight;
-            });
+            els.logBox.scrollTop = els.logBox.scrollHeight;
           } else {
-            setTunnelToggleUi(false);
+            setTunnelUi(false);
           }
         } catch (err) {
-          showErrorBanner("맥북 로그 조회에 실패했습니다.");
+          showToast("로그 조회 실패");
         }
       }
 
-      /* ---- 비밀번호로 비밀키 보관 (이 기기 안에서만, 전송 안 함) ---- */
-      const WRAP_KEY = "kartsim_wrapped_key_v1";
-      function loadWrapped() {
-        try { return JSON.parse(localStorage.getItem(WRAP_KEY)); } catch (e) { return null; }
-      }
-      async function passwordKey(password, salt) {
-        const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-      }
-      async function wrapKey(hex, password) {
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, await passwordKey(password, salt), enc.encode(hex));
-        localStorage.setItem(WRAP_KEY, JSON.stringify({ salt: Array.from(salt), iv: Array.from(iv), data: Array.from(new Uint8Array(data)) }));
-      }
-      async function unwrapKey(password) {
-        const w = loadWrapped();
-        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(w.iv) }, await passwordKey(password, new Uint8Array(w.salt)), new Uint8Array(w.data));
-        return new TextDecoder().decode(plain);
-      }
-      function syncLockForm() {
-        const registered = Boolean(loadWrapped());
-        document.getElementById("keyInput").classList.toggle("hidden", registered);
-        document.getElementById("resetKeyBtn").classList.toggle("hidden", !registered);
-      }
-      document.getElementById("resetKeyBtn").addEventListener("click", function () {
-        localStorage.removeItem(WRAP_KEY);
-        syncLockForm();
-      });
-      syncLockForm();
-
-      /* ---- Lock / Unlock ---- */
       function unlockApp(hashToken, remember) {
         activeAuthToken = hashToken;
         try {
@@ -2746,17 +1291,11 @@
         } catch (e) {}
         els.lockOverlay.classList.add("hidden");
         els.mainApp.classList.remove("hidden");
-        els.dockWrap.classList.remove("hidden");
         syncUiFromConfig();
-        setServerToggleUi(false);
-        setTunnelToggleUi(false);
+        setPowerState("pending", "확인 중");
+        setTunnelUi(false);
         fetchLogs().then(function () {
-          const askedAt = Date.now();
           sendCommand("status", "상태 확인");
-          clearTimeout(replyCheckTimer);
-          replyCheckTimer = setTimeout(function () {
-            if (activeAuthToken && lastReplyAt < askedAt - 60000) showErrorBanner("맥북 응답이 없습니다. 비밀키와 브리지 실행 상태를 확인하세요.");
-          }, 20000);
         });
         if (pollTimer) clearInterval(pollTimer);
         pollTimer = setInterval(fetchLogs, 8000);
@@ -2764,156 +1303,86 @@
 
       function lockApp() {
         activeAuthToken = "";
-        closeApp();
-        closeControlCenter();
-        closeSpotlight();
+        els.settingsBackdrop.classList.remove("open");
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         try {
           sessionStorage.removeItem(PIN_SESSION_KEY);
           localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.pinInput.value = "";
-        syncLockForm();
         els.mainApp.classList.add("hidden");
-        els.dockWrap.classList.add("hidden");
         els.lockOverlay.classList.remove("hidden");
         els.pinInput.focus();
       }
 
-      /* ---- Action Wrappers ---- */
-      function triggerServerToggle() {
+      /* ---- Event Listeners ---- */
+      els.unlockForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const raw = (els.pinInput.value || "").trim();
+        if (!raw) return;
+        const hash = await toSha256Hex(raw);
+        unlockApp(hash, Boolean(els.rememberPinChk.checked));
+      });
+
+      els.btnPower.addEventListener("click", function () {
         if (isServerRunning) sendCommand("stop", "멀티서버 닫기");
         else sendCommand("start", "멀티서버 열기");
-      }
+      });
 
-      function triggerTunnelToggle() {
+      els.btnCopyUrl.addEventListener("click", function () {
+        const target = activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl);
+        copyText(target, "서버 주소", function () {
+          els.copyIconSvg.innerHTML = ICON_CHECK;
+          setTimeout(function () { els.copyIconSvg.innerHTML = ICON_COPY; }, 1400);
+        });
+      });
+
+      els.btnTunnelUtil.addEventListener("click", function () {
         if (activeTunnelGameUrl) {
           activeTunnelGameUrl = "";
           applyEffectiveUrl(config.serverUrl, false);
-          setTunnelToggleUi(false);
+          setTunnelUi(false);
           sendCommand("game-off", "게임 터널 닫기");
         } else {
           sendCommand("game-on", "게임 터널 열기");
         }
-      }
+      });
 
-      function triggerTsInvite() {
-        lastTsInviteUrl = "";
-        sendCommand("ts-invite", "Tailscale 초대 발급");
-      }
+      els.btnRestartUtil.addEventListener("click", function () {
+        sendCommand("restart", "서버 재시작");
+      });
 
-      function runShellFrom(inputEl) {
-        const cmd = (inputEl.value || "").trim();
-        if (!cmd) { showErrorBanner("실행할 명령어를 입력하세요."); return; }
-        inputEl.value = "";
-        sendCommand("sh:" + cmd, "명령어 실행");
-        setTimeout(fetchLogs, 2500);
-        setTimeout(fetchLogs, 5500);
-        setTimeout(fetchLogs, 10000);
-      }
+      els.btnThemeUtil.addEventListener("click", function () {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
 
-      /* ---- Wire Events ---- */
-      els.unlockForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const password = els.pinInput.value.trim();
-        if (!password) return;
-        let key = "";
-        try {
-          if (loadWrapped()) {
-            key = await unwrapKey(password);
-          } else {
-            const keyInput = document.getElementById("keyInput");
-            key = keyInput.value.trim().toLowerCase();
-            if (!isKey(key)) { showErrorBanner("비밀키는 64자리(0-9, a-f)입니다."); return; }
-            await wrapKey(key, password);
-            keyInput.value = "";
-          }
-        } catch (err) {
-          showErrorBanner("비밀번호가 틀렸습니다.");
-          return;
+      els.btnSettingsUtil.addEventListener("click", function () {
+        els.settingsBackdrop.classList.add("open");
+        els.settingsBackdrop.setAttribute("aria-hidden", "false");
+      });
+
+      els.closeSettingsBtn.addEventListener("click", function () {
+        els.settingsBackdrop.classList.remove("open");
+        els.settingsBackdrop.setAttribute("aria-hidden", "true");
+      });
+
+      els.settingsBackdrop.addEventListener("click", function (e) {
+        if (e.target === els.settingsBackdrop) {
+          els.settingsBackdrop.classList.remove("open");
+          els.settingsBackdrop.setAttribute("aria-hidden", "true");
         }
-        els.pinInput.value = "";
-        unlockApp(key, Boolean(els.rememberPinChk.checked));
-      });
-
-      els.themeLightBtn.addEventListener("click", function () { applyTheme("light"); });
-      els.themeDarkBtn.addEventListener("click", function () { applyTheme("dark"); });
-
-      els.dynamicIsland.addEventListener("click", function () {
-        sendCommand("status", "상태 진단");
-      });
-
-      els.toggleRawDiagBtn.addEventListener("click", function () {
-        const isHidden = els.rawDiagBox.classList.toggle("hidden");
-        els.toggleRawDiagBtn.textContent = isHidden ? "원문 보기" : "원문 숨기기";
-      });
-
-      els.btnServerToggle.addEventListener("click", triggerServerToggle);
-      els.winServerToggleBtn.addEventListener("click", triggerServerToggle);
-      els.ccServerTile.addEventListener("click", triggerServerToggle);
-
-      els.btnRestart.addEventListener("click", function () { sendCommand("restart", "서버 재시작"); });
-      els.winRestartBtn.addEventListener("click", function () { sendCommand("restart", "서버 재시작"); });
-
-      els.btnStatus.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
-      els.winStatusBtn.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
-
-      els.winLogsBtn.addEventListener("click", function () { sendCommand("logs", "로그 요청"); });
-      els.fullLogReqBtn.addEventListener("click", function () { sendCommand("logs", "로그 요청"); });
-
-      els.btnGameTunnelToggle.addEventListener("click", triggerTunnelToggle);
-      els.winTunnelBtn.addEventListener("click", triggerTunnelToggle);
-      els.ccTunnelTile.addEventListener("click", triggerTunnelToggle);
-
-      els.copyServerBtn.addEventListener("click", function () {
-        copyText(activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl), "서버 주소");
-      });
-
-      els.btnTsInvite.addEventListener("click", triggerTsInvite);
-      els.ccTsInviteBtn.addEventListener("click", function () { closeControlCenter(); triggerTsInvite(); });
-      els.copyTsInviteBtn.addEventListener("click", function () {
-        if (lastTsInviteUrl) copyText(lastTsInviteUrl, "Tailscale 초대 링크");
-      });
-      els.saveTsKeyBtn.addEventListener("click", function () {
-        const key = (els.tsApiKeyInput.value || "").trim();
-        if (!key) { showErrorBanner("Tailscale API 키를 입력하세요."); return; }
-        els.tsApiKeyInput.value = "";
-        sendCommand("ts-key:" + key, "Tailscale 키 저장");
-      });
-
-      els.quickRunShBtn.addEventListener("click", function () { runShellFrom(els.quickShInput); });
-      els.quickShInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); runShellFrom(els.quickShInput); }
-      });
-
-      els.splitRunBtn.addEventListener("click", function () { runShellFrom(els.splitShInput); });
-      els.splitShInput.addEventListener("keydown", function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); runShellFrom(els.splitShInput); }
-      });
-
-      document.querySelectorAll("[data-quick-cmd]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          els.splitShInput.value = chip.getAttribute("data-quick-cmd") || "";
-          els.splitShInput.focus();
-        });
-      });
-
-      [els.copyLogHomeBtn, els.splitCopyBtn, els.fullLogCopyBtn].forEach(function (b) {
-        b.addEventListener("click", function () { copyText(latestLogText, "최근 실행 결과"); });
-      });
-
-      [els.refreshLogHomeBtn, els.splitRefreshBtn, els.fullLogRefreshBtn].forEach(function (b) {
-        b.addEventListener("click", function () { fetchLogs(); flashIslandNote("로그 새로고침됨"); });
       });
 
       els.saveSettingsBtn.addEventListener("click", function () {
         config = {
-          serverUrl: normalizeBaseUrl(els.serverUrlInput.value)
+          serverUrl: normalizeBaseUrl(els.serverUrlInput.value),
+          ctrlTopic: els.ctrlTopicInput.value.trim() || DEFAULTS.ctrlTopic,
+          logTopic: els.logTopicInput.value.trim() || DEFAULTS.logTopic
         };
         saveConfig(config);
         syncUiFromConfig();
-        closeApp();
-        flashIslandNote("설정 저장됨");
+        els.settingsBackdrop.classList.remove("open");
+        showToast("설정 저장됨");
         fetchLogs();
       });
 
@@ -2921,12 +1390,49 @@
         config = { ...DEFAULTS };
         saveConfig(config);
         syncUiFromConfig();
-        flashIslandNote("기본값 복원됨");
+        showToast("기본값 복원됨");
         fetchLogs();
       });
 
-      els.ccLockBtn.addEventListener("click", lockApp);
-      els.settingsLockBtn.addEventListener("click", lockApp);
+      els.btnTsInvite.addEventListener("click", function () {
+        lastTsInviteUrl = "";
+        sendCommand("ts-invite", "Tailscale 초대 발급");
+      });
+
+      els.copyTsInviteBtn.addEventListener("click", function () {
+        if (lastTsInviteUrl) copyText(lastTsInviteUrl, "Tailscale 초대 링크");
+      });
+
+      els.saveTsKeyBtn.addEventListener("click", function () {
+        const key = (els.tsApiKeyInput.value || "").trim();
+        if (!key) { showToast("API 키를 입력하세요"); return; }
+        els.tsApiKeyInput.value = "";
+        sendCommand("ts-key:" + key, "Tailscale 키 저장");
+      });
+
+      els.lockBtn.addEventListener("click", function () {
+        lockApp();
+        showToast("잠금 완료");
+      });
+
+      els.btnDiagLog.addEventListener("click", function () { sendCommand("status", "상태 진단"); });
+      els.btnCopyLog.addEventListener("click", function () { copyText(latestLogText, "최근 로그"); });
+      els.btnRefreshLog.addEventListener("click", function () { fetchLogs(); showToast("새로고침됨"); });
+
+      function runShellCommand() {
+        const cmd = (els.shInput.value || "").trim();
+        if (!cmd) { showToast("명령어를 입력하세요"); return; }
+        els.shInput.value = "";
+        sendCommand("sh:" + cmd, "명령어 실행");
+        setTimeout(fetchLogs, 2500);
+        setTimeout(fetchLogs, 5500);
+        setTimeout(fetchLogs, 10000);
+      }
+
+      els.btnRunSh.addEventListener("click", runShellCommand);
+      els.shInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); runShellCommand(); }
+      });
 
       if (activeAuthToken) {
         unlockApp(activeAuthToken, Boolean(localStorage.getItem(PIN_LOCAL_KEY)));
