@@ -1541,9 +1541,16 @@
         unlockApp(key, Boolean(els.rememberPinChk.checked));
       });
 
-      els.btnPower.addEventListener("click", function () {
-        if (isServerRunning) sendCommand("stop", "서버 종료 요청");
-        else sendCommand("start", "서버 시작 요청");
+      els.btnPower.addEventListener("click", async function () {
+        if (isServerRunning) {
+          sendCommand("stop", "서버 종료 요청");
+        } else {
+          await sendCommand("start", "서버 · 터널 시작 요청");
+          if (!activeTunnelGameUrl) {
+            await sendCommand("game-on", "");
+          }
+          setTimeout(fetchLogs, 12000);
+        }
       });
 
       els.btnCopyUrl.addEventListener("click", function () {
