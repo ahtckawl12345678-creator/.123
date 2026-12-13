@@ -1359,14 +1359,16 @@
         <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
       <h1 class="lock-title">KartSim 제어</h1>
-      <p class="lock-sub">맥북의 비밀키(64자리)를 붙여넣으세요. 명령과 로그는 이 키로 암호화됩니다.</p>
+      <p class="lock-sub">비밀번호를 입력하세요.</p>
       <form id="unlockForm" style="display:flex;flex-direction:column;gap:11px;">
-        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀키" required />
+        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀번호" required />
+        <input id="keyInput" class="field-input" type="password" autocomplete="off" placeholder="비밀키 64자리 (이 기기 최초 1회)" />
         <label class="remember-row">
           <input id="rememberPinChk" type="checkbox" />
           <span>이 기기에서 기억 (개인 기기 전용)</span>
         </label>
         <button class="btn-solid pressable" type="submit">잠금 해제</button>
+        <button id="resetKeyBtn" class="btn-soft pressable" type="button">비밀키 다시 등록</button>
       </form>
     </section>
   </div>
@@ -2500,6 +2502,37 @@
         }
       }
 
+      /* ---- 비밀번호로 비밀키 보관 (이 기기 안에서만, 전송 안 함) ---- */
+      const WRAP_KEY = "kartsim_wrapped_key_v1";
+      function loadWrapped() {
+        try { return JSON.parse(localStorage.getItem(WRAP_KEY)); } catch (e) { return null; }
+      }
+      async function passwordKey(password, salt) {
+        const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      }
+      async function wrapKey(hex, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, await passwordKey(password, salt), enc.encode(hex));
+        localStorage.setItem(WRAP_KEY, JSON.stringify({ salt: Array.from(salt), iv: Array.from(iv), data: Array.from(new Uint8Array(data)) }));
+      }
+      async function unwrapKey(password) {
+        const w = loadWrapped();
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(w.iv) }, await passwordKey(password, new Uint8Array(w.salt)), new Uint8Array(w.data));
+        return new TextDecoder().decode(plain);
+      }
+      function syncLockForm() {
+        const registered = Boolean(loadWrapped());
+        document.getElementById("keyInput").classList.toggle("hidden", registered);
+        document.getElementById("resetKeyBtn").classList.toggle("hidden", !registered);
+      }
+      document.getElementById("resetKeyBtn").addEventListener("click", function () {
+        localStorage.removeItem(WRAP_KEY);
+        syncLockForm();
+      });
+      syncLockForm();
+
       /* ---- Lock / Unlock ---- */
       function unlockApp(hashToken, remember) {
         activeAuthToken = hashToken;
@@ -2537,6 +2570,7 @@
           localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.pinInput.value = "";
+        syncLockForm();
         els.mainApp.classList.add("hidden");
         els.dockWrap.classList.add("hidden");
         els.lockOverlay.classList.remove("hidden");
@@ -2578,10 +2612,24 @@
       /* ---- Wire Events ---- */
       els.unlockForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const raw = (els.pinInput.value || "").trim();
-        if (!raw) return;
-        const key = raw.toLowerCase();
-        if (!isKey(key)) { showErrorBanner("비밀키는 64자리(0-9, a-f)입니다."); return; }
+        const password = els.pinInput.value.trim();
+        if (!password) return;
+        let key = "";
+        try {
+          if (loadWrapped()) {
+            key = await unwrapKey(password);
+          } else {
+            const keyInput = document.getElementById("keyInput");
+            key = keyInput.value.trim().toLowerCase();
+            if (!isKey(key)) { showErrorBanner("비밀키는 64자리(0-9, a-f)입니다."); return; }
+            await wrapKey(key, password);
+            keyInput.value = "";
+          }
+        } catch (err) {
+          showErrorBanner("비밀번호가 틀렸습니다.");
+          return;
+        }
+        els.pinInput.value = "";
         unlockApp(key, Boolean(els.rememberPinChk.checked));
       });
 
