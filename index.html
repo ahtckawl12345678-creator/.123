@@ -559,13 +559,23 @@
     .copy-slot {
       min-height: 64px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       opacity: 0;
       transform: translateY(-10px) scale(0.86);
       pointer-events: none;
       visibility: hidden;
       transition: opacity 0.28s var(--motion), transform 0.36s var(--spring), visibility 0.28s;
+    }
+
+    .copy-tile-sub {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 16px;
+      font-size: 12px;
+      color: var(--ink-soft);
     }
 
     .copy-slot.visible {
@@ -986,7 +996,10 @@
               <rect x="9" y="9" width="12" height="12" rx="2.5"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-            <span id="copyUrlText">https://kartsev.dpdns.org/</span>
+            <span id="copyUrlText">https://x.gd/Kagame</span>
+          </button>
+          <button id="btnCopyLanUrl" class="copy-tile copy-tile-sub pressable hidden" type="button" title="같은 Wi-Fi 빠른 주소 복사">
+            <span id="copyLanUrlText"></span>
           </button>
         </div>
       </div>
@@ -1218,6 +1231,8 @@
       let replyCheckTimer = null;
       let isServerRunning = false;
       let activeTunnelGameUrl = "";
+      let activeHomeDirectUrl = "";
+      let activeLanUrl = "";
       let lastTsInviteUrl = "";
       let alertTimer = null;
       let toastTimer = null;
@@ -1248,6 +1263,8 @@
         btnCopyUrl: document.getElementById("btnCopyUrl"),
         copyIconSvg: document.getElementById("copyIconSvg"),
         copyUrlText: document.getElementById("copyUrlText"),
+        btnCopyLanUrl: document.getElementById("btnCopyLanUrl"),
+        copyLanUrlText: document.getElementById("copyLanUrlText"),
         logTriangleBtn: document.getElementById("logTriangleBtn"),
         btnDiag: document.getElementById("btnDiag"),
         btnCopyLog: document.getElementById("btnCopyLog"),
@@ -1336,11 +1353,18 @@
         els.copyUrlText.textContent = publicUrl;
         els.openGameLink.href = publicUrl;
         els.btnAdmin.href = adminUrl;
+        if (isTunnel && activeLanUrl) {
+          els.copyLanUrlText.textContent = "같은 Wi-Fi · " + activeLanUrl;
+          els.btnCopyLanUrl.classList.remove("hidden");
+        } else {
+          els.btnCopyLanUrl.classList.add("hidden");
+        }
       }
 
       function syncUiFromConfig() {
         els.serverUrlInput.value = normalizeBaseUrl(config.serverUrl);
-        if (activeTunnelGameUrl) applyEffectiveUrl(activeTunnelGameUrl, true);
+        if (activeHomeDirectUrl) applyEffectiveUrl(activeHomeDirectUrl, false);
+        else if (activeTunnelGameUrl) applyEffectiveUrl(activeTunnelGameUrl, true);
         else applyEffectiveUrl(config.serverUrl, false);
       }
 
@@ -1455,66 +1479,68 @@
           pendingTunnel = null;
         }
 
+        const applyNetMsg = function (t) {
+          const hm = t.match(/집 직결 주소:\s*(https:\/\/[^\s]+)/);
+          if (hm) {
+            activeHomeDirectUrl = hm[1];
+            activeTunnelGameUrl = "";
+            activeLanUrl = "";
+            applyEffectiveUrl(activeHomeDirectUrl, false);
+            setTunnelStateUi("off");
+            return "home";
+          }
+          const lm = t.match(/같은 와이파이 주소:\s*(https:\/\/[^\s]+)/);
+          const gm = t.match(/게임 외부 주소:\s*(https:\/\/[^\s]+)/);
+          if (gm) {
+            activeHomeDirectUrl = "";
+            activeTunnelGameUrl = gm[1];
+            activeLanUrl = lm ? lm[1] : "";
+            applyEffectiveUrl(activeTunnelGameUrl, true);
+            setTunnelStateUi("on");
+            return "tunnel-on";
+          }
+          if (/게임 터널 종료됨/.test(t) || /게임 터널 생성 실패/.test(t)) {
+            activeHomeDirectUrl = "";
+            activeTunnelGameUrl = "";
+            activeLanUrl = "";
+            applyEffectiveUrl(config.serverUrl, false);
+            setTunnelStateUi("off");
+            return "tunnel-off";
+          }
+          return null;
+        };
+
         if (pendingTunnel) {
           const cutoff = pendingTunnel.since - 2000;
           let resolved = false;
           for (let i = messages.length - 1; i >= 0; i--) {
             if (messages[i].logTs < cutoff) break;
-            const t = messages[i].text;
-            if (pendingTunnel.target === "on") {
-              const gm = t.match(/게임 외부 주소:\s*(https:\/\/[^\s]+)/);
-              if (gm) {
-                pendingTunnel = null;
-                activeTunnelGameUrl = gm[1];
-                applyEffectiveUrl(activeTunnelGameUrl, true);
-                setTunnelStateUi("on");
-                resolved = true;
-                break;
-              }
-              if (/게임 터널 생성 실패/.test(t)) {
-                pendingTunnel = null;
-                activeTunnelGameUrl = "";
-                applyEffectiveUrl(config.serverUrl, false);
-                setTunnelStateUi("off");
-                resolved = true;
-                break;
-              }
-            } else if (pendingTunnel.target === "off") {
-              if (/게임 터널 종료됨/.test(t)) {
-                pendingTunnel = null;
-                activeTunnelGameUrl = "";
-                applyEffectiveUrl(config.serverUrl, false);
-                setTunnelStateUi("off");
-                resolved = true;
-                break;
-              }
+            const res = applyNetMsg(messages[i].text);
+            if (pendingTunnel.target === "on" && (res === "home" || res === "tunnel-on" || res === "tunnel-off")) {
+              pendingTunnel = null;
+              resolved = true;
+              break;
+            } else if (pendingTunnel.target === "off" && (res === "tunnel-off" || res === "home")) {
+              pendingTunnel = null;
+              resolved = true;
+              break;
             }
           }
           if (!resolved) {
             setTunnelStateUi("pending");
           }
         } else {
-          let tunnelFound = false;
+          let netFound = false;
           for (let i = messages.length - 1; i >= 0; i--) {
-            const t = messages[i].text;
-            const gm = t.match(/게임 외부 주소:\s*(https:\/\/[^\s]+)/);
-            if (gm) {
-              activeTunnelGameUrl = gm[1];
-              applyEffectiveUrl(activeTunnelGameUrl, true);
-              setTunnelStateUi("on");
-              tunnelFound = true;
-              break;
-            }
-            if (/게임 터널 종료됨/.test(t) || /게임 터널 생성 실패/.test(t)) {
-              activeTunnelGameUrl = "";
-              applyEffectiveUrl(config.serverUrl, false);
-              setTunnelStateUi("off");
-              tunnelFound = true;
+            if (applyNetMsg(messages[i].text)) {
+              netFound = true;
               break;
             }
           }
-          if (!tunnelFound) {
+          if (!netFound) {
+            activeHomeDirectUrl = "";
             activeTunnelGameUrl = "";
+            activeLanUrl = "";
             applyEffectiveUrl(config.serverUrl, false);
             setTunnelStateUi("off");
           }
@@ -1705,23 +1731,25 @@
           setServerStateUi("pending");
           setTunnelStateUi("pending");
           await sendCommand("stop", "서버 · 터널 종료 요청");
-          await sendCommand("game-off", "");
           setTimeout(fetchLogs, 12000);
         } else {
           pendingServer = { target: "on", since: now };
           pendingTunnel = { target: "on", since: now };
           setServerStateUi("pending");
           setTunnelStateUi("pending");
-          await sendCommand("start", "서버 · 터널 시작 요청");
-          await sendCommand("game-on", "");
+          await sendCommand("start", "서버 시작 요청");
           setTimeout(fetchLogs, 12000);
           setTimeout(fetchLogs, 18000);
         }
       });
 
       els.btnCopyUrl.addEventListener("click", function () {
-        const target = activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl);
+        const target = activeHomeDirectUrl ? normalizeBaseUrl(activeHomeDirectUrl) : (activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl));
         copyText(target, "접속 주소", true);
+      });
+
+      els.btnCopyLanUrl.addEventListener("click", function () {
+        if (activeLanUrl) copyText(activeLanUrl, "같은 Wi-Fi 주소", false);
       });
 
       els.logTriangleBtn.addEventListener("click", function () {
