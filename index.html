@@ -1354,7 +1354,7 @@
         els.openGameLink.href = publicUrl;
         els.btnAdmin.href = adminUrl;
         if (isTunnel && activeLanUrl) {
-          els.copyLanUrlText.textContent = "같은 Wi-Fi · " + activeLanUrl;
+          els.copyLanUrlText.textContent = "Tailscale 초고속 · " + activeLanUrl;
           els.btnCopyLanUrl.classList.remove("hidden");
         } else {
           els.btnCopyLanUrl.classList.add("hidden");
@@ -1489,7 +1489,7 @@
             setTunnelStateUi("off");
             return "home";
           }
-          const lm = t.match(/같은 와이파이 주소:\s*(https:\/\/[^\s]+)/);
+          const lm = t.match(/(?:Tailscale 직통 주소|같은 와이파이 주소):\s*(https:\/\/[^\s]+)/);
           const gm = t.match(/게임 외부 주소:\s*(https:\/\/[^\s]+)/);
           if (gm) {
             activeHomeDirectUrl = "";
@@ -1749,7 +1749,7 @@
       });
 
       els.btnCopyLanUrl.addEventListener("click", function () {
-        if (activeLanUrl) copyText(activeLanUrl, "같은 Wi-Fi 주소", false);
+        if (activeLanUrl) copyText(activeLanUrl, "Tailscale 초고속 주소", false);
       });
 
       els.logTriangleBtn.addEventListener("click", function () {
