@@ -559,7 +559,8 @@
     .copy-slot {
       min-height: 64px;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 10px;
@@ -571,11 +572,11 @@
     }
 
     .copy-tile-sub {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 16px;
-      font-size: 12px;
-      color: var(--ink-soft);
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--ink);
     }
 
     .copy-slot.visible {
@@ -991,15 +992,19 @@
 
         <!-- Copy Icon (ONLY Visible When Server is ON) -->
         <div id="copySlot" class="copy-slot" aria-hidden="true">
-          <button id="btnCopyUrl" class="copy-tile pressable" type="button" title="접속 주소 복사">
-            <svg id="copyIconSvg" viewBox="0 0 24 24" aria-hidden="true">
+          <button id="btnCopyHomeUrl" class="copy-tile copy-tile-sub pressable" type="button" title="집용 서버 링크 복사 (빠른 직통)">
+            <svg class="copy-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="9" y="9" width="12" height="12" rx="2.5"/>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
-            <span id="copyUrlText">https://x.gd/Kagame</span>
+            <span id="copyHomeUrlText">집용 복사</span>
           </button>
-          <button id="btnCopyLanUrl" class="copy-tile copy-tile-sub pressable hidden" type="button" title="같은 Wi-Fi 빠른 주소 복사">
-            <span id="copyLanUrlText"></span>
+          <button id="btnCopySchoolUrl" class="copy-tile copy-tile-sub pressable" type="button" title="학교용 서버 링크 복사 (외부 터널)">
+            <svg class="copy-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copySchoolUrlText">학교용 복사</span>
           </button>
         </div>
       </div>
@@ -1119,6 +1124,7 @@
         serverUrl: "https://kartsev.dpdns.org/"
       };
       const TUNNEL_PUBLIC_URL = "https://x.gd/Kagame";
+      const HOME_DIRECT_FALLBACK = "https://macbookpro.taila84f70.ts.net:8780/";
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
       const PIN_SESSION_KEY = "kartsim_bridge_key_sess_v1";
@@ -1260,11 +1266,10 @@
         btnPower: document.getElementById("btnPower"),
         powerLed: document.getElementById("powerLed"),
         copySlot: document.getElementById("copySlot"),
-        btnCopyUrl: document.getElementById("btnCopyUrl"),
-        copyIconSvg: document.getElementById("copyIconSvg"),
-        copyUrlText: document.getElementById("copyUrlText"),
-        btnCopyLanUrl: document.getElementById("btnCopyLanUrl"),
-        copyLanUrlText: document.getElementById("copyLanUrlText"),
+        btnCopyHomeUrl: document.getElementById("btnCopyHomeUrl"),
+        copyHomeUrlText: document.getElementById("copyHomeUrlText"),
+        btnCopySchoolUrl: document.getElementById("btnCopySchoolUrl"),
+        copySchoolUrlText: document.getElementById("copySchoolUrlText"),
         logTriangleBtn: document.getElementById("logTriangleBtn"),
         btnDiag: document.getElementById("btnDiag"),
         btnCopyLog: document.getElementById("btnCopyLog"),
@@ -1346,19 +1351,26 @@
         els.miniTunnelLed.className = "mini-led" + ledSuffix;
       }
 
+      function getHomeCopyUrl() {
+        return normalizeBaseUrl(activeHomeDirectUrl || activeLanUrl || HOME_DIRECT_FALLBACK);
+      }
+
+      function getSchoolCopyUrl() {
+        return activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl);
+      }
+
       function applyEffectiveUrl(url, isTunnel) {
         const base = normalizeBaseUrl(url);
         const publicUrl = isTunnel ? TUNNEL_PUBLIC_URL : base;
         const adminUrl = base + "multiplayer/admin";
-        els.copyUrlText.textContent = publicUrl;
+        const homeUrl = getHomeCopyUrl();
+        const schoolUrl = getSchoolCopyUrl();
+        els.copyHomeUrlText.textContent = "집용 복사";
+        els.btnCopyHomeUrl.title = "집용 서버 링크 복사: " + homeUrl;
+        els.copySchoolUrlText.textContent = "학교용 복사";
+        els.btnCopySchoolUrl.title = "학교용 서버 링크 복사: " + schoolUrl;
         els.openGameLink.href = publicUrl;
         els.btnAdmin.href = adminUrl;
-        if (isTunnel && activeLanUrl) {
-          els.copyLanUrlText.textContent = "Tailscale 초고속 · " + activeLanUrl;
-          els.btnCopyLanUrl.classList.remove("hidden");
-        } else {
-          els.btnCopyLanUrl.classList.add("hidden");
-        }
       }
 
       function syncUiFromConfig() {
@@ -1368,17 +1380,18 @@
         else applyEffectiveUrl(config.serverUrl, false);
       }
 
-      function copyText(text, label, isMainCopy) {
+      function copyText(text, label, targetBtn) {
         if (!text) { showErrorBanner("복사할 내용이 없습니다."); return; }
         const onSuccess = function () {
           showToast(label + " 복사됨");
-          if (isMainCopy) {
-            els.btnCopyUrl.classList.add("copied");
-            els.copyIconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+          if (targetBtn) {
+            const iconSvg = targetBtn.querySelector(".copy-icon-svg");
+            targetBtn.classList.add("copied");
+            if (iconSvg) iconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
             if (copyResetTimer) clearTimeout(copyResetTimer);
             copyResetTimer = setTimeout(function () {
-              els.btnCopyUrl.classList.remove("copied");
-              els.copyIconSvg.innerHTML = '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+              targetBtn.classList.remove("copied");
+              if (iconSvg) iconSvg.innerHTML = '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
             }, 1500);
           }
         };
@@ -1743,13 +1756,12 @@
         }
       });
 
-      els.btnCopyUrl.addEventListener("click", function () {
-        const target = activeHomeDirectUrl ? normalizeBaseUrl(activeHomeDirectUrl) : (activeTunnelGameUrl ? TUNNEL_PUBLIC_URL : normalizeBaseUrl(config.serverUrl));
-        copyText(target, "접속 주소", true);
+      els.btnCopyHomeUrl.addEventListener("click", function () {
+        copyText(getHomeCopyUrl(), "집용 서버 링크", els.btnCopyHomeUrl);
       });
 
-      els.btnCopyLanUrl.addEventListener("click", function () {
-        if (activeLanUrl) copyText(activeLanUrl, "Tailscale 초고속 주소", false);
+      els.btnCopySchoolUrl.addEventListener("click", function () {
+        copyText(getSchoolCopyUrl(), "학교용 서버 링크", els.btnCopySchoolUrl);
       });
 
       els.logTriangleBtn.addEventListener("click", function () {
