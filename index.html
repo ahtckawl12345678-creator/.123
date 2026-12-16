@@ -1054,7 +1054,7 @@
         </button>
 
         <!-- Spanner Icon (Admin Page) -->
-        <a id="btnAdmin" class="settings-icon-btn pressable" href="https://kartsev.dpdns.org/multiplayer/admin" target="_blank" rel="noopener noreferrer" aria-label="관리자 페이지" title="관리자 페이지">
+        <a id="btnAdmin" class="settings-icon-btn pressable" href="https://kartsim-relay.kartsim.workers.dev/multiplayer/admin" target="_blank" rel="noopener noreferrer" aria-label="관리자 페이지" title="관리자 페이지">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
           </svg>
@@ -1080,13 +1080,13 @@
 
       <div class="form-field">
         <label for="serverUrlInput">기본 게임 서버 주소</label>
-        <input id="serverUrlInput" class="field-input" type="url" placeholder="https://kartsev.dpdns.org/" />
+        <input id="serverUrlInput" class="field-input" type="url" placeholder="https://kartsim-relay.kartsim.workers.dev/" />
       </div>
 
       <div class="modal-row">
         <button id="saveSettingsBtn" class="btn-solid pressable" type="button">저장</button>
         <button id="resetSettingsBtn" class="btn-soft pressable" type="button">기본값</button>
-        <a id="openGameLink" class="btn-soft pressable" href="https://kartsev.dpdns.org/" target="_blank" rel="noopener noreferrer">게임 열기 ↗</a>
+        <a id="openGameLink" class="btn-soft pressable" href="https://kartsim-relay.kartsim.workers.dev/" target="_blank" rel="noopener noreferrer">게임 열기 ↗</a>
       </div>
 
       <div class="modal-divider"></div>
@@ -1121,9 +1121,9 @@
   <script>
     (function () {
       const DEFAULTS = {
-        serverUrl: "https://kartsev.dpdns.org/"
+        serverUrl: "https://kartsim-relay.kartsim.workers.dev/"
       };
-      const TUNNEL_PUBLIC_URL = "https://x.gd/Kagame";
+      const TUNNEL_PUBLIC_URL = "https://kartsim-relay.kartsim.workers.dev/";
       const HOME_DIRECT_FALLBACK = "https://macbookpro.taila84f70.ts.net:8780/";
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
