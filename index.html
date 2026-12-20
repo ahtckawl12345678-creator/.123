@@ -933,23 +933,17 @@
   <!-- Toast Pill -->
   <div id="toastPill" class="toast-pill" role="status" aria-live="polite">복사됨</div>
 
-  <!-- Lock Screen (PBKDF2 600,000 + AES-GCM Key Wrap) -->
+  <!-- Lock Screen (Cloudflare Workers 서버 검증 + 5회 실패 잠금) -->
   <div id="lockOverlay" class="lock-wrap">
     <section class="lock-card glass">
       <div class="lock-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
       <h1 class="lock-title">KartSim 제어</h1>
-      <p class="lock-sub">비밀번호를 입력하세요.</p>
+      <p class="lock-sub">비밀번호를 입력하세요. (5회 실패 시 15분 잠금)</p>
       <form id="unlockForm" style="display:flex;flex-direction:column;gap:11px;">
-        <input id="pinInput" class="field-input" type="password" autocomplete="off" placeholder="비밀번호" required />
-        <input id="keyInput" class="field-input" type="password" autocomplete="off" placeholder="비밀키 64자리 (이 기기 최초 1회)" />
-        <label class="remember-row">
-          <input id="rememberPinChk" type="checkbox" />
-          <span>이 기기에서 기억 (개인 기기 전용)</span>
-        </label>
-        <button class="btn-solid pressable" type="submit">잠금 해제</button>
-        <button id="resetKeyBtn" class="btn-soft pressable" type="button">비밀키 다시 등록</button>
+        <input id="pinInput" class="field-input" type="password" autocomplete="current-password" placeholder="비밀번호" required />
+        <button id="unlockSubmitBtn" class="btn-solid pressable" type="submit">잠금 해제</button>
       </form>
     </section>
   </div>
@@ -1128,13 +1122,13 @@
       const STORAGE_KEY = "kartsim_remote_widget_v3";
       const THEME_KEY = "kartsim_remote_theme_v2";
       const PIN_SESSION_KEY = "kartsim_bridge_key_sess_v1";
-      const PIN_LOCAL_KEY = "kartsim_bridge_key_local_v1";
-      const WRAP_KEY = "kartsim_wrapped_key_v1";
 
-      // 예전 비밀번호 해시는 이 기기에서 삭제
+      // 예전 localStorage 평문 키 및 래핑 데이터는 보안상 자동 삭제
       try {
         sessionStorage.removeItem("kartsim_remote_hash_sess_v2");
         localStorage.removeItem("kartsim_remote_hash_local_v2");
+        localStorage.removeItem("kartsim_bridge_key_local_v1");
+        localStorage.removeItem("kartsim_wrapped_key_v1");
       } catch (e) {}
 
       /* ---- Theme ---- */
@@ -1182,26 +1176,6 @@
         }
       }
 
-      /* ---- 비밀번호로 비밀키 보관 (이 기기 안에서만, 전송 안 함) ---- */
-      function loadWrapped() {
-        try { return JSON.parse(localStorage.getItem(WRAP_KEY)); } catch (e) { return null; }
-      }
-      async function passwordKey(password, salt) {
-        const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-      }
-      async function wrapKey(hex, password) {
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, await passwordKey(password, salt), enc.encode(hex));
-        localStorage.setItem(WRAP_KEY, JSON.stringify({ salt: Array.from(salt), iv: Array.from(iv), data: Array.from(new Uint8Array(data)) }));
-      }
-      async function unwrapKey(password) {
-        const w = loadWrapped();
-        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(w.iv) }, await passwordKey(password, new Uint8Array(w.salt)), new Uint8Array(w.data));
-        return new TextDecoder().decode(plain);
-      }
-
       function loadConfig() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1217,7 +1191,7 @@
       }
       function getSavedHash() {
         try {
-          const k = sessionStorage.getItem(PIN_SESSION_KEY) || localStorage.getItem(PIN_LOCAL_KEY) || "";
+          const k = sessionStorage.getItem(PIN_SESSION_KEY) || "";
           return isKey(k) ? k : "";
         } catch (e) {
           return "";
@@ -1256,9 +1230,7 @@
         lockOverlay: document.getElementById("lockOverlay"),
         unlockForm: document.getElementById("unlockForm"),
         pinInput: document.getElementById("pinInput"),
-        keyInput: document.getElementById("keyInput"),
-        rememberPinChk: document.getElementById("rememberPinChk"),
-        resetKeyBtn: document.getElementById("resetKeyBtn"),
+        unlockSubmitBtn: document.getElementById("unlockSubmitBtn"),
         mainApp: document.getElementById("mainApp"),
         openSettingsBtn: document.getElementById("openSettingsBtn"),
         miniServerLed: document.getElementById("miniServerLed"),
@@ -1298,16 +1270,7 @@
         saveTsKeyBtn: document.getElementById("saveTsKeyBtn")
       };
 
-      function syncLockForm() {
-        const registered = Boolean(loadWrapped());
-        els.keyInput.classList.toggle("hidden", registered);
-        els.resetKeyBtn.classList.toggle("hidden", !registered);
-      }
-      els.resetKeyBtn.addEventListener("click", function () {
-        localStorage.removeItem(WRAP_KEY);
-        syncLockForm();
-      });
-      syncLockForm();
+
 
       /* ---- Notifications ---- */
       function showErrorBanner(msg) {
@@ -1655,14 +1618,12 @@
       }
 
       /* ---- Lock / Unlock ---- */
-      function unlockApp(hexKey, remember) {
+      function unlockApp(hexKey) {
         activeAuthToken = hexKey;
         pendingServer = null;
         pendingTunnel = null;
         try {
           sessionStorage.setItem(PIN_SESSION_KEY, hexKey);
-          if (remember) localStorage.setItem(PIN_LOCAL_KEY, hexKey);
-          else localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.lockOverlay.classList.add("hidden");
         els.mainApp.classList.remove("hidden");
@@ -1676,7 +1637,7 @@
           clearTimeout(replyCheckTimer);
           replyCheckTimer = setTimeout(function () {
             if (activeAuthToken && lastReplyAt < askedAt - 60000) {
-              showErrorBanner("맥북 응답이 없습니다. 비밀키와 브리지 실행 상태를 확인하세요.");
+              showErrorBanner("맥북 응답이 없습니다. 브리지 실행 상태를 확인하세요.");
             }
           }, 20000);
         });
@@ -1693,10 +1654,8 @@
         clearTimeout(replyCheckTimer);
         try {
           sessionStorage.removeItem(PIN_SESSION_KEY);
-          localStorage.removeItem(PIN_LOCAL_KEY);
         } catch (e) {}
         els.pinInput.value = "";
-        syncLockForm();
         els.mainApp.classList.add("hidden");
         els.lockOverlay.classList.remove("hidden");
         els.pinInput.focus();
@@ -1716,24 +1675,28 @@
       /* ---- Wire Events ---- */
       els.unlockForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const password = els.pinInput.value.trim();
+        const password = els.pinInput.value;
         if (!password) return;
-        let key = "";
+        if (els.unlockSubmitBtn) els.unlockSubmitBtn.disabled = true;
         try {
-          if (loadWrapped()) {
-            key = await unwrapKey(password);
-          } else {
-            key = els.keyInput.value.trim().toLowerCase();
-            if (!isKey(key)) { showErrorBanner("비밀키는 64자리(0-9, a-f)입니다."); return; }
-            await wrapKey(key, password);
-            els.keyInput.value = "";
+          const res = await fetch(TUNNEL_PUBLIC_URL + "__ctrl/unlock", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ password: password }),
+            cache: "no-store",
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok || !isKey(data.key)) {
+            showErrorBanner(data.error || ("인증 실패 (HTTP " + res.status + ")"));
+            return;
           }
+          els.pinInput.value = "";
+          unlockApp(data.key);
         } catch (err) {
-          showErrorBanner("비밀번호가 틀렸습니다.");
-          return;
+          showErrorBanner("인증 서버에 연결할 수 없습니다. 네트워크를 확인하세요.");
+        } finally {
+          if (els.unlockSubmitBtn) els.unlockSubmitBtn.disabled = false;
         }
-        els.pinInput.value = "";
-        unlockApp(key, Boolean(els.rememberPinChk.checked));
       });
 
       els.btnPower.addEventListener("click", async function () {
@@ -1851,7 +1814,7 @@
       els.btnLockNow.addEventListener("click", lockApp);
 
       if (activeAuthToken) {
-        unlockApp(activeAuthToken, Boolean(localStorage.getItem(PIN_LOCAL_KEY)));
+        unlockApp(activeAuthToken);
       } else {
         els.pinInput.focus();
       }
